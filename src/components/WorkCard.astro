@@ -11,7 +11,10 @@ const Icon = work.type === '游戏' ? Gamepad2 : NotebookPen;
     {work.coverUrl ? <img src={work.coverUrl} alt="" loading={lead ? 'eager' : 'lazy'} /> : <Icon size={32} />}
   </a>
   <div class="work-text">
-    <div class="catalog-meta"><span>{work.type}</span>{column && <a href={column.href}>{column.title}{work.chapter && ' · 第' + work.chapter + '章'}</a>}</div>
+    <div class="catalog-meta">
+      <span>{work.type}</span>
+      {column && <a href={column.href}>{column.title}{work.chapter && <span class="work-chapter">第 {work.chapter} 章</span>}</a>}
+    </div>
     <h3><a href={work.href}>{work.title}</a></h3>
     <p>{work.summary}</p>
     {work.type === '游戏' && work.source && <a class="work-source" href={work.source}>游戏源码 ↗</a>}

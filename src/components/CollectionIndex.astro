@@ -44,8 +44,15 @@ const introduction = await renderArticle(collection.content, {assetBase: collect
 
 <style>
   .archive { max-width: 940px; }
-  .archive-head { margin-bottom: 34px; }
-  .archive-head h1 { margin-bottom: 10px; }
+  .archive-head { margin-bottom: 26px; }
+  .archive-head h1 {
+    margin: 18px 0 10px;
+    font: 850 clamp(2rem, 3.8vw, 3rem)/1.28 var(--display);
+    letter-spacing: -.025em;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+  .archive-head > p, .archive-details { max-width: 46em; }
   .archive-head p { margin: 0; color: var(--muted); line-height: 1.7; }
   .archive-head .archive-meta { margin: 7px 0 16px; font-size: 13px; }
   .archive-details :global(p) { margin: 8px 0 0; font-size: 14px; }
@@ -55,9 +62,9 @@ const introduction = await renderArticle(collection.content, {assetBase: collect
   .article-link img { width: 27%; max-width: 230px; aspect-ratio: 2.25; object-fit: cover; border-radius: 4px; background: #e5e9dd; }
   .article-copy { flex: 1; min-width: 0; }
   .article-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 12px; margin: 0 0 5px; color: var(--muted); font-size: 12px; }
-  .article-meta time { font-family: var(--mono); }
-  .article-meta span { color: #8a4b35; }
-  .article-copy h2 { margin: 0; color: var(--green); font: 750 24px/1.35 var(--serif); overflow-wrap: anywhere; }
+  .article-meta time { font-variant-numeric: tabular-nums; }
+  .article-meta span { color: var(--red); }
+  .article-copy h2 { margin: 0; color: var(--green); font: 750 24px/1.4 var(--display); text-wrap: pretty; overflow-wrap: anywhere; }
   .article-link:hover h2, .article-link:focus-visible h2 { text-decoration: underline; text-underline-offset: 4px; }
   .article-summary { margin: 6px 0 0; color: var(--muted); font-size: 14px; line-height: 1.65; overflow-wrap: anywhere; }
   .article-arrow { flex: none; color: var(--green); }
@@ -65,9 +72,9 @@ const introduction = await renderArticle(collection.content, {assetBase: collect
   @media (max-width: 640px) {
     .archive { margin-top: 30px; }
     .archive-head { margin-bottom: 23px; }
-    .archive-head h1 { font-size: clamp(25px, 7.5vw, 34px); }
+    .archive-head h1 { font-size: clamp(1.9rem, 8vw, 2.5rem); }
     .article-link { align-items: flex-start; gap: 12px; padding: 15px 0; }
-    .article-copy h2 { font-size: 18px; }
+    .article-copy h2 { font-size: 1.2rem; }
     .article-summary { font-size: 13px; }
     .article-link img { width: 28%; aspect-ratio: 2; margin-top: 2px; }
     .article-arrow { display: none; }

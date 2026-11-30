@@ -26,6 +26,7 @@ const nav = [
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/mark.svg" />
+    {!immersive && <link rel="preload" href="/fonts/shanlinglu-display.woff2" as="font" type="font/woff2" crossorigin="anonymous" />}
     <title>{title === '山泠庐' ? '山泠庐 · 宿舍创意试验场' : title + ' · 山泠庐'}</title>
   </head>
   <body class:list={{ 'immersive-page': immersive, 'article-page': reading }}>

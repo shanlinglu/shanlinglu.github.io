@@ -1,0 +1,8 @@
+/* Noto Serif SC subset for the masthead, section names and published work titles. */
+@font-face {
+  font-family: 'Shanlinglu Display';
+  src: url('/fonts/shanlinglu-display.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+}
