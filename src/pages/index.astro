@@ -1,12 +1,12 @@
 ---
-import { ArrowRight, Gamepad2 } from '@lucide/astro';
+import { ArrowRight, Gamepad2, Upload } from '@lucide/astro';
 import Shell from '../layouts/Shell.astro';
 import CollectionCard from '../components/CollectionCard.astro';
 import WorkCard from '../components/WorkCard.astro';
 import { collections, works } from '../lib/catalog';
 import { latestNotes, newestFirst } from '../lib/discovery';
 import { displayItems } from '../lib/popularity';
-import { getJourneyPhotos } from '../lib/journey-photos';
+import { getJourneyPhotos, journeyUploadUrl } from '../lib/journey-photos';
 import '../styles/discover.css';
 
 const latest = [...works].sort(newestFirst);
@@ -52,7 +52,13 @@ const photos = (await getJourneyPhotos()).slice(0, 4);
       </article>)}</div>
     </section>}
     <section class="home-section" id="journey" aria-labelledby="journey-heading">
-      <header class="section-head"><h2 id="journey-heading">拾光旅路</h2><a href="/journey/">进入相册 <ArrowRight size={15}/></a></header>
+      <header class="section-head journey-heading">
+        <h2 id="journey-heading">拾光旅路</h2>
+        <div class="journey-links">
+          <a href={journeyUploadUrl} target="_blank" rel="noopener" aria-label="添加照片（打开 GitHub 新窗口）">添加照片 <Upload size={15} aria-hidden="true"/></a>
+          <a href="/journey/">进入相册 <ArrowRight size={15} aria-hidden="true"/></a>
+        </div>
+      </header>
       {photos.length > 0 && <a class="photo-strip" href="/journey/" aria-label="翻开宿舍相册">{photos.map(photo => <img src={photo.src} alt="" loading="lazy"/>)}</a>}
     </section>
   </div>

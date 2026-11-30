@@ -39,6 +39,12 @@ tags: []
 
 给手记加好标签后，栏目卡、篇数、目录和前后篇链接会随构建自动生成。栏目卡统一展示最新收录的一篇手记，读者点开篇名就能读到这次更新。首页「最近上新」逐篇列出全站最近收录的三篇手记。同批收录的系列章节时间相同时，较大的章号先展示；进入栏目后仍按设定的目录顺序阅读。
 
+## 给「拾光旅路」添加照片
+
+在首页「拾光旅路」预览旁点「添加照片」，或点独立相册右上角的上传图标。登录有主站仓库写入权限的 GitHub 账号后，可一次选择多张 JPG、PNG、WebP、GIF 或 AVIF 照片。HEIC 照片可先导出为 JPG。请使用不同的文件名，以免覆盖已有照片。[直接打开上传页](https://github.com/shanlinglu/shanlinglu.github.io/upload/main/public/journey-photos)
+
+文件应提交到 `main` 分支的 `public/journey-photos/`。如果选择提交到新分支，先将 PR 合并到 `main`。等 GitHub Pages 部署成功后刷新相册。独立相册每次打开会随机排序。[查看部署记录](https://github.com/shanlinglu/shanlinglu.github.io/actions)
+
 ## 提交和预览
 
 在网页编辑器左下角从 `main` 新建分支，提交并推送更改。回到 GitHub，点 **Compare & pull request**，写明作品怎么看或怎么玩，再点 **Create pull request**。
