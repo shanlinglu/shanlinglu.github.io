@@ -2,8 +2,8 @@
 import { ArrowUpRight, BookOpen, Menu, X } from '@lucide/astro';
 import '../styles/site.css';
 
-interface Props { title?: string; description?: string; assetBase?: string; immersive?: boolean }
-const { title = '山泠庐', description = '一个宿舍的创意作品集。一起做小游戏、写实用工具，也记录值得分享的探索。', assetBase, immersive = false } = Astro.props;
+interface Props { title?: string; description?: string; assetBase?: string; immersive?: boolean; reading?: boolean }
+const { title = '山泠庐', description = '一个宿舍的创意作品集。一起做小游戏、写实用工具，也记录值得分享的探索。', assetBase, immersive = false, reading = false } = Astro.props;
 const path = Astro.url.pathname;
 const repository = 'https://github.com/shanlinglu/shanlinglu.github.io';
 const nav = [
@@ -18,14 +18,14 @@ const nav = [
     <meta charset="utf-8" />
     {assetBase && <base href={assetBase} />}
     <meta name="viewport" content={immersive ? 'width=device-width, initial-scale=1, viewport-fit=cover' : 'width=device-width, initial-scale=1'} />
-    <meta name="theme-color" content={immersive ? '#1b302a' : '#f7f6ef'} />
+    <meta name="theme-color" content={immersive ? '#1b302a' : reading ? '#ffffff' : '#f7f6ef'} />
     <meta name="description" content={description} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/mark.svg" />
     <title>{title === '山泠庐' ? '山泠庐 · 创意作品集' : title + ' · 山泠庐'}</title>
   </head>
-  <body class:list={{ 'immersive-page': immersive }}>
+  <body class:list={{ 'immersive-page': immersive, 'article-page': reading }}>
     <a class="skip" href={path + '#main'}>跳到正文</a>
     {!immersive && <header class="topbar">
       <div class="wrap bar-inner">

@@ -1,12 +1,9 @@
 ---
+import './experiments.css';
 const floorLines = [26, 70, 114, 158, 202, 246];
 ---
-<figure class="needle-lab" data-needle-lab>
-  <figcaption>
-    <strong>布丰投针台</strong>
-    <span>针长 ℓ = 线距 d = 1</span>
-  </figcaption>
-  <svg viewBox="0 0 520 272" role="img" aria-label="平行线上随机落下的等长针，穿线处画有圆点">
+<figure class="pi-experiment needle-lab" data-needle-lab>
+  <svg class="figure-plot" viewBox="0 0 520 272" role="img" aria-label="平行线上随机落下的等长针，穿线处画有圆点">
     <rect width="520" height="272" fill="#f5f2e7" />
     {floorLines.map(y => <path d={`M20 ${y}H472`} stroke="#aab29e" stroke-width="1.2" />)}
     <g stroke="#59715a" fill="none">
@@ -17,19 +14,19 @@ const floorLines = [26, 70, 114, 158, 202, 246];
     <path data-hits fill="none" stroke="#a05537" stroke-width="2.5" stroke-linecap="round" />
     <path data-marks fill="none" stroke="#a05537" stroke-width="1.3" />
   </svg>
-  <div class="needle-key"><span><i></i>未穿线</span><span><i></i>穿线，圆点标出交点</span></div>
-  <div class="needle-readings" aria-live="polite" aria-atomic="true">
+  <div class="needle-key figure-legend"><span><i></i>未穿线</span><span><i></i>穿线，圆点标出交点</span></div>
+  <div class="figure-results" aria-live="polite" aria-atomic="true">
     <div><span>针数 N</span><output data-total>0</output></div>
     <div><span>穿线数 H</span><output data-count>0</output></div>
     <div><span>π 估值 · 2N/H</span><output data-estimate>待投针</output></div>
   </div>
-  <div class="needle-controls">
+  <div class="figure-tools">
     <button type="button" data-throw="1">投 1 针</button>
     <button type="button" data-throw="100">投 100 针</button>
     <button type="button" data-throw="1000">投 1,000 针</button>
     <button type="button" data-reset>清空重投</button>
   </div>
-  <p>画面保留最近 48 根针，计数包括全部投针。清空后使用同一随机种子，可复演每一步。</p>
+  <figcaption>针长等于线距。图中显示最近 48 针，估值计入全部投针。清空后可按同一种子重投。</figcaption>
   <noscript>投针台需要启用 JavaScript。正文的逼近记录附有各次投针的数据。</noscript>
 </figure>
 
@@ -111,22 +108,10 @@ const floorLines = [26, 70, 114, 158, 202, 246];
 </script>
 
 <style>
-  .needle-lab { margin: 1.5rem 0; border: 1px solid #c1cbb8; border-radius: 4px; overflow: hidden; background: #faf9f3; color: #284c37; }
-  figcaption { padding: .78rem 1rem; display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .25rem .7rem; border-bottom: 1px solid #c9cfbc; }
-  figcaption strong { font: 700 1.13rem var(--serif); }
-  figcaption span, .needle-key, .needle-readings span, p, noscript { font: .8rem/1.65 var(--sans); }
-  svg { display: block; width: 100%; max-height: 300px; background: #f5f2e7; }
-  .needle-key { display: flex; flex-wrap: wrap; gap: .25rem 1rem; padding: .45rem 1rem; border-block: 1px solid #d4d8ca; }
-  .needle-key span { display: inline-flex; align-items: center; gap: .45rem; }
-  .needle-key i { position: relative; width: 1.1rem; height: 2px; background: #284c37; }
-  .needle-key span + span i { background: #a05537; }
-  .needle-key span + span i::after { content: ''; position: absolute; left: .32rem; top: -3px; width: 6px; height: 6px; border: 1px solid #a05537; border-radius: 50%; }
-  .needle-readings { display: flex; flex-wrap: wrap; gap: .5rem 2rem; padding: .85rem 1rem .6rem; }
-  .needle-readings output { display: block; font: 600 1.18rem/1.5 var(--mono); }
-  .needle-controls { display: flex; flex-wrap: wrap; gap: .45rem; padding: 0 1rem; }
-  button { border: 1px solid #819583; border-radius: 3px; color: #284c37; background: transparent; padding: .38rem .7rem; font: 600 .82rem/1.5 var(--sans); }
-  button[data-throw="100"] { background: #284c37; border-color: #284c37; color: #faf9f3; }
-  button:hover { box-shadow: inset 0 0 0 1px currentColor; }
-  button:focus-visible { outline: 2px solid #a05537; outline-offset: 2px; }
-  p, noscript { display: block; margin: .7rem 1rem 1rem; color: #465c4c; }
+  .figure-plot {max-width:496px;aspect-ratio:520/272}
+  .needle-key span {display:inline-flex;align-items:center;gap:.35rem}
+  .needle-key i {position:relative;width:1.1rem;height:2px;background:#284c37}
+  .needle-key span + span i {background:#a05537}
+  .needle-key span + span i::after {content:'';position:absolute;left:.32rem;top:-3px;width:6px;height:6px;border:1px solid #a05537;border-radius:50%}
+  .figure-results div {display:inline-flex;align-items:baseline}
 </style>

@@ -1,4 +1,5 @@
 ---
+import './experiments.css';
 const maximum = 32;
 const initial = 8;
 const floor = 1e-15;
@@ -50,12 +51,8 @@ const readings = methods.map(method => method.values.map((value, k) => ({
 })));
 const ticks = [{ exp: 0, label: '1' }, { exp: -3, label: '10⁻³' }, { exp: -6, label: '10⁻⁶' }, { exp: -9, label: '10⁻⁹' }, { exp: -12, label: '10⁻¹²' }, { exp: -15, label: '10⁻¹⁵' }];
 ---
-<figure class="series-lab" data-series-lab>
-  <figcaption>
-    <strong>同样写到第 N 项</strong>
-    <span>四种级数的绝对误差</span>
-  </figcaption>
-  <svg viewBox="0 0 550 239" role="img" aria-label="四条不同线型展示一至三十二项的误差，纵向每格相差一千倍，圆点标出所选项数。">
+<figure class="pi-experiment series-lab" data-series-lab>
+  <svg class="figure-plot" viewBox="0 0 550 239" role="img" aria-label="四条不同线型展示一至三十二项的误差，纵向每格相差一千倍，圆点标出所选项数。">
     <rect width="550" height="239" fill="#f5f3e9" />
     {ticks.map(tick => {
       const position = plot.top + (1 - tick.exp) * (plot.bottom - plot.top) / 16;
@@ -72,7 +69,7 @@ const ticks = [{ exp: 0, label: '1' }, { exp: -3, label: '10⁻³' }, { exp: -6,
       <circle data-marker={index} cx={x(initial)} cy={readings[index][initial-1].y} r="4" fill="#faf9f3" stroke={method.color} stroke-width="2.1" />
     </g>)}
   </svg>
-  <label class="step-control">
+  <label class="figure-slider">
     <span>截断项数 <output data-step>{initial}</output></span>
     <input aria-label="截断项数 N" type="range" min="1" max={maximum} value={initial} step="1" />
   </label>
@@ -88,7 +85,7 @@ const ticks = [{ exp: 0, label: '1' }, { exp: -3, label: '10⁻³' }, { exp: -6,
       </tbody>
     </table>
   </div>
-  <p>尼拉坎塔从 3 起加 N 个修正项，梅钦的两个反正切各取 N 项。读数以浏览器双精度的 π 作参照。误差在 10⁻¹⁵ 以下统一画在底线上，最后几位会受舍入影响。</p>
+  <figcaption>各条曲线给出绝对误差。尼拉坎塔取 N 个修正项，梅钦的两个反正切各取 N 项。双精度读数低于 10⁻¹⁵ 时画在底线。</figcaption>
 </figure>
 
 <script>
@@ -124,30 +121,13 @@ const ticks = [{ exp: 0, label: '1' }, { exp: -3, label: '10⁻³' }, { exp: -6,
 </script>
 
 <style>
-  .series-lab { margin: 1.5rem 0; overflow: hidden; border: 1px solid #c2cbb7; border-radius: 4px; background: #faf9f3; color: #294b37; }
-  figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .2rem .8rem; padding: .75rem 1rem; border-bottom: 1px solid #c9cfbc; }
-  figcaption strong { font: 700 1.13rem var(--serif); }
-  figcaption span, p { font: .82rem/1.6 var(--sans); color: #485e4e; }
-  figure > svg { display: block; width: 100%; max-height: 310px; background: #f5f3e9; }
-  text { font: 12px var(--mono, monospace); fill: #465949; }
-  .step-control { display: flex; align-items: center; gap: 1rem; padding: .68rem 1rem; font: 600 .86rem var(--sans); border-block: 1px solid #d2d8c8; }
-  .step-control span { white-space: nowrap; }
-  .step-control output { display: inline-block; min-width: 1.5em; text-align: right; font-family: var(--mono,monospace); }
-  input { min-width: 3rem; flex: 1; accent-color: #345a42; cursor: pointer; }
-  input:focus-visible { outline: 2px solid #a05537; outline-offset: 2px; }
-  .series-table { overflow-x: auto; }
-  table { width: 100%; border-collapse: collapse; margin: 0; font: .85rem/1.5 var(--sans); color: #324e3d; }
-  th, td { border: 0; border-bottom: 1px solid #dce1d4; padding: .38rem .7rem; text-align: left; white-space: nowrap; }
-  thead th { color: #516653; font-size: .78rem; font-weight: 500; }
-  tbody th { font-weight: 600; }
-  tbody th span { display: inline-flex; align-items: center; gap: .4rem; }
-  tbody svg { width: 1.6rem; height: .6rem; flex: none; }
-  td { font: .8rem var(--mono,monospace); font-variant-numeric: tabular-nums; }
-  p { margin: .68rem 1rem .85rem; }
-  @media(max-width: 580px) {
-    th, td { padding: .42rem .36rem; }
-    tbody th span { gap: .22rem; }
-    tbody svg { width: 1.1rem; }
-    table, td { font-size: .73rem; }
-  }
+  .figure-plot {max-width:540px;aspect-ratio:550/239}
+  text {font:12px var(--mono);fill:#465949}
+  .series-table {max-width:34rem;margin:auto}
+  .series-table table {display:table;table-layout:fixed;width:100%;border-collapse:collapse;margin:0;font: .83rem/1.5 var(--sans)}
+  .series-table th,.series-table td {padding:.28rem .2rem;text-align:left;border-bottom:1px solid #dce1d4;vertical-align:middle}
+  thead th {font-weight:500;color:#526555}thead th:nth-child(1){width:31%}thead th:nth-child(2){width:40%}
+  tbody th {font-weight:500}tbody th span{display:inline-flex;align-items:center;gap:.28rem}tbody svg{width:1.2rem;height:.55rem;flex:none}
+  td {font-family:var(--mono);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+  @media(max-width:440px){.series-table table{font-size:.73rem}tbody svg{width:.8rem}.series-table th,.series-table td{padding:.25rem .12rem}thead th:nth-child(1){width:26%}thead th:nth-child(2){width:43%}}
 </style>

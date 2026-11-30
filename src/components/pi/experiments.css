@@ -1,0 +1,80 @@
+/* Inline figures in the π notebook. All selectors belong to the eight experiments. */
+.pi-experiment {
+  width: 100%;
+  min-width: 0;
+  margin: 1.4rem auto;
+  padding: 0;
+  color: #293d30;
+  font: .88rem/1.55 var(--sans);
+}
+.pi-experiment .figure-plot {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+.pi-experiment .figure-tools,
+.pi-experiment .figure-results,
+.pi-experiment .figure-legend {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .35rem 1.05rem;
+  margin: .55rem auto;
+  max-width: 100%;
+}
+.pi-experiment .figure-tools {align-items:center;gap:.35rem .5rem}
+.pi-experiment .figure-tools label {display:inline-flex;align-items:center;gap:.36rem}
+.pi-experiment .figure-slider {
+  display:grid;
+  grid-template-columns:auto minmax(65px,15rem);
+  justify-content:center;
+  align-items:center;
+  gap:.75rem;
+  margin:.7rem auto;
+}
+.pi-experiment input[type=range] {
+  width:100%;
+  min-width:0;
+  margin:0;
+  accent-color:#4c6d54;
+  cursor:pointer;
+}
+.pi-experiment button,
+.pi-experiment select,
+.pi-experiment input[type=number] {
+  box-sizing:border-box;
+  max-width:100%;
+  min-height:30px;
+  padding:.24rem .6rem;
+  border:1px solid #bbc4b7;
+  border-radius:2px;
+  background:transparent;
+  color:#344f3c;
+  font:inherit;
+  line-height:1.4;
+}
+.pi-experiment button:enabled:hover,
+.pi-experiment select:hover {background:#ebefe6;border-color:#82947e}
+.pi-experiment button:disabled {opacity:.52;cursor:default}
+.pi-experiment :is(button,select,input,summary):focus-visible {outline:2px solid #815539;outline-offset:3px}
+.pi-experiment output,.pi-experiment .number {font-family:var(--mono);font-variant-numeric:tabular-nums}
+.pi-experiment .figure-results {font-size:.85rem}
+.pi-experiment .figure-results output {color:#2f513b;margin-inline-start:.23rem}
+.pi-experiment .figure-legend {color:#536057;font-size:.79rem}
+.pi-experiment > figcaption,.pi-experiment > noscript {
+  display:block;
+  text-align:center;
+  font:.81rem/1.65 var(--sans);
+  color:#536057;
+  margin:.55rem auto 0;
+  max-width:60ch;
+}
+.pi-experiment > figcaption strong {font-weight:600;color:#344c39}
+@media(max-width:420px) {
+  .pi-experiment .figure-tools {column-gap:.35rem}
+  .pi-experiment .figure-tools button {padding:.28rem .5rem}
+  .pi-experiment .figure-slider {grid-template-columns:auto minmax(60px,1fr);padding-inline:.35rem}
+  .pi-experiment .figure-results {gap:.22rem .7rem}
+}

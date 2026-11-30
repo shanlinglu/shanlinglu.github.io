@@ -13,6 +13,17 @@ import {chapters} from '../../../lib/pi-notebook';
 import {renderArticle} from '../../../lib/article-markdown';
 import {getWorks} from '../../../lib/works';
 
+const experiments = {
+  collisions: CollisionLab,
+  polygon: PolygonPlate,
+  lattice: LatticeLab,
+  needles: NeedleLab,
+  sums: SeriesLab,
+  digits: DigitLab,
+  escape: EscapeLab,
+  scatter: ScatterLab,
+};
+
 const work = getWorks().find(w => w.slug === 'pi-notebook')!;
 const contents = await Promise.all(chapters.map(async chapter => ({
   ...chapter,
@@ -21,42 +32,49 @@ const contents = await Promise.all(chapters.map(async chapter => ({
     const source = method.body.replace(/\]\(\.\.\/[\w-]+\/#/g, '](#');
     const html = await renderArticle(source, {headingPrefix:method.id});
     const lab = method.lab;
-    const collision = lab === 'collisions';
     const endOfFigure = html.indexOf('</figure>');
-    const startProof = html.indexOf('<details');
-    const insert = collision && endOfFigure >= 0 ? endOfFigure + '</figure>'.length
-      : startProof >= 0 ? startProof : html.length;
-    return {...method, first:html.slice(0,insert), rest:html.slice(insert)};
+    const firstProof = html.indexOf('<section class="article-section">');
+    const insert = lab === 'collisions' && endOfFigure >= 0 ? endOfFigure + '</figure>'.length
+      : firstProof >= 0 ? firstProof : html.length;
+    const Experiment = lab && experiments[lab];
+    return {...method, Experiment, first:html.slice(0,insert), rest:html.slice(insert)};
   })),
 })));
+const methodCount = contents.reduce((total, chapter) => total + chapter.methods.length, 0);
+const anchor = (id: string) => '#' + encodeURIComponent(id);
 ---
 <Article title={work.title} author={work.author} description={work.summary} lead={false}>
   <Fragment set:html={await renderArticle(work.content)}/>
-  <details class="reading-index" id="contents"><summary>目录 · 12 章，100 种方法</summary>
-    <ol>{contents.map(c=><li><a href={'#'+c.slug}>{c.title}</a></li>)}</ol>
-  </details>
-  {contents.map((c,i)=><details class="heading-fold chapter-fold" id={c.slug} open={i===0}>
-    <summary><h2>第{Number(c.number)}章　{c.title}</h2></summary>
-    <div class="fold-body"><Fragment set:html={c.introduction}/>
-      {c.methods.map((m,j)=><details class="heading-fold method-fold" open={i===0 && j===0} id={m.id}>
-        <summary><h3>{m.title}</h3></summary>
-        <div class="fold-body"><Fragment set:html={m.first}/>
-          {m.lab && <div class="live-figure">
-            {m.lab === 'collisions' && <CollisionLab/>}
-            {m.lab === 'polygon' && <PolygonPlate/>}
-            {m.lab === 'lattice' && <LatticeLab/>}
-            {m.lab === 'needles' && <NeedleLab/>}
-            {m.lab === 'sums' && <SeriesLab/>}
-            {m.lab === 'digits' && <DigitLab/>}
-            {m.lab === 'escape' && <EscapeLab/>}
-            {m.lab === 'scatter' && <ScatterLab/>}
-          </div>}
-          <Fragment set:html={m.rest}/>
-          <Readings figure={m.figure}/>
-          <a class="section-link" href={'#'+encodeURIComponent(m.id)} aria-label={'定位并分享「'+m.title+'」'}>本节链接</a>
+  <div class="reading-tools">
+    <details class="reading-index" id="contents">
+      <summary>目录 · {contents.length} 章，{methodCount} 种方法</summary>
+      <nav aria-label="文章目录">
+        <ol class="index-chapters">
+          {contents.map(chapter => <li>
+            <a href={anchor(chapter.slug)}>第{Number(chapter.number)}章　{chapter.title}</a>
+            <ol class="index-methods">{chapter.methods.map(method =>
+              <li><a href={anchor(method.id)}>{method.title}</a></li>
+            )}</ol>
+          </li>)}
+        </ol>
+      </nav>
+    </details>
+    <div class="reading-actions" hidden><button type="button" data-reading-all>展开全文</button></div>
+  </div>
+  {contents.map(chapter => <section class="reading-chapter">
+    <h2 id={chapter.slug} tabindex="-1"><a class="heading-link" href={anchor(chapter.slug)}>第{Number(chapter.number)}章　{chapter.title}</a></h2>
+    <div class="section-content">
+      <Fragment set:html={chapter.introduction}/>
+      {chapter.methods.map(method => <section class="reading-method">
+        <h3 id={method.id} tabindex="-1"><a class="heading-link" href={anchor(method.id)}>{method.title}</a></h3>
+        <div class="section-content">
+          <Fragment set:html={method.first}/>
+          {method.Experiment && <div class="live-figure"><method.Experiment/></div>}
+          <Fragment set:html={method.rest}/>
+          <Readings figure={method.figure}/>
         </div>
-      </details>)}
+      </section>)}
     </div>
-  </details>)}
+  </section>)}
+  <a slot="footer" href="https://mp.weixin.qq.com/s/CuN-k9xJtj6UKRSzlKymrQ">延伸阅读 ·《19个计算圆周率 π 的方法》</a>
 </Article>
-<style>.section-link{font-size:.76rem;color:#617160}</style>

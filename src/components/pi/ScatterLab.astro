@@ -1,7 +1,11 @@
-<figure data-scatter>
-  <canvas width="440" height="440" aria-label="方格纸上，绿色圆点落在圆内，棕色叉号落在圆外。"></canvas>
-  <figcaption>亲手投点。<output aria-live="polite">还没有投点</output></figcaption>
-  <div>{[100,1000,10000].map(n => <button type="button" data-add={n}>投 {n.toLocaleString('zh-CN')} 点</button>)}<button type="button" data-reset>清空</button></div>
+---
+import './experiments.css';
+---
+<figure class="pi-experiment scatter-lab" data-scatter>
+  <canvas class="figure-plot" width="440" height="440" aria-label="方格纸上，绿色圆点落在圆内，棕色叉号落在圆外。"></canvas>
+  <div class="figure-results"><output aria-live="polite">还没有投点</output></div>
+  <div class="figure-tools">{[100,1000,10000].map(n => <button type="button" data-add={n}>投 {n.toLocaleString('zh-CN')} 点</button>)}<button type="button" data-reset>清空</button></div>
+  <figcaption>绿色点落在圆内，棕色叉号落在圆外。估值为圆内比例的四倍。</figcaption>
 </figure>
 <script>
   import {onFigureVisible} from '../../lib/on-figure-visible';
@@ -33,4 +37,6 @@
     reset();
   });
 </script>
-<style>figure{margin:1em auto;text-align:center}canvas{max-width:100%;width:290px;display:block;margin:auto;border:1px solid #b8c6b7;background:#fcfcf6}button{font:inherit;font-size:.83rem;background:transparent;border:1px solid #bfccbd;border-radius:3px;padding:5px 9px;margin:2px;color:#365541}</style>
+<style>
+  canvas {max-width:265px;aspect-ratio:1;border:1px solid #bdc9ba;background:#fcfcf8}
+</style>

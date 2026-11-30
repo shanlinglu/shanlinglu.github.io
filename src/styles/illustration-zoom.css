@@ -1,0 +1,36 @@
+.reading .illustration-zoom {
+  max-width: min(100%, 650px);
+  margin-inline: auto;
+}
+.reading .illustration-zoom > summary {
+  display: block;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  cursor: zoom-in;
+}
+.illustration-zoom summary::-webkit-details-marker { display: none; }
+.reading .illustration-zoom > summary:focus-visible {
+  outline: 2px solid var(--reading-link, #395f47);
+  outline-offset: 3px;
+}
+.reading .illustration-zoom img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-inline: auto;
+}
+.reading .illustration-zoom[open] > summary { cursor: zoom-out; }
+.reading .illustration-zoom[open] img {
+  width: max(100%, var(--illustration-width));
+  max-width: none;
+}
+.illustration-zoom > a {
+  display: inline-block;
+  margin-block-start: .35em;
+  font-size: .83em;
+}
+@media print {
+  .reading .illustration-zoom[open] img { width: 100%; }
+  .reading .illustration-zoom > summary { overflow: visible; }
+  .reading .illustration-zoom > a { display: none; }
+}

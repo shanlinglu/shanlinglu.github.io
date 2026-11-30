@@ -3,8 +3,8 @@ interface Props {figure:{axis:string;caption:string;points:[string,string][]}}
 const {figure} = Astro.props;
 ---
 <details class="note-data"><summary>查看 {figure.points.length} 组计算读数</summary>
-  <p>{figure.caption}</p>
-  <table><thead><tr><th scope="col">{figure.axis}</th><th scope="col">π 的近似值</th></tr></thead>
+  <table><caption>{figure.caption}</caption>
+    <thead><tr><th scope="col">{figure.axis}</th><th scope="col">π 的近似值</th></tr></thead>
     <tbody>{figure.points.map(([x,y])=><tr><td>{x}</td><td>{y}</td></tr>)}</tbody>
   </table>
 </details>

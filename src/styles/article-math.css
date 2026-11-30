@@ -1,0 +1,54 @@
+@import 'katex/dist/katex.min.css';
+
+/* Keep the text font on prose and KaTeX's own metrics on math. Its .base
+   elements retain TeX's legal break points after relations and operators. */
+.reading-body .katex {
+  font-size: 1.08em;
+  line-height: 1.2;
+  letter-spacing: normal;
+  text-indent: 0;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.reading-body .katex-display {
+  max-inline-size: 100%;
+  margin: .85em 0 1em;
+  padding: .3em .12em .45em;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #a6b2a2 transparent;
+}
+
+/* Center when it fits, keep the first symbol reachable when it overflows.
+   The inner width includes tags and the full height of fractions and limits. */
+.reading-body .katex-display > .katex {
+  inline-size: max-content;
+  min-inline-size: 100%;
+}
+
+@media (max-width: 600px) {
+  .reading-body .katex {
+    font-size: 1.04em;
+  }
+}
+
+/* Defer the expensive TeX glyph layout in off-screen prose. Headings and
+   toggle buttons stay outside containment, including nested proof headings. */
+@media screen {
+  .reading-method .section-content > p:has(.katex) {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 5.5em;
+  }
+}
+
+@media print {
+  .reading-body .katex-display {
+    overflow: visible;
+  }
+  .reading-body .katex-display > .katex {
+    inline-size: auto;
+    white-space: normal;
+  }
+}

@@ -1,17 +1,16 @@
-<section class="digit-lab" id="digit-lab" aria-labelledby="digit-lab-title">
-  <header>
-    <h2 id="digit-lab-title">跳到 π 的第几位？</h2>
-    <p>在十六进制中，π 写作 3.243F6A…。输入小数点后的起始位，BBP 公式会直接算出连续六位。</p>
-  </header>
-  <form class="digit-options">
-    <label for="digit-position">起始位 <span>1 至 10,000</span></label>
+---
+import './experiments.css';
+---
+<figure class="pi-experiment digit-lab" id="digit-lab" aria-label="十六进制圆周率数字提取">
+  <form class="digit-options figure-tools">
+    <label for="digit-position">起始位 <span>（1–10,000）</span></label>
     <div class="digit-entry">
       <input id="digit-position" name="position" type="number" min="1" max="10000" step="1" value="1" inputmode="numeric" required />
       <button type="submit">提取六位</button>
     </div>
   </form>
   <div class="digit-readout" aria-live="polite" aria-atomic="true">
-    <p class="digit-result">第 <strong data-window>1–6</strong> 位 · 十六进制</p>
+    <div class="digit-result">十六进制小数第 <strong data-window>1–6</strong> 位</div>
     <ol class="digit-strip">
       {Array.from('243F6A', (digit, i) => <li><strong>{digit}</strong><span>第 {i + 1} 位</span></li>)}
     </ol>
@@ -20,11 +19,11 @@
     <summary>这六位怎样确定？</summary>
     <p>先把十六进制小数点右移 <b data-shift>0</b> 位。BBP 公式中的四组分式各有 <b data-head>1</b> 项可以通过整数取余计算。例如 <code data-residue>16⁰ mod 5 = 1</code>。</p>
     <p>再把每组分式后面的 <b data-tail>16</b> 项相加，并为剩余的无穷尾和保留上界。用整数计算总和的上下界，两端截取出的六位都是 <code data-certified>243F6A</code>。</p>
-    <a href="/works/pi-notebook/digits/#BBP-公式与十六进制指定位">读 BBP 公式和误差推导 →</a>
   </details>
   <p data-digit-error role="alert" hidden></p>
+  <figcaption>从指定位置提取连续六位，逐位的上下界可在计算说明中核对。</figcaption>
   <noscript>启用 JavaScript 后可以更换起始位。</noscript>
-</section>
+</figure>
 
 <script>
   import {onFigureVisible} from '../../lib/on-figure-visible';
@@ -117,42 +116,13 @@
 </script>
 
 <style>
-  .digit-lab {
-    color: #284c37;
-    background: #f8f8ee;
-    border: 1px solid #c7d1be;
-    border-top: 3px solid #647f5c;
-    border-radius: 3px;
-    padding: clamp(18px, 3vw, 32px);
-    min-width: 0;
-  }
-  .digit-lab h2 {
-    margin: 0 0 8px;
-    color: #284c37;
-    font: 700 clamp(1.35rem, 2.5vw, 1.85rem)/1.3 var(--serif, serif);
-  }
-  .digit-lab p { margin: 0; line-height: 1.75; }
-  header p, .digit-proof { color: #4d5e4d; font-size: .9rem; }
-  .digit-options { margin-top: 1.25rem; }
-  .digit-options label { display: block; margin-bottom: .45rem; font-size: .9rem; font-weight: 650; }
-  .digit-options label span { font-size: .8rem; font-weight: 400; margin-left: .55em; color: #526650; }
-  .digit-entry { display: flex; gap: .6rem; flex-wrap: wrap; }
-  .digit-entry input, .digit-entry button { font: inherit; border-radius: 3px; padding: .49rem .85rem; }
-  .digit-entry input { border: 1px solid #9dac98; background: #fffef8; color: #284c37; width: 8em; }
-  .digit-entry button { border: 1px solid #284c37; background: #284c37; color: #fffef8; cursor: pointer; }
-  .digit-entry button:hover { background: #365f45; }
-  .digit-entry :focus-visible, summary:focus-visible, a:focus-visible { outline: 2px solid #a05537; outline-offset: 3px; }
-  .digit-readout { margin: 1.15rem 0; }
-  .digit-result { font-size: .8rem; color: #4e6352; }
-  .digit-strip { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); max-width: 32rem; gap: clamp(3px, 1vw, 8px); margin: .45rem 0 0; padding: 0; list-style: none; }
-  .digit-strip li { min-width: 0; display: grid; text-align: center; gap: .2em; }
-  .digit-strip strong { background: #e9eee0; border: 1px solid #cbd6c0; border-radius: 3px; padding: .15em 0; font: 600 clamp(1.35rem, 4vw, 2.1rem)/1.35 var(--mono, monospace); }
-  .digit-strip li:first-child strong { border-color: #b8886c; background: #f5e9db; color: #944a30; }
-  .digit-strip span { color: #526650; font-size: clamp(.65rem, 1.45vw, .76rem); font-variant-numeric: tabular-nums; }
-  .digit-proof { border-top: 1px solid #ccd4c5; padding-top: .6rem; }
-  .digit-proof summary { cursor: pointer; width: fit-content; color: #34583d; }
-  .digit-proof p { margin: .5rem 0; }
-  .digit-proof code { font-family: var(--mono, monospace); font-size: .93em; }
-  .digit-proof a { color: #81452d; text-decoration: underline; text-underline-offset: .2em; }
-  [data-digit-error], noscript { color: #84432b; font-size: .86rem; }
+  .digit-lab {max-width:32rem}
+  .digit-entry {display:flex;align-items:center;gap:.4rem}.digit-entry input{width:5.6rem;font-family:var(--mono)}
+  .digit-result {text-align:center;font-size:.84rem;margin:.6rem 0 .2rem}.digit-result strong{font:inherit;font-variant-numeric:tabular-nums}
+  .digit-lab .digit-strip {list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));max-width:25rem;gap:.25rem;padding:0;margin:.35rem auto .65rem}
+  .digit-strip li {min-width:0;text-align:center}.digit-strip strong{display:block;border-block:1px solid #c4d0bf;color:#2d4e36;padding:.18rem 0;font:600 clamp(1.35rem,4vw,2rem)/1.15 var(--mono)}
+  .digit-strip span {display:block;margin:.24rem 0 0;font-size:.73rem;color:#58655a}
+  .digit-proof{margin:.5rem auto;max-width:30rem;color:#4a5d4c;font-size:.82rem}
+  summary{cursor:pointer;width:fit-content;margin:auto} .digit-lab .digit-proof p{margin:.5rem 0}
+  [data-digit-error]{color:#8c3e25;text-align:center}
 </style>

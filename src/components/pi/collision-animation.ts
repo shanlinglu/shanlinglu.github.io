@@ -57,10 +57,23 @@ export function mountCollisionLab(lab: HTMLElement) {
   let previousFrame = 0;
   let drawnIndex = -1;
   let velocityPoints: string[] = [];
+  let mirrorRays: string[] = [];
+  let mirrorStride = 1;
+
+  // Equal units in q and Q. Unfolding keeps q = 1, at x = 34 + 30.
+  const mirrorTop = 12, mirrorBottom = 172, originX = 34, originY = 92, mirrorScale = 30;
+  const pathX = originX + mirrorScale;
+  const mirrorY = (time: number) => originY - mirrorScale * Math.sqrt(mass) * (initialHeavy - time);
+  const inFrame = (y: number) => y >= mirrorTop && y <= mirrorBottom;
+  const clampY = (y: number) => Math.max(mirrorTop, Math.min(mirrorBottom, y));
 
   const velocityPixel = (s: CollisionState) => coordinates(95 + 65 * s.v / Math.sqrt(mass), 94 - 65 * s.V);
   function ray(theta: number) {
-    return 'M38 91l' + coordinates(76 * Math.sin(theta), -76 * Math.cos(theta));
+    const dx = Math.sin(theta), dy = -Math.cos(theta);
+    const toRight = dx > 0 ? (176 - originX) / dx : Infinity;
+    const toHorizontal = dy < 0 ? (mirrorTop - originY) / dy : (mirrorBottom - originY) / dy;
+    const length = Math.min(toRight, toHorizontal);
+    return 'M' + coordinates(originX, originY) + 'L' + coordinates(originX + length * dx, originY + length * dy);
   }
 
   function restart(autoplay: boolean) {
@@ -72,12 +85,8 @@ export function mountCollisionLab(lab: HTMLElement) {
     wantsPlay = autoplay;
     velocityPoints = states.map(velocityPixel);
     const alpha = Math.atan(1 / Math.sqrt(mass));
-    const limit = states.length - 1;
-    const stride = Math.max(1, Math.ceil(limit / 32));
-    let fan = ray(0) + ' ' + ray(Math.PI);
-    for (let k = 1; k <= limit; k += stride) fan += ' ' + ray(k * alpha);
-    setPath('fan', fan);
-    find('fan-note').textContent = stride === 1 ? '灰线为各次反射边界' : '灰线每 ' + stride + ' 条取一条';
+    mirrorRays = states.map((_, k) => ray(k * alpha));
+    mirrorStride = Math.max(1, Math.ceil((states.length - 1) / 32));
     setPath('contact-axis', 'M' + coordinates(95 - 68 * Math.sin(alpha), 94 + 68 * Math.cos(alpha)) +
       'L' + coordinates(95 + 68 * Math.sin(alpha), 94 - 68 * Math.cos(alpha)));
     render();
@@ -103,12 +112,18 @@ export function mountCollisionLab(lab: HTMLElement) {
     find('light-position').textContent = format(x);
     find('heavy-position').textContent = format(X + lightWidth);
 
-    // Compact radial projection of the straight unfolded ray (1, sqrt(M)*(2.6-t)).
-    const unfoldedY = Math.sqrt(mass) * (initialHeavy - time);
-    const scale = 70 / (1 + Math.hypot(1, unfoldedY));
-    const projectedX = 38 + scale, projectedY = 91 - scale * unfoldedY;
-    dotAt('position-dot', projectedX, projectedY);
-    setPath('radial', 'M38 91L' + coordinates(projectedX, projectedY));
+    const positionY = mirrorY(time);
+    const visibleY = clampY(positionY);
+    dotAt('position-dot', pathX, visibleY);
+    find('position-dot').setAttribute('visibility', inFrame(positionY) ? 'visible' : 'hidden');
+    setPath('travelled', 'M' + coordinates(pathX, clampY(mirrorY(0))) + 'V' + visibleY.toFixed(3));
+    const offscreen = positionY < mirrorTop ? 'M59 11l5 -5 5 5' : positionY > mirrorBottom ? 'M59 173l5 5 5 -5' : '';
+    setPath('offscreen', offscreen);
+    const location = positionY < mirrorTop ? '光点在画面上方，向下驶入。' :
+      positionY > mirrorBottom ? '光点已从画面下方驶出。' : '光点沿竖线向下。';
+    const note = location + (mirrorStride > 1 ? '较早的镜面每 ' + mirrorStride + ' 面留一线。' :
+      last ? '所有镜面均已展开。' : '灰虚线是下一面镜子。');
+    if (find('fan-note').textContent !== note) find('fan-note').textContent = note;
     const hitType = index === 0 ? '初始状态' : state.kind;
     find('event').textContent = last ? hitType + ' · 后续无碰撞' : hitType;
 
@@ -121,8 +136,13 @@ export function mountCollisionLab(lab: HTMLElement) {
       const points = velocityPoints.slice(Math.max(0, index - 8), index + 1);
       setPath('velocity-trail', 'M' + points.join('L'));
       dotAt('velocity-dot', 95 + 65 * state.v / rootMass, 94 - 65 * state.V);
-      const current = index ? index : 1;
-      setPath('selected-ray', ray(current * Math.atan(1 / rootMass)));
+      const crossedRays = mirrorRays.slice(0, index).filter((_, k) => k % mirrorStride === 0 || k >= index - 3);
+      setPath('fan', crossedRays.length ? crossedRays.join(' ') : mirrorRays[0]);
+      setPath('selected-ray', index ? mirrorRays[index] : '');
+      setPath('next-ray', mirrorRays[index + 1] ?? '');
+      const hitY = mirrorY(state.time);
+      find('last-hit').setAttribute('cy', clampY(hitY).toFixed(3));
+      find('last-hit').setAttribute('visibility', index && inFrame(hitY) ? 'visible' : 'hidden');
       const motion = (v: number, start: number, y: number) => v === 0 ? '' : 'M' + start + ' ' + y +
         'h' + 20 * Math.sign(v) + 'm' + (-5 * Math.sign(v)) + ' -4l' + 5 * Math.sign(v) + ' 4l' + (-5 * Math.sign(v)) + ' 4';
       setPath('light-arrow', motion(state.v, 20, 72));

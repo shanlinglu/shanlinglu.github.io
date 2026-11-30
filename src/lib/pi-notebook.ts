@@ -14,11 +14,18 @@ const datasets = import.meta.glob<Record<string, SeriesFigure>>('../../works/pi-
 });
 const figures: Record<string, SeriesFigure> = Object.assign({}, ...Object.values(datasets));
 export const notebookPath = '/works/pi-notebook/';
-const labs: Record<string,string> = {
-  '阿基米德的内外接周长':'polygon', '高斯圆问题的像素计数':'lattice', '四分之一圆投点':'scatter',
-  '布丰投针':'needles', '伽尔佩林的碰撞计数':'collisions', '梅钦的反正切分解':'sums',
-  'BBP 公式与十六进制指定位':'digits', '曼德勃罗集尖点的逃逸计数':'escape',
-};
+export type ExperimentName = 'polygon' | 'lattice' | 'scatter' | 'needles' | 'collisions' | 'sums' | 'digits' | 'escape';
+const labs = new Map<string, ExperimentName>([
+  ['阿基米德的内外接周长', 'polygon'],
+  ['高斯圆问题的像素计数', 'lattice'],
+  ['四分之一圆投点', 'scatter'],
+  ['布丰投针', 'needles'],
+  ['伽尔佩林的碰撞计数', 'collisions'],
+  ['梅钦的反正切分解', 'sums'],
+  ['BBP 公式与十六进制指定位', 'digits'],
+  ['曼德勃罗集尖点的逃逸计数', 'escape'],
+]);
+
 
 export const chapters = Object.entries(pages).sort(([a], [b]) => a.localeCompare(b)).map(([file, raw]) => {
   const {frontmatter, content} = parseFrontmatter(raw);
@@ -31,7 +38,7 @@ export const chapters = Object.entries(pages).sort(([a], [b]) => a.localeCompare
     const id = title.replace(/\s+/g, '-');
     const figure = figures[title];
     if (!figure || figure.points.length < 2) throw new Error('缺少逼近记录：' + title);
-    return {title, body, id, figure, lab:labs[title]};
+    return {title, body, id, figure, lab: labs.get(title)};
   });
   return {
     slug, number, title: String(frontmatter.title), description: String(frontmatter.description),

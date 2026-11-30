@@ -1,8 +1,8 @@
-<figure class="collision-lab" data-collision-lab>
-  <figcaption><strong>伽尔佩林碰撞台</strong><span>一维完全弹性碰撞</span></figcaption>
-  <div class="settings"><label>质量比 M/m <select data-ratio><option value="1" selected>1</option><option value="3">3</option><option value="100">100</option><option value="10000">10,000</option></select></label>
-    <label>播放速度 <select data-speed><option value="0.4">慢速</option><option value="1" selected>常速</option><option value="3">3 倍</option></select></label></div>
-  <svg class="track" viewBox="0 0 540 155" role="img" aria-label="真实轨道，墙、轻块与重块，箭头表示速度方向。">
+---
+import './experiments.css';
+---
+<figure class="pi-experiment collision-lab" data-collision-lab>
+  <svg class="track figure-plot" viewBox="0 0 540 155" role="img" aria-label="真实轨道，墙、轻块与重块，箭头表示速度方向。">
     <rect width="540" height="155" fill="#f4f2e8"/>
     <path d="M32 27v96h483M20 43l12-12m-12 26 12-12m-12 26 12-12m-12 26 12-12m-12 26 12-12m-12 26 12-12" fill="none" stroke="#637d66" stroke-width="2"/>
     <text x="17" y="145">墙</text>
@@ -11,7 +11,7 @@
     <path d="M412 127v6m0-3h80m0-3v6" fill="none" stroke="#687d6b"/><text x="452" y="147" text-anchor="middle" data-scale>0.7887 长度单位</text>
   </svg>
   <div class="geometry">
-    <div><h3>速度圆</h3>
+    <div><strong class="panel-name">速度圆</strong>
       <svg viewBox="0 0 190 184" role="img" aria-label="质量加权速度在能量圆上跳变，绿色折线显示最近八次碰撞。">
         <path d="M18 94h150M95 164V19" stroke="#9aa99c" fill="none"/><circle cx="95" cy="94" r="65" stroke="#466951" stroke-width="1.5" fill="none"/>
         <path data-contact-axis d="M46.917 142.083L143.083 45.917" stroke="#a05537" stroke-dasharray="3 4" fill="none"/>
@@ -21,21 +21,27 @@
       </svg>
       <span>斜轴对应块间碰撞，竖轴对应墙。</span>
     </div>
-    <div><h3>展开的位置楔形</h3>
-      <svg viewBox="0 0 160 184" role="img" aria-label="从原点射出的镜像边界、高亮边和代表当前方位角的动态点。">
-        <path data-fan d="M38 15v152M38 91l53.740-53.740M38 91h76M38 91l53.740 53.740" fill="none" stroke="#bdc4b5" stroke-width="1"/>
-        <path data-selected-ray d="M38 91l53.740-53.740" fill="none" stroke="#ae8054" stroke-width="2"/>
-        <path data-radial d="M38 91L56.491 42.924" stroke="#47715a" stroke-width="1.6"/>
-        <circle data-position-dot transform="translate(56.491 42.924)" r="4.2" fill="#a05537"/><circle cx="38" cy="91" r="2.8" fill="#42684e"/>
-        <text x="19" y="95">O</text>
+    <div><strong class="panel-name">展开的位置楔形</strong>
+      <svg viewBox="0 0 190 184" role="img" aria-label="位置光点沿竖直虚线向下运动，每次碰撞展开一面镜子。琥珀色实线标出刚刚穿过的镜面，灰虚线标出下一面。">
+        <path data-fan d="M34 92V12" fill="none" stroke="#a7b3a4" stroke-width="1"/>
+        <path data-next-ray d="M34 92L114 12" fill="none" stroke="#879b87" stroke-width="1.4" stroke-dasharray="3 3"/>
+        <path data-selected-ray fill="none" stroke="#aa744b" stroke-width="2"/>
+        <path d="M64 12v160" fill="none" stroke="#65816b" stroke-width="1.5" stroke-dasharray="2 4"/>
+        <path data-travelled fill="none" stroke="#30654c" stroke-width="2.5"/>
+        <circle data-last-hit cx="64" cy="92" r="5.4" fill="none" stroke="#aa744b" stroke-width="1.6" visibility="hidden"/>
+        <circle data-position-dot transform="translate(64 14)" r="3.8" fill="#973f27"/>
+        <path data-offscreen fill="none" stroke="#973f27" stroke-width="2.3"/>
+        <circle cx="34" cy="92" r="2.8" fill="#42684e"/><text x="18" y="96">O</text>
       </svg>
-      <span data-fan-note>灰线为各次反射边界</span>
+      <span data-fan-note>光点沿竖线向下，灰虚线是下一面镜子。</span>
     </div>
   </div>
-  <div class="state"><strong><output data-count>0</output> 次碰撞</strong><span data-event>初始状态</span><span data-estimate>终值待定</span></div>
-  <div class="readings"><span>物理时刻 <b data-time>0</b></span><span>轻块左端 <b data-light-position>1</b> · 速度 <b data-light-velocity>0</b></span><span>重块左端 <b data-heavy-position>3</b> · 速度 <b data-heavy-velocity>−1</b></span></div>
-  <div class="controls"><button type="button" data-play>播放</button><button type="button" data-step>下一次碰撞</button><button type="button" data-finish>算到结束</button><button type="button" data-reset>重置</button></div>
-  <p>三个视图共用同一个物理时钟。播放时会放慢过短的碰撞间隔。轨道自动放大墙边空隙，物块以固定宽度图标表示。右图压缩到原点的距离，保留方位角。光点每经过一条射线，碰撞次数就增加 1。</p>
+  <div class="settings figure-tools"><label>质量比 M/m <select data-ratio><option value="1" selected>1</option><option value="3">3</option><option value="100">100</option><option value="10000">10,000</option></select></label>
+    <label>播放速度 <select data-speed><option value="0.4">慢速</option><option value="1" selected>常速</option><option value="3">3 倍</option></select></label></div>
+  <div class="state figure-results"><strong><output data-count>0</output> 次碰撞</strong><span data-event>初始状态</span><span data-estimate>终值待定</span></div>
+  <div class="readings figure-results"><span>物理时刻 <b data-time>0</b></span><span>轻块左端 <b data-light-position>1</b> · 速度 <b data-light-velocity>0</b></span><span>重块左端 <b data-heavy-position>3</b> · 速度 <b data-heavy-velocity>−1</b></span></div>
+  <div class="figure-tools"><button type="button" data-play>播放</button><button type="button" data-step>下一次碰撞</button><button type="button" data-finish>算到结束</button><button type="button" data-reset>重置</button></div>
+  <figcaption>三幅图共用物理时钟。上图放大墙边空隙，密集碰撞会放慢播放。右图按固定比例画出展开后的直路，深绿为已走过的路段，琥珀色标出刚穿过的镜面。</figcaption>
   <noscript>图中为两块等质量的初态。交换速度、轻块撞墙、再次交换速度后，共发生 3 次碰撞，估值为 3。正文配有无需脚本的速度圆与镜面展开图。</noscript>
 </figure>
 
@@ -45,19 +51,14 @@
 </script>
 
 <style>
-  .collision-lab { margin: 1.3rem 0; border: 1px solid #c1cbb8; border-radius: 4px; overflow: hidden; background: #faf9f3; color: #284c37; }
-  figcaption, .settings, .controls, .readings, .state { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1rem; }
-  figcaption { justify-content: space-between; padding: .65rem 1rem; border-bottom: 1px solid #c9cfbc; }
-  figcaption strong { font: 700 1.13rem var(--serif); } figcaption span, .settings, .readings, .state span, p, noscript, .geometry span { font: .79rem/1.6 var(--sans); }
-  .settings { padding: .52rem 1rem; }
-  select, button { border: 1px solid #819583; border-radius: 3px; color: #284c37; background: transparent; padding: .34rem .63rem; font: 600 .82rem/1.5 var(--sans); }
-  select { margin-left: .2rem; }button[data-play]{background: #284c37; color:#faf9f3;}button:disabled{opacity:.46;cursor:default}
-  button:not(:disabled):hover { box-shadow: inset 0 0 0 1px currentColor; }select:focus-visible,button:focus-visible{outline:2px solid #a05537;outline-offset:2px}
-  svg {display:block;width:100%;background:#f4f2e8;}svg text{font:12px var(--sans);fill:#4a644f}.mass {text-anchor: middle; font: italic 24px Georgia,serif; fill: #fff6e5;}
-  .track{max-height:185px;border-block:1px solid #d2d7c7}.geometry{display:grid;grid-template-columns:1fr 1fr;background:#f4f2e8;border-bottom:1px solid #d2d7c7;}
-  .geometry div{min-width:0;padding:.45rem .5rem;text-align:center}.geometry div+div{border-left:1px solid #d2d7c7}.geometry h3{margin:0;font:700 .88rem var(--serif)}
-  .geometry svg{height:clamp(112px,13vw,158px)}.geometry span{font-size:.72rem}
-  .state{padding:.65rem 1rem .15rem}.state strong{font:700 1.03rem var(--serif)}.state span:last-child{color:#93472e}
-  .readings{padding:0 1rem .55rem;gap:.2rem .9rem}.readings b,output{font-family:var(--mono)}
-  .controls{padding:0 1rem;gap:.4rem}p,noscript{display:block;margin:.6rem 1rem .85rem;color:#465c4c}
+  .track {max-width:540px;aspect-ratio:540/155}
+  svg text{font:12px var(--sans);fill:#4a644f}.track .mass{text-anchor:middle;font:italic 24px Georgia,serif;fill:#fff6e5}
+  .geometry {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:460px;margin:.35rem auto}
+  .geometry>div {min-width:0;text-align:center}
+  .panel-name {display:block;font:600 .85rem/1.45 var(--sans)}
+  .geometry svg {display:block;margin:auto;height:auto;width:100%;max-width:158px;aspect-ratio:190/184}
+  .geometry span {display:block;color:#5c695e;font-size:.75rem}
+  .settings {padding-top:.35rem}.state strong{font-weight:600}
+  .state span:last-child{color:#93472e}.readings b{font-family:var(--mono);font-variant-numeric:tabular-nums;font-weight:500}
+  @media(max-width:420px){.geometry svg{max-width:120px}}
 </style>
