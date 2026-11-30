@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="266" viewBox="0 0 560 266" role="img" aria-label="交替加减的五次数轴移动" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif"><title>交替加减的五次数轴移动</title><rect width="560" height="266" rx="10" fill="#f8f6ed"/>
+<text x="25.00" y="31.00" font-size="19" fill="#233b31" text-anchor="start" font-weight="600">在同一把尺上，再加一点、再退一点</text>
+<line x1="43.00" y1="217.00" x2="530.20" y2="217.00" stroke="#cbd7c6" stroke-width="2"/>
+<line x1="407.42" y1="47.00" x2="407.42" y2="218.00" stroke="#397353" stroke-width="2" stroke-dasharray="4 5"/>
+<text x="407.42" y="243.00" font-size="18" fill="#397353" text-anchor="middle" font-weight="400">π</text>
+<line x1="43.00" y1="57.00" x2="507.00" y2="57.00" stroke="#397353" stroke-width="2.3"/>
+<polyline points="500.18,61.18 507.00,57.00 500.18,52.82" stroke="#397353" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="507.00" cy="57.00" r="3.5" fill="#a65538"/>
+<text x="275.00" y="52.00" font-size="14" fill="#233b31" text-anchor="middle" font-weight="400">+4</text>
+<line x1="507.00" y1="87.00" x2="352.33" y2="87.00" stroke="#a65538" stroke-width="2.3"/>
+<polyline points="359.15,82.82 352.33,87.00 359.15,91.18" stroke="#a65538" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="352.33" cy="87.00" r="3.5" fill="#a65538"/>
+<text x="429.67" y="82.00" font-size="14" fill="#233b31" text-anchor="middle" font-weight="400">−4/3</text>
+<line x1="352.33" y1="117.00" x2="445.13" y2="117.00" stroke="#397353" stroke-width="2.3"/>
+<polyline points="438.31,121.18 445.13,117.00 438.31,112.82" stroke="#397353" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="445.13" cy="117.00" r="3.5" fill="#a65538"/>
+<text x="398.73" y="112.00" font-size="14" fill="#233b31" text-anchor="middle" font-weight="400">+4/5</text>
+<line x1="445.13" y1="147.00" x2="378.85" y2="147.00" stroke="#a65538" stroke-width="2.3"/>
+<polyline points="385.67,142.82 378.85,147.00 385.67,151.18" stroke="#a65538" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="378.85" cy="147.00" r="3.5" fill="#a65538"/>
+<text x="411.99" y="142.00" font-size="14" fill="#233b31" text-anchor="middle" font-weight="400">−4/7</text>
+<line x1="378.85" y1="177.00" x2="430.40" y2="177.00" stroke="#397353" stroke-width="2.3"/>
+<polyline points="423.58,181.18 430.40,177.00 423.58,172.82" stroke="#397353" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="430.40" cy="177.00" r="3.5" fill="#a65538"/>
+<text x="404.63" y="172.00" font-size="14" fill="#233b31" text-anchor="middle" font-weight="400">+4/9</text>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="266" viewBox="0 0 560 266" role="img" aria-label="尼拉坎塔的前三个修正分数" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif"><title>尼拉坎塔的前三个修正分数</title><rect width="560" height="266" rx="10" fill="#f8f6ed"/>
+<text x="25.00" y="31.00" font-size="19" fill="#233b31" text-anchor="start" font-weight="600">从 3 开始，三个连续整数相乘做分母</text>
+<text x="35.00" y="83.00" font-size="18" fill="#397353" text-anchor="start" font-weight="400">加上</text>
+<text x="99.00" y="121.00" font-size="23" fill="#233b31" text-anchor="middle" font-weight="400">4</text>
+<line x1="35.00" y1="131.00" x2="167.00" y2="131.00" stroke="#397353" stroke-width="2.4"/>
+<rect x="35.00" y="144.00" width="40.00" height="37.00" rx="0" fill="#d9e7d5" stroke="none"/>
+<text x="55.00" y="170.00" font-size="20" fill="#233b31" text-anchor="middle" font-weight="400">2</text>
+<rect x="79.00" y="144.00" width="40.00" height="37.00" rx="0" fill="#d9e7d5" stroke="none"/>
+<text x="99.00" y="170.00" font-size="20" fill="#233b31" text-anchor="middle" font-weight="400">3</text>
+<rect x="123.00" y="144.00" width="40.00" height="37.00" rx="0" fill="#d9e7d5" stroke="none"/>
+<text x="143.00" y="170.00" font-size="20" fill="#233b31" text-anchor="middle" font-weight="400">4</text>
+<text x="100.00" y="210.00" font-size="17" fill="#397353" text-anchor="middle" font-weight="400">= 1/6</text>
+<text x="212.00" y="83.00" font-size="18" fill="#a65538" text-anchor="start" font-weight="400">减去</text>
+<text x="276.00" y="121.00" font-size="23" fill="#233b31" text-anchor="middle" font-weight="400">4</text>
+<line x1="212.00" y1="131.00" x2="344.00" y2="131.00" stroke="#a65538" stroke-width="2.4"/>
+<rect x="212.00" y="144.00" width="40.00" height="37.00" rx="0" fill="#f1ddc7" stroke="none"/>
+<text x="232.00" y="170.00" font-size="20" fill="#233b31" text-anchor="middle" font-weight="400">4</text>
+<rect x="256.00" y="144.00" width="40.00" height="37.00" rx="0" fill="#f1ddc7" stroke="none"/>
+<text x="276.00" y="170.00" font-size="20" fill="#233b31" text-anchor="middle" font-weight="400">5</text>
+<rect x="300.00" y="144.00" width="40.00" height="37.00" rx="0" fill="#f1ddc7" stroke="none"/>
+<text x="320.00" y="170.00" font-size="20" fill="#233b31" text-anchor="middle" font-weight="400">6</text>
+<text x="277.00" y="210.00" font-size="17" fill="#a65538" text-anchor="middle" font-weight="400">= 1/30</text>
+<text x="389.00" y="83.00" font-size="18" fill="#397a83" text-anchor="start" font-weight="400">再加上</text>
+<text x="453.00" y="121.00" font-size="23" fill="#233b31" text-anchor="middle" font-weight="400">4</text>
+<line x1="389.00" y1="131.00" x2="521.00" y2="131.00" stroke="#397a83" stroke-width="2.4"/>
+<rect x="389.00" y="144.00" width="40.00" height="37.00" rx="0" fill="#d9e7d5" stroke="none"/>
+<text x="409.00" y="170.00" font-size="20" fill="#233b31" text-anchor="middle" font-weight="400">6</text>
+<rect x="433.00" y="144.00" width="40.00" height="37.00" rx="0" fill="#d9e7d5" stroke="none"/>
+<text x="453.00" y="170.00" font-size="20" fill="#233b31" text-anchor="middle" font-weight="400">7</text>
+<rect x="477.00" y="144.00" width="40.00" height="37.00" rx="0" fill="#d9e7d5" stroke="none"/>
+<text x="497.00" y="170.00" font-size="20" fill="#233b31" text-anchor="middle" font-weight="400">8</text>
+<text x="454.00" y="210.00" font-size="17" fill="#397a83" text-anchor="middle" font-weight="400">= 1/84</text>
+</svg>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 250" role="img">
+<title>双指数换元怎样重新布置取样点</title><desc>上排是 t 等距的七点，下排用 tanh(sinh t) 计算相应的 x，端部点距明显缩短。</desc>
+<rect width="640" height="250" rx="7" fill="#faf9f2"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="25" y="35" text-anchor="start" fill="#273b31" font-size="22" font-weight="650">同样的七个点，换一把坐标尺</text>
+<line x1="80" y1="83" x2="83.78" y2="183" stroke="#a4b7a0" stroke-width="1.5"/>
+<circle cx="80" cy="80" r="5" fill="#28583f"/>
+<circle cx="83.78" cy="181" r="5" fill="#a24e32"/>
+<line x1="160" y1="83" x2="119.3" y2="183" stroke="#a4b7a0" stroke-width="1.5"/>
+<circle cx="160" cy="80" r="5" fill="#28583f"/>
+<circle cx="119.3" cy="181" r="5" fill="#a24e32"/>
+<line x1="240" y1="83" x2="203.71" y2="183" stroke="#a4b7a0" stroke-width="1.5"/>
+<circle cx="240" cy="80" r="5" fill="#28583f"/>
+<circle cx="203.71" cy="181" r="5" fill="#a24e32"/>
+<line x1="320" y1="83" x2="320" y2="183" stroke="#a4b7a0" stroke-width="1.5"/>
+<circle cx="320" cy="80" r="5" fill="#28583f"/>
+<circle cx="320" cy="181" r="5" fill="#a24e32"/>
+<line x1="400" y1="83" x2="436.29" y2="183" stroke="#a4b7a0" stroke-width="1.5"/>
+<circle cx="400" cy="80" r="5" fill="#28583f"/>
+<circle cx="436.29" cy="181" r="5" fill="#a24e32"/>
+<line x1="480" y1="83" x2="520.7" y2="183" stroke="#a4b7a0" stroke-width="1.5"/>
+<circle cx="480" cy="80" r="5" fill="#28583f"/>
+<circle cx="520.7" cy="181" r="5" fill="#a24e32"/>
+<line x1="560" y1="83" x2="556.22" y2="183" stroke="#a4b7a0" stroke-width="1.5"/>
+<circle cx="560" cy="80" r="5" fill="#28583f"/>
+<circle cx="556.22" cy="181" r="5" fill="#a24e32"/>
+<line x1="71" y1="80" x2="570" y2="80" stroke="#28583f" stroke-width="2"/>
+<line x1="71" y1="181" x2="570" y2="181" stroke="#a24e32" stroke-width="2"/>
+<text x="39" y="84" text-anchor="start" fill="#273b31" font-size="19" font-weight="400">t</text>
+<text x="39" y="185" text-anchor="start" fill="#273b31" font-size="19" font-weight="400">x</text>
+<text x="320" y="64" text-anchor="middle" fill="#273b31" font-size="17" font-weight="400">原来每格相距 0.5</text>
+<text x="320" y="213" text-anchor="middle" fill="#273b31" font-size="19" font-weight="400">变换后越靠近 ±1，点越密</text>
+</g>
+</svg>

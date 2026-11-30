@@ -27,6 +27,7 @@
 </section>
 
 <script>
+  import {onFigureVisible} from '../../lib/on-figure-visible';
   // Each modular product is below (8 × 10,000 + 6)² < 2⁵³.
   function power16Mod(exponent: number, modulus: number) {
     let factor = 16 % modulus;
@@ -81,37 +82,38 @@
     }
   }
 
-  const lab = document.querySelector<HTMLElement>('#digit-lab')!;
-  const form = lab.querySelector('form')!;
-  const input = form.querySelector('input')!;
-  const error = lab.querySelector<HTMLElement>('[data-digit-error]')!;
-  const blocks = lab.querySelectorAll('.digit-strip li');
-  const field = (name: string) => lab.querySelector('[data-' + name + ']')!;
-  const compute = () => {
-    const start = input.valueAsNumber;
-    try {
-      const { digits, places } = extractBlock(start);
-      for (const [i, block] of Array.from(blocks).entries()) {
-        block.querySelector('strong')!.textContent = digits[i];
-        block.querySelector('span')!.textContent = '第 ' + (start + i) + ' 位';
+  onFigureVisible('#digit-lab', lab => {
+    const form = lab.querySelector('form')!;
+    const input = form.querySelector('input')!;
+    const error = lab.querySelector<HTMLElement>('[data-digit-error]')!;
+    const blocks = lab.querySelectorAll('.digit-strip li');
+    const field = (name: string) => lab.querySelector('[data-' + name + ']')!;
+    const compute = () => {
+      const start = input.valueAsNumber;
+      try {
+        const { digits, places } = extractBlock(start);
+        for (const [i, block] of Array.from(blocks).entries()) {
+          block.querySelector('strong')!.textContent = digits[i];
+          block.querySelector('span')!.textContent = '第 ' + (start + i) + ' 位';
+        }
+        field('window').textContent = start + '–' + (start + 5);
+        field('shift').textContent = String(start - 1);
+        field('head').textContent = String(start);
+        field('tail').textContent = String(places);
+        field('residue').textContent = '16^' + (start - 1) + ' mod 5 = ' + power16Mod(start - 1, 5);
+        field('certified').textContent = digits;
+        error.hidden = true;
+      } catch (cause) {
+        error.textContent = cause instanceof Error ? cause.message : '计算未完成，请重新输入起始位。';
+        error.hidden = false;
       }
-      field('window').textContent = start + '–' + (start + 5);
-      field('shift').textContent = String(start - 1);
-      field('head').textContent = String(start);
-      field('tail').textContent = String(places);
-      field('residue').textContent = '16^' + (start - 1) + ' mod 5 = ' + power16Mod(start - 1, 5);
-      field('certified').textContent = digits;
-      error.hidden = true;
-    } catch (cause) {
-      error.textContent = cause instanceof Error ? cause.message : '计算未完成，请重新输入起始位。';
-      error.hidden = false;
-    }
-  };
-  form.addEventListener('submit', event => {
-    event.preventDefault();
+    };
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      compute();
+    });
     compute();
   });
-  compute();
 </script>
 
 <style>

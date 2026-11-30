@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 250" role="img">
+<title>逻辑斯蒂映射的蛛网图</title><desc>每次先竖直到绿色抛物线，再水平回到虚线 y=x，就能把本轮输出用作下一轮输入。</desc>
+<rect width="640" height="250" rx="7" fill="#faf9f2"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<line x1="51" y1="211" x2="248" y2="211" stroke="#7f8a78" stroke-width="2"/>
+<line x1="51" y1="211" x2="51" y2="41" stroke="#7f8a78" stroke-width="2"/>
+<line x1="51" y1="211" x2="248" y2="41" stroke="#7f8a78" stroke-width="1" stroke-dasharray="4 3"/>
+<polyline points="51,211 53.46,202.61 55.92,194.43 58.39,186.46 60.85,178.7 63.31,171.16 65.78,163.82 68.24,156.71 70.7,149.8 73.16,143.11 75.62,136.62 78.09,130.36 80.55,124.3 83.01,118.46 85.47,112.83 87.94,107.41 90.4,102.2 92.86,97.21 95.33,92.42 97.79,87.86 100.25,83.5 102.71,79.36 105.18,75.43 107.64,71.71 110.1,68.2 112.56,64.91 115.03,61.82 117.49,58.96 119.95,56.3 122.41,53.86 124.88,51.62 127.34,49.61 129.8,47.8 132.26,46.21 134.72,44.83 137.19,43.66 139.65,42.7 142.11,41.96 144.57,41.43 147.04,41.11 149.5,41 151.96,41.11 154.43,41.43 156.89,41.96 159.35,42.7 161.81,43.66 164.27,44.82 166.74,46.21 169.2,47.8 171.66,49.61 174.12,51.62 176.59,53.86 179.05,56.3 181.51,58.96 183.98,61.83 186.44,64.91 188.9,68.2 191.36,71.71 193.82,75.43 196.29,79.36 198.75,83.5 201.21,87.86 203.68,92.43 206.14,97.21 208.6,102.2 211.06,107.41 213.52,112.82 215.99,118.46 218.45,124.3 220.91,130.36 223.38,136.62 225.84,143.11 228.3,149.8 230.76,156.71 233.23,163.83 235.69,171.16 238.15,178.7 240.61,186.46 243.07,194.42 245.54,202.61 248,211" fill="none" stroke="#28583f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="79.14,211 79.14,127.73 147.49,127.73 147.49,41.07 247.92,41.07 247.92,210.72 51.33,210.72" fill="none" stroke="#a24e32" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="44" y="233" text-anchor="start" fill="#273b31" font-size="16" font-weight="400">0</text>
+<text x="243" y="233" text-anchor="start" fill="#273b31" font-size="16" font-weight="400">1</text>
+<text x="35" y="52" text-anchor="start" fill="#273b31" font-size="16" font-weight="400">1</text>
+<text x="295" y="42" text-anchor="start" fill="#273b31" font-size="22" font-weight="650">从 1/7 出发</text>
+<text x="303" y="82" text-anchor="start" fill="#28583f" font-size="21" font-weight="400">x₀  =  0.14286</text>
+<text x="303" y="122" text-anchor="start" fill="#a24e32" font-size="21" font-weight="400">x₁  =  0.48980</text>
+<text x="303" y="162" text-anchor="start" fill="#28583f" font-size="21" font-weight="400">x₂  =  0.99958</text>
+<text x="303" y="202" text-anchor="start" fill="#a24e32" font-size="21" font-weight="400">x₃  =  0.00167</text>
+</g>
+</svg>

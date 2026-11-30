@@ -76,7 +76,8 @@ const middleTick = (steps: number) => Math.round(steps/2).toLocaleString('en-US'
   <noscript>启用 JavaScript 后可调整尺度。当前图为 h = 0.01 的轨道。</noscript>
 </figure>
 <script>
-  for (const lab of document.querySelectorAll<HTMLElement>('.escape-lab')) {
+  import {onFigureVisible} from '../../lib/on-figure-visible';
+  onFigureVisible('.escape-lab', lab => {
     const states = JSON.parse(lab.dataset.traces!) as Array<{
       steps: number; inside: number; entry: number; exit: number; hText: string; estimate: string; line: string;
     }>;
@@ -94,7 +95,7 @@ const middleTick = (steps: number) => Math.round(steps/2).toLocaleString('en-US'
       }
       slider.setAttribute('aria-valuetext', 'h = ' + trace.hText);
     });
-  }
+  });
 </script>
 <style>
   .escape-lab { min-width:0; margin:0; background:#faf9f3; color:#284c37; border:1px solid #c4cdbb; border-radius:4px; overflow:hidden; }

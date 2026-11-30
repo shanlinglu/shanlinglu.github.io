@@ -1,12 +1,13 @@
 ---
 import { ArrowLeft, ArrowUpRight } from '@lucide/astro';
+import { renderArticle } from '../lib/article-markdown';
 import Shell from '../layouts/Shell.astro';
 import { getCollectionArticles } from '../lib/collection-articles';
 import type { getWorks } from '../lib/works';
 
 interface Props { work: ReturnType<typeof getWorks>[number] }
 const { work } = Astro.props;
-const { Content } = work;
+const introduction = await renderArticle(work.content);
 const articles = getCollectionArticles(work.slug);
 ---
 
@@ -16,7 +17,7 @@ const articles = getCollectionArticles(work.slug);
     <header class="archive-head">
       <h1 id="collection-title">{work.title}</h1>
       <p>{work.summary}</p>
-      <div class="archive-details prose"><Content /></div>
+      <div class="archive-details prose" set:html={introduction}/>
     </header>
     <ol class="article-list" aria-label="文章列表">
       {articles.map(article => (

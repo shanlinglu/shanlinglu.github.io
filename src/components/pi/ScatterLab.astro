@@ -1,0 +1,36 @@
+<figure data-scatter>
+  <canvas width="440" height="440" aria-label="方格纸上，绿色圆点落在圆内，棕色叉号落在圆外。"></canvas>
+  <figcaption>亲手投点。<output aria-live="polite">还没有投点</output></figcaption>
+  <div>{[100,1000,10000].map(n => <button type="button" data-add={n}>投 {n.toLocaleString('zh-CN')} 点</button>)}<button type="button" data-reset>清空</button></div>
+</figure>
+<script>
+  import {onFigureVisible} from '../../lib/on-figure-visible';
+  onFigureVisible('[data-scatter]', figure => {
+    const canvas=figure.querySelector('canvas')!;
+    const pen=canvas.getContext('2d')!;
+    const output=figure.querySelector('output')!;
+    const size=canvas.width, radius=size/2-2;
+    let total=0, inside=0;
+    function reset(){
+      total=inside=0;
+      pen.clearRect(0,0,size,size);
+      pen.beginPath(); pen.arc(size/2,size/2,radius,0,2*Math.PI);pen.strokeStyle='#60816b';pen.stroke();
+      output.textContent='还没有投点';
+    }
+    function toss(n:number) {
+      for(let i=0;i<n;i++){
+        const x=2*Math.random()-1,y=2*Math.random()-1;
+        const px=size/2+x*radius,py=size/2+y*radius;
+        pen.beginPath();
+        if(x*x+y*y<=1){inside++;pen.fillStyle='#3a72566e';pen.arc(px,py,1.6,0,2*Math.PI);pen.fill();}
+        else{pen.strokeStyle='#aa5f4299';pen.moveTo(px-1.6,py-1.6);pen.lineTo(px+1.6,py+1.6);pen.moveTo(px-1.6,py+1.6);pen.lineTo(px+1.6,py-1.6);pen.stroke();}
+      }
+      total+=n;
+      output.textContent='圆内 '+inside+' / 共 '+total+' 点，估值 '+(4*inside/total).toFixed(5);
+    }
+    figure.querySelectorAll<HTMLButtonElement>('[data-add]').forEach(b=>b.addEventListener('click',()=>toss(Number(b.dataset.add))));
+    figure.querySelector('[data-reset]')!.addEventListener('click',reset);
+    reset();
+  });
+</script>
+<style>figure{margin:1em auto;text-align:center}canvas{max-width:100%;width:290px;display:block;margin:auto;border:1px solid #b8c6b7;background:#fcfcf6}button{font:inherit;font-size:.83rem;background:transparent;border:1px solid #bfccbd;border-radius:3px;padding:5px 9px;margin:2px;color:#365541}</style>

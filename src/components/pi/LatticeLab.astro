@@ -28,7 +28,8 @@ const initialPixels = "M-0.5 -5.5h1v1h-1z M-3.5 -4.5h7v1h-7z M-4.5 -3.5h9v1h-9z 
 </figure>
 
 <script>
-  for (const lab of document.querySelectorAll<HTMLElement>('[data-lattice-lab]')) {
+  import {onFigureVisible} from '../../lib/on-figure-visible';
+  onFigureVisible('[data-lattice-lab]', lab => {
     const slider = lab.querySelector<HTMLInputElement>('input')!;
     const plot = lab.querySelector<SVGSVGElement>('.plot')!;
 
@@ -59,7 +60,7 @@ const initialPixels = "M-0.5 -5.5h1v1h-1z M-3.5 -4.5h7v1h-7z M-4.5 -3.5h9v1h-9z 
 
     slider.addEventListener('input', render);
     render();
-  }
+  });
 </script>
 
 <style>

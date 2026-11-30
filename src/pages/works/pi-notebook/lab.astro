@@ -1,38 +1,6 @@
 ---
-import Shell from '../../../layouts/Shell.astro';
-import PolygonPlate from '../../../components/pi/PolygonPlate.astro';
-import LatticeLab from '../../../components/pi/LatticeLab.astro';
-import NeedleLab from '../../../components/pi/NeedleLab.astro';
-import CollisionLab from '../../../components/pi/CollisionLab.astro';
-import SeriesLab from '../../../components/pi/SeriesLab.astro';
-import DigitLab from '../../../components/pi/DigitLab.astro';
-import EscapeLab from '../../../components/pi/EscapeLab.astro';
-import {notebookPath as base} from '../../../lib/pi-notebook';
-import '../../../styles/pi-notebook.css';
-const topics = [
-  ['polygon','割圆'], ['lattice','格点'], ['needles','投针'], ['collisions','碰撞'], ['sums','级数'], ['digit-lab','取位'], ['escape-lab','分形']
-];
+import LegacyRedirect from '../../../components/pi/LegacyRedirect.astro';
+import {chapters} from '../../../lib/pi-notebook';
+const aliases = Object.fromEntries(chapters.flatMap(c=>c.methods.filter(m=>m.lab).map(m=>[m.lab === 'digits' ? 'digit-lab' : m.lab === 'escape' ? 'escape-lab' : m.lab,m.id])));
 ---
-<Shell title="圆周率实验台" description="把多边形的边数翻倍，投下布丰的针，数出木块碰撞，再直接提取圆周率的十六进制数字。">
-  <div class="pi-wrap lab-wrap">
-    <a href={base} class="back pi-back">← 圆周率手记 · 全部方法</a>
-    <header class="pi-chapter-head"><h1>圆周率实验台</h1><p>每台实验都能从头复算。试着先猜下一步的结果，再改变边数、样本数或截断项数。</p></header>
-    <nav class="lab-links" aria-label="选一个实验">{topics.map(([id,title])=><a href={'#'+id}>{title}</a>)}<a href="/assets/works/pi-notebook/experiment.html">随机投点 ↗</a></nav>
-    <section id="polygon" class="lab-row"><div><h2>一条弧能夹得多紧？</h2><p>绿色多边形在单位圆内，金色虚线在圆外。每把边数翻一倍，两者的半周长都会靠近 π。拖到图上已经分不清三条线时，再看上下界还差多少。</p><a href={base+'geometry/#阿基米德的内外接周长'}>读割圆的递推式 →</a></div><PolygonPlate/></section>
-    <section id="lattice" class="lab-row"><div><h2>给圆铺上方砖</h2><p>以圆里的每个整点为中心铺一块单位方砖。改变半径，看看哪些方砖伸出圆外，圆边又有哪些地方漏铺。两种面积会互相抵消。</p><a href={base+'geometry/#高斯圆问题的像素计数'}>读边界带的面积估计 →</a></div><LatticeLab/></section>
-    <section id="needles" class="lab-row"><div><h2>针尖落在哪一侧？</h2><p>只有穿过平行线的针才算命中。投得越多，命中比例通常越接近 2/π。观察同一批投针中，哪一步的估值反而走远了。</p><a href={base+'random/#布丰投针'}>读投针概率的推导 →</a></div><NeedleLab/></section>
-    <section id="collisions" class="lab-row"><div><h2>数木块相撞的声音</h2><p>小块被大块撞向墙壁，又弹回去。把质量比从 1 改为 100、10,000，比较要撞几次，两块才能都向右离开。</p><a href={base+'physics/#伽尔佩林的碰撞计数'}>读速度平面上的反射 →</a></div><CollisionLab/></section>
-    <section id="sums" class="lab-row"><div><h2>写到第几项才够？</h2><p>把四种求和公式停在同一步。缓慢交替的莱布尼茨级数和梅钦的反正切组合，同样写在一张纸上，却能给出很不同的误差。</p><a href={base+'series/'}>读四种级数的来历 →</a></div><SeriesLab/></section>
-    <div class="lab-row"><div><h2>从远处开始读数</h2><p>无需逐位算出前面的小数。选一个起始位置，查看模幂余数如何决定一小段连续的十六进制数码。</p><a href={base+'digits/'}>读数字提取算法 →</a></div><DigitLab/></div>
-    <div class="lab-row"><div><h2>在分形边缘数脚步</h2><p>将参数轻轻推过曼德勃罗集的尖点。轨道在半途几乎停住，随后迅速逃逸。把参数再移近一点，看看轨道在哪一段停留最久。</p><a href={base+'dynamics/#曼德勃罗集尖点的逃逸计数'}>读逃逸计数的极限证明 →</a></div><EscapeLab/></div>
-  </div>
-</Shell>
-<style>
-  .lab-wrap{max-width:1080px}.lab-links{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 30px}
-  .lab-links a{padding:7px 14px;border:1px solid #bec8b6;color:#355d40;border-radius:2px;font-size:.86rem;background:#f4f5ec}
-  .lab-links a:hover{background:#e6ecdE}.lab-row{display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);gap:clamp(25px,6vw,80px);align-items:start;border-top:1px solid var(--line);padding:30px 0;scroll-margin-top:16px}
-  .lab-row>div:first-child p{line-height:1.9;color:#4a5b4b}.lab-row h2{font-size:clamp(1.55rem,2.7vw,2.1rem);margin:8px 0}
-  .lab-row>div:first-child a{color:#436448;text-decoration:underline;text-underline-offset:4px;font-size:.88rem}
-  .lab-row> :last-child{min-width:0}.lab-row :global(figure){margin:0}
-  @media(max-width:720px){.lab-row{grid-template-columns:1fr;gap:16px;padding:21px 0}.lab-links{gap:6px}.lab-row>div:first-child p{margin:.5rem 0}}
-</style>
+<LegacyRedirect fallback="contents" aliases={aliases}/>

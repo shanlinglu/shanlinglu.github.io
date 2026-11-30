@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 250" role="img">
+<title>十六进制小数点右移</title><desc>上方是 π 的十六进制前缀，下方演示乘以 256 后，原来的第三位成了小数第一位。</desc>
+<rect width="640" height="250" rx="7" fill="#faf9f2"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="34" y="34" text-anchor="start" fill="#273b31" font-size="23" font-weight="650">乘 16²，小数点向右移动两格</text>
+<text x="40" y="100" text-anchor="start" fill="#7f8a78" font-size="28" font-weight="400">3</text>
+<circle cx="87" cy="97" r="3.4" fill="#a24e32"/>
+<rect x="96" y="65" width="48" height="50" fill="#f2ead8" rx="4"/>
+<text x="120" y="99" text-anchor="middle" fill="#273b31" font-size="27" font-weight="650">2</text>
+<rect x="152" y="65" width="48" height="50" fill="#f2ead8" rx="4"/>
+<text x="176" y="99" text-anchor="middle" fill="#273b31" font-size="27" font-weight="650">4</text>
+<rect x="208" y="65" width="48" height="50" fill="#f2ead8" rx="4"/>
+<text x="232" y="99" text-anchor="middle" fill="#273b31" font-size="27" font-weight="650">3</text>
+<rect x="264" y="65" width="48" height="50" fill="#f2ead8" rx="4"/>
+<text x="288" y="99" text-anchor="middle" fill="#273b31" font-size="27" font-weight="650">F</text>
+<rect x="320" y="65" width="48" height="50" fill="#f2ead8" rx="4"/>
+<text x="344" y="99" text-anchor="middle" fill="#273b31" font-size="27" font-weight="650">6</text>
+<rect x="376" y="65" width="48" height="50" fill="#f2ead8" rx="4"/>
+<text x="400" y="99" text-anchor="middle" fill="#273b31" font-size="27" font-weight="650">A</text>
+<text x="40" y="185" text-anchor="start" fill="#7f8a78" font-size="28" font-weight="400">324</text>
+<circle cx="183" cy="182" r="3.4" fill="#a24e32"/>
+<rect x="192" y="150" width="48" height="50" fill="#d3e2ce" rx="4"/>
+<text x="216" y="184" text-anchor="middle" fill="#28583f" font-size="27" font-weight="650">3</text>
+<rect x="248" y="150" width="48" height="50" fill="#f2ead8" rx="4"/>
+<text x="272" y="184" text-anchor="middle" fill="#273b31" font-size="27" font-weight="650">F</text>
+<rect x="304" y="150" width="48" height="50" fill="#f2ead8" rx="4"/>
+<text x="328" y="184" text-anchor="middle" fill="#273b31" font-size="27" font-weight="650">6</text>
+<rect x="360" y="150" width="48" height="50" fill="#f2ead8" rx="4"/>
+<text x="384" y="184" text-anchor="middle" fill="#273b31" font-size="27" font-weight="650">A</text>
+<line x1="233" y1="119" x2="216" y2="143" stroke="#a24e32" stroke-width="2.5"/><polygon points="216,143 217.95,133.19 224.61,137.91" fill="#a24e32"/>
+<text x="415" y="185" text-anchor="start" fill="#28583f" font-size="21" font-weight="650">第 3 位 = 3</text>
+<text x="320" y="232" text-anchor="middle" fill="#273b31" font-size="19" font-weight="400">BBP 通过分子取余，直接计算移动后的小数部分</text>
+</g>
+</svg>

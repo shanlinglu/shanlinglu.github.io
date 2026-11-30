@@ -1,42 +1,8 @@
 ---
-import {ArrowLeft, ArrowRight} from '@lucide/astro';
-import Shell from '../../../layouts/Shell.astro';
-import Convergence from '../../../components/pi/Convergence.astro';
-import {chapters, mathMarkdown, notebookPath} from '../../../lib/pi-notebook';
-import 'katex/dist/katex.min.css';
-import '../../../styles/pi-notebook.css';
-export function getStaticPaths() {
-  return chapters.map((chapter, i) => ({params: {chapter: chapter.slug}, props: {chapter, i}}));
+import LegacyRedirect from '../../../components/pi/LegacyRedirect.astro';
+import {chapters} from '../../../lib/pi-notebook';
+export function getStaticPaths(){
+  return chapters.map(c=>({params:{chapter:c.slug},props:{chapter:c.slug}}));
 }
-const {chapter, i} = Astro.props;
-const intro = await mathMarkdown(chapter.intro);
-const methods = await Promise.all(chapter.methods.map(async m => ({...m, html: await mathMarkdown(m.body)})));
-const labLinks: Record<string, [string,string]> = {
-  '阿基米德的内外接周长': ['lab/#polygon','把多边形的边数翻倍'],
-  '高斯圆问题的像素计数': ['lab/#lattice','拖动半径，查看边缘的像素'],
-  '四分之一圆投点': ['/assets/works/pi-notebook/experiment.html','亲手撒一把点'],
-  '布丰投针': ['lab/#needles','在平行线上投针'],
-  '伽尔佩林的碰撞计数': ['lab/#collisions','改变质量比，逐次数碰撞'],
-  '梅钦的反正切分解': ['lab/#sums','比较四种级数的误差'],
-  'BBP 公式与十六进制指定位': ['lab/#digit-lab','提取指定位置的六个数码'],
-  '曼德勃罗集尖点的逃逸计数': ['lab/#escape-lab','在尖点附近追踪轨道'],
-};
 ---
-<Shell title={chapter.title + ' · 圆周率手记'} description={chapter.description}>
-  <div class="pi-wrap">
-    <a href={notebookPath} class="back pi-back"><ArrowLeft size={14}/> 圆周率手记 · 全部方法</a>
-    <header class="pi-chapter-head"><div class="pi-byline">第 {Number(chapter.number)} 章 <span>／</span> {methods.length} 种方法</div><h1>{chapter.title}</h1><p>{chapter.description}</p></header>
-    <div class="pi-reader">
-      <nav class="pi-toc" aria-label="本章方法"><details open><summary>本章方法</summary><ol>{methods.map(m=><li><a href={'#'+encodeURIComponent(m.id)}>{m.title}</a></li>)}</ol></details><a class="pi-text-link" href={notebookPath+'lab/'}>去实验台 ↗</a></nav>
-      <article class="pi-article"><div class="pi-prose pi-opening" set:html={intro}/>
-        {methods.map((m, j) => <section id={m.id} class="pi-method"><div class="pi-method-head"><span>{chapter.number}.{String(j+1).padStart(2,'0')}</span><h2>{m.title}</h2></div>
-          <div class="pi-prose" set:html={m.html}/>
-          {labLinks[m.title] && <a class="pi-button" href={labLinks[m.title][0].startsWith('/') ? labLinks[m.title][0] : notebookPath + labLinks[m.title][0]}>{labLinks[m.title][1]} ↗</a>}
-          <Convergence title={m.title} figure={m.figure}/>
-          <a class="pi-return" href="#main">↑ 返回本章目录</a>
-        </section>)}
-        <nav class="pi-prev-next" aria-label="章节导航"><a href={chapters[i-1]?.href ?? notebookPath}>← {chapters[i-1]?.title ?? '全部方法'}</a><a href={chapters[i+1]?.href ?? notebookPath}>{chapters[i+1]?.title ?? '全部方法'} <ArrowRight size={14}/></a></nav>
-      </article>
-    </div>
-  </div>
-</Shell>
+<LegacyRedirect fallback={Astro.props.chapter}/>

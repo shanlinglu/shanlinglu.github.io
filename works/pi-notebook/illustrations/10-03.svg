@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 250" role="img">
+<title>从有理数的余数算出连分数分母</title><desc>实际的小例子给出三个部分商和三个分母；最后的十六就是输入分数的分母。</desc>
+<rect width="640" height="250" rx="7" fill="#faf9f2"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="28" y="38" text-anchor="start" fill="#273b31" font-size="21" font-weight="650">取 x = 7/16，把每次除法的余数继续往下传</text>
+<text x="56" y="75" text-anchor="start" fill="#273b31" font-size="23" font-weight="400">16 = 2 × 7 + 2</text>
+<line x1="296" y1="67" x2="373" y2="67" stroke="#7f8a78" stroke-width="1.6"/><polygon points="373,67 363.87,71.08 363.87,62.92" fill="#7f8a78"/>
+<text x="400" y="75" text-anchor="start" fill="#28583f" font-size="22" font-weight="650">分母 q = 2</text>
+<text x="56" y="127" text-anchor="start" fill="#273b31" font-size="23" font-weight="400">7 = 3 × 2 + 1</text>
+<line x1="296" y1="119" x2="373" y2="119" stroke="#7f8a78" stroke-width="1.6"/><polygon points="373,119 363.87,123.08 363.87,114.92" fill="#7f8a78"/>
+<text x="400" y="127" text-anchor="start" fill="#28583f" font-size="22" font-weight="650">分母 q = 7</text>
+<text x="56" y="179" text-anchor="start" fill="#273b31" font-size="23" font-weight="400">2 = 2 × 1 + 0</text>
+<line x1="296" y1="171" x2="373" y2="171" stroke="#7f8a78" stroke-width="1.6"/><polygon points="373,171 363.87,175.08 363.87,166.92" fill="#7f8a78"/>
+<text x="400" y="179" text-anchor="start" fill="#28583f" font-size="22" font-weight="650">分母 q = 16</text>
+<text x="320" y="234" text-anchor="middle" fill="#273b31" font-size="18" font-weight="400">部分商依次为 2、3、2，最后一次余数为零</text>
+</g>
+</svg>

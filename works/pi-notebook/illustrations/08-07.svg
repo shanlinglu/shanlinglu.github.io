@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 250" role="img">
+<title>通过动态规划得到 p(4)=5</title><desc>行是可用部件，列是被分拆的数。最右列从一增加到三、四、五。</desc>
+<rect width="640" height="250" rx="7" fill="#faf9f2"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="29" y="35" text-anchor="start" fill="#273b31" font-size="22" font-weight="650">凑出 4 时，逐次放宽可用部件</text>
+<text x="93" y="71" text-anchor="middle" fill="#7f8a78" font-size="19" font-weight="400">目标和</text>
+<text x="179" y="71" text-anchor="middle" fill="#7f8a78" font-size="19" font-weight="400">0</text>
+<text x="268" y="71" text-anchor="middle" fill="#7f8a78" font-size="19" font-weight="400">1</text>
+<text x="357" y="71" text-anchor="middle" fill="#7f8a78" font-size="19" font-weight="400">2</text>
+<text x="446" y="71" text-anchor="middle" fill="#7f8a78" font-size="19" font-weight="400">3</text>
+<text x="535" y="71" text-anchor="middle" fill="#7f8a78" font-size="19" font-weight="400">4</text>
+<text x="99" y="108" text-anchor="middle" fill="#273b31" font-size="17" font-weight="400">只用 1</text>
+<rect x="161" y="87" width="35" height="28" fill="#f2ead8" rx="3"/>
+<text x="178.5" y="107" text-anchor="middle" fill="#273b31" font-size="18" font-weight="400">1</text>
+<rect x="250" y="87" width="35" height="28" fill="#f2ead8" rx="3"/>
+<text x="267.5" y="107" text-anchor="middle" fill="#273b31" font-size="18" font-weight="400">1</text>
+<rect x="339" y="87" width="35" height="28" fill="#f2ead8" rx="3"/>
+<text x="356.5" y="107" text-anchor="middle" fill="#273b31" font-size="18" font-weight="400">1</text>
+<rect x="428" y="87" width="35" height="28" fill="#f2ead8" rx="3"/>
+<text x="445.5" y="107" text-anchor="middle" fill="#273b31" font-size="18" font-weight="400">1</text>
+<rect x="517" y="87" width="35" height="28" fill="#d3e2ce" rx="3"/>
+<text x="534.5" y="107" text-anchor="middle" fill="#273b31" font-size="18" font-weight="400">1</text>
+<text x="99" y="144" text-anchor="middle" fill="#273b31" font-size="17" font-weight="400">可用 1、2</text>
+<rect x="161" y="123" width="35" height="28" fill="#f2ead8" rx="3"/>
+<text x="178.5" y="143" text-anchor="middle" fill="#273b31" font-size="18" font-weight="400">1</text>
+<rect x="250" y="123" width="35" height="28" fill="#f2ead8" rx="3"/>
+<text x="267.5" y="143" text-anchor="middle" fill="#273b31" font-size="18" font-weight="400">1</text>
+<rect x="339" y="123" width="35" height="28" fill="#f2ead8" rx="3"/>
+<text x="356.5" y="143" text-anchor="middle" fill="#273b31" font-size="18" font-weight="400">2</text>
+<rect x="428" y="123" width="35" height="28" fill="#f2ead8" rx="3"/>
+<text x="445.5" y="143" text-anchor="middle" fill="#273b31" font-size="18" font-weight="400">2</text>
+<rect x="517" y="123" width="35" height="28" fill="#d3e2ce" rx="3"/>
+<text x="534.5" y="143" text-anchor="middle" fill="#273b31" font-size="18" font-weight="400">3</text>
+<text x="99" y="180" text-anchor="middle" fill="#273b31" font-size="17" font-weight="400">再加入 3</text>
+<rect x="161" y="159" width="35" height="28" fill="#f2ead8" rx="3"/>
+<text x="178.5" y="179" text-anchor="middle" fill="#273b31" font-size="18" font-weight="400">1</text>
+<rect x="250" y="159" width="35" height="28" fill="#f2ead8" rx="3"/>
+<text x="267.5" y="179" text-anchor="middle" fill="#273b31" font-size="18" font-weight="400">1</text>
+<rect x="339" y="159" width="35" height="28" fill="#f2ead8" rx="3"/>
+<text x="356.5" y="179" text-anchor="middle" fill="#273b31" font-size="18" font-weight="400">2</text>
+<rect x="428" y="159" width="35" height="28" fill="#f2ead8" rx="3"/>
+<text x="445.5" y="179" text-anchor="middle" fill="#273b31" font-size="18" font-weight="400">3</text>
+<rect x="517" y="159" width="35" height="28" fill="#d3e2ce" rx="3"/>
+<text x="534.5" y="179" text-anchor="middle" fill="#273b31" font-size="18" font-weight="400">4</text>
+<text x="99" y="216" text-anchor="middle" fill="#273b31" font-size="17" font-weight="400">再加入 4</text>
+<rect x="161" y="195" width="35" height="28" fill="#f2ead8" rx="3"/>
+<text x="178.5" y="215" text-anchor="middle" fill="#273b31" font-size="18" font-weight="400">1</text>
+<rect x="250" y="195" width="35" height="28" fill="#f2ead8" rx="3"/>
+<text x="267.5" y="215" text-anchor="middle" fill="#273b31" font-size="18" font-weight="400">1</text>
+<rect x="339" y="195" width="35" height="28" fill="#f2ead8" rx="3"/>
+<text x="356.5" y="215" text-anchor="middle" fill="#273b31" font-size="18" font-weight="400">2</text>
+<rect x="428" y="195" width="35" height="28" fill="#f2ead8" rx="3"/>
+<text x="445.5" y="215" text-anchor="middle" fill="#273b31" font-size="18" font-weight="400">3</text>
+<rect x="517" y="195" width="35" height="28" fill="#d3e2ce" rx="3"/>
+<text x="534.5" y="215" text-anchor="middle" fill="#273b31" font-size="18" font-weight="400">5</text>
+</g>
+</svg>

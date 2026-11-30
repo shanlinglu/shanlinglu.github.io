@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 250" role="img">
+<title>三层高斯珀展开</title><desc>嵌入的三个区域显示计算顺序。从最内层的十三开始，每跨出一层先乘再加。</desc>
+<rect width="640" height="250" rx="7" fill="#faf9f2"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="26" y="38" text-anchor="start" fill="#273b31" font-size="23" font-weight="650">先放入 13，再从内向外计算</text>
+<rect x="27" y="62" width="585" height="153" fill="#d8e6d0" rx="6"/>
+<text x="45" y="146" text-anchor="start" fill="#273b31" font-size="28" font-weight="650">3 +</text>
+<text x="121" y="147" text-anchor="start" fill="#273b31" font-size="23" font-weight="400">1/60 ×</text>
+<rect x="212" y="84" width="384" height="107" fill="#eedfc3" rx="6"/>
+<text x="230" y="146" text-anchor="start" fill="#273b31" font-size="27" font-weight="650">8 +</text>
+<text x="309" y="145" text-anchor="start" fill="#273b31" font-size="23" font-weight="400">1/28 ×</text>
+<rect x="416" y="103" width="147" height="69" fill="#f7f4e7" rx="4"/>
+<text x="489" y="148" text-anchor="middle" fill="#a24e32" font-size="31" font-weight="650">13</text>
+<text x="320" y="241" text-anchor="middle" fill="#273b31" font-size="19" font-weight="400">13 → 8 + 13/28 → 3 + (8 + 13/28)/60</text>
+</g>
+</svg>

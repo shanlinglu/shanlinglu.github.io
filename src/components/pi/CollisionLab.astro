@@ -1,144 +1,63 @@
 <figure class="collision-lab" data-collision-lab>
   <figcaption><strong>伽尔佩林碰撞台</strong><span>一维完全弹性碰撞</span></figcaption>
-  <div class="settings"><label>质量比 M/m
-    <select data-ratio><option value="1">1</option><option value="100" selected>100</option><option value="10000">10,000</option></select>
-  </label><span>轻块初速 0，重块初速 −1。向右为正。</span></div>
-  <svg viewBox="0 0 540 194" role="img" aria-label="左边为墙，绿色轻块在中间，土红色重块在右侧；箭头指向速度的方向。">
-    <defs><pattern id="collision-wall-hatch" patternUnits="userSpaceOnUse" width="7" height="7"><path d="M0 7L7 0" stroke="#829b81" stroke-width="1.6" /></pattern></defs>
-    <rect width="540" height="194" fill="#f4f2e8"/>
-    <rect x="19" y="35" width="13" height="108" fill="url(#collision-wall-hatch)"/>
-    <path d="M32 35v107h481" fill="none" stroke="#637d66" stroke-width="2"/>
-    <text x="16" y="168" class="track-label">墙</text>
-    <g data-light transform="translate(120.75 0)">
-      <rect y="102" width="40" height="39" fill="#38674e" rx="2"/>
-      <text x="20" y="128" class="mass">m</text>
-      <path data-light-arrow fill="none" stroke="#284c37" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-    </g>
-    <g data-heavy transform="translate(302.75 0)">
-      <rect y="70" width="70" height="71" fill="#a05537" rx="2"/>
-      <text x="35" y="114" class="mass">M</text>
-      <path data-heavy-arrow d="M35 55h-22m5-4-5 4 5 4" fill="none" stroke="#8d452e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-    </g>
-    <g fill="none" stroke="#687d6b"><path d="M407 163v7m0-3h88m0-4v7"/></g>
-    <text x="451" y="185" text-anchor="middle" data-scale class="track-label">空隙标尺</text>
+  <div class="settings"><label>质量比 M/m <select data-ratio><option value="1" selected>1</option><option value="3">3</option><option value="100">100</option><option value="10000">10,000</option></select></label>
+    <label>播放速度 <select data-speed><option value="0.4">慢速</option><option value="1" selected>常速</option><option value="3">3 倍</option></select></label></div>
+  <svg class="track" viewBox="0 0 540 155" role="img" aria-label="真实轨道，墙、轻块与重块，箭头表示速度方向。">
+    <rect width="540" height="155" fill="#f4f2e8"/>
+    <path d="M32 27v96h483M20 43l12-12m-12 26 12-12m-12 26 12-12m-12 26 12-12m-12 26 12-12m-12 26 12-12" fill="none" stroke="#637d66" stroke-width="2"/>
+    <text x="17" y="145">墙</text>
+    <g data-light transform="translate(133.43 0)"><rect y="83" width="40" height="39" fill="#38674e" rx="2"/><text x="20" y="110" class="mass">m</text><path data-light-arrow fill="none" stroke="#284c37" stroke-width="2"/></g>
+    <g data-heavy transform="translate(335.71 0)"><rect y="51" width="70" height="71" fill="#a05537" rx="2"/><text x="35" y="96" class="mass">M</text><path data-heavy-arrow d="M35 41h-20m5-4-5 4 5 4" fill="none" stroke="#8d452e" stroke-width="2"/></g>
+    <path d="M412 127v6m0-3h80m0-3v6" fill="none" stroke="#687d6b"/><text x="452" y="147" text-anchor="middle" data-scale>0.7887 长度单位</text>
   </svg>
-  <div class="state" aria-live="polite" aria-atomic="true"><strong><output data-count>0</output> 次碰撞</strong><span data-event>初始位置</span><span data-estimate>终值待定</span></div>
-  <div class="velocity"><span>轻块左端 <b data-light-position>1</b> · 速度 <b data-light-velocity>0</b></span><span>重块左端 <b data-heavy-position>3</b> · 速度 <b data-heavy-velocity>−1</b></span></div>
-  <div class="controls"><button type="button" data-step>下一次碰撞</button><button type="button" data-finish>算到结束</button><button type="button" data-reset>重置</button></div>
-  <p>方块在两次碰撞间匀速运动。图中的两段空隙按同一标尺自动放大或缩小，方块宽度以固定图标表示；位置读数均取左端，轻块实际宽 0.4。</p>
-  <noscript>逐次碰撞需要启用 JavaScript。正文附有不同质量比下的碰撞计数。</noscript>
+  <div class="geometry">
+    <div><h3>速度圆</h3>
+      <svg viewBox="0 0 190 184" role="img" aria-label="质量加权速度在能量圆上跳变，绿色折线显示最近八次碰撞。">
+        <path d="M18 94h150M95 164V19" stroke="#9aa99c" fill="none"/><circle cx="95" cy="94" r="65" stroke="#466951" stroke-width="1.5" fill="none"/>
+        <path data-contact-axis d="M46.917 142.083L143.083 45.917" stroke="#a05537" stroke-dasharray="3 4" fill="none"/>
+        <text x="173" y="99">u</text><text x="100" y="20">w</text>
+        <path data-velocity-trail fill="none" stroke="#52795a" stroke-width="1.35" stroke-linejoin="round"/>
+        <circle data-velocity-dot transform="translate(95 159)" r="4.6" fill="#9d4f34"/>
+      </svg>
+      <span>斜轴对应块间碰撞，竖轴对应墙。</span>
+    </div>
+    <div><h3>展开的位置楔形</h3>
+      <svg viewBox="0 0 160 184" role="img" aria-label="从原点射出的镜像边界、高亮边和代表当前方位角的动态点。">
+        <path data-fan d="M38 15v152M38 91l53.740-53.740M38 91h76M38 91l53.740 53.740" fill="none" stroke="#bdc4b5" stroke-width="1"/>
+        <path data-selected-ray d="M38 91l53.740-53.740" fill="none" stroke="#ae8054" stroke-width="2"/>
+        <path data-radial d="M38 91L56.491 42.924" stroke="#47715a" stroke-width="1.6"/>
+        <circle data-position-dot transform="translate(56.491 42.924)" r="4.2" fill="#a05537"/><circle cx="38" cy="91" r="2.8" fill="#42684e"/>
+        <text x="19" y="95">O</text>
+      </svg>
+      <span data-fan-note>灰线为各次反射边界</span>
+    </div>
+  </div>
+  <div class="state"><strong><output data-count>0</output> 次碰撞</strong><span data-event>初始状态</span><span data-estimate>终值待定</span></div>
+  <div class="readings"><span>物理时刻 <b data-time>0</b></span><span>轻块左端 <b data-light-position>1</b> · 速度 <b data-light-velocity>0</b></span><span>重块左端 <b data-heavy-position>3</b> · 速度 <b data-heavy-velocity>−1</b></span></div>
+  <div class="controls"><button type="button" data-play>播放</button><button type="button" data-step>下一次碰撞</button><button type="button" data-finish>算到结束</button><button type="button" data-reset>重置</button></div>
+  <p>三个视图共用同一个物理时钟。播放时会放慢过短的碰撞间隔。轨道自动放大墙边空隙，物块以固定宽度图标表示。右图压缩到原点的距离，保留方位角。光点每经过一条射线，碰撞次数就增加 1。</p>
+  <noscript>图中为两块等质量的初态。交换速度、轻块撞墙、再次交换速度后，共发生 3 次碰撞，估值为 3。正文配有无需脚本的速度圆与镜面展开图。</noscript>
 </figure>
 
 <script>
-  for (const lab of document.querySelectorAll<HTMLElement>('[data-collision-lab]')) {
-    const ratio = lab.querySelector<HTMLSelectElement>('[data-ratio]')!;
-    const step = lab.querySelector<HTMLButtonElement>('[data-step]')!;
-    const finish = lab.querySelector<HTMLButtonElement>('[data-finish]')!;
-    const lightWidth = 0.4;
-    let lightX = 1, heavyX = 3, lightV = 0, heavyV = -1;
-    let count = 0, event = '初始位置';
-
-    function reset() {
-      lightX = 1;
-      heavyX = 3;
-      lightV = 0;
-      heavyV = -1;
-      count = 0;
-      event = '初始位置';
-      render();
-    }
-
-    function advance() {
-      const untilWall = lightV < 0 ? lightX / -lightV : Infinity;
-      const gap = Math.max(0, heavyX - lightX - lightWidth);
-      const untilBlock = lightV > heavyV ? gap / (lightV - heavyV) : Infinity;
-      const dt = Math.min(untilWall, untilBlock);
-      if (!Number.isFinite(dt)) return false;
-      lightX += lightV * dt;
-      heavyX += heavyV * dt;
-      if (untilWall < untilBlock) {
-        lightX = 0;
-        lightV = -lightV;
-        event = '轻块撞墙';
-      } else {
-        heavyX = lightX + lightWidth;
-        const mass = Number(ratio.value);
-        const oldLightV = lightV;
-        lightV = ((1 - mass) * lightV + 2 * mass * heavyV) / (1 + mass);
-        heavyV = (2 * oldLightV + (mass - 1) * heavyV) / (1 + mass);
-        event = '两块相撞';
-      }
-      count++;
-      return true;
-    }
-
-    function arrow(x: number, y: number, velocity: number) {
-      if (velocity === 0) return '';
-      const direction = Math.sign(velocity);
-      return `M${x} ${y}h${22 * direction}m${-5 * direction} -4l${5 * direction} 4l${-5 * direction} 4`;
-    }
-
-    function format(value: number) {
-      return Number(value.toPrecision(6)).toString().replace('-', '−');
-    }
-
-    function render() {
-      const done = lightV >= 0 && heavyV >= lightV;
-      const gap = Math.max(0, heavyX - lightX - lightWidth);
-      // The illustrated widths are fixed. Both free distances share a single scale.
-      const visibleUnits = 2 ** Math.ceil(Math.log2(lightX + gap));
-      const pxPerUnit = 355 / visibleUnits;
-      const lightLeft = 32 + pxPerUnit * lightX;
-      const heavyLeft = lightLeft + 40 + pxPerUnit * gap;
-      lab.querySelector('[data-light]')!.setAttribute('transform', 'translate(' + lightLeft + ' 0)');
-      lab.querySelector('[data-heavy]')!.setAttribute('transform', 'translate(' + heavyLeft + ' 0)');
-      lab.querySelector('[data-light-arrow]')!.setAttribute('d', arrow(20, 87, lightV));
-      lab.querySelector('[data-heavy-arrow]')!.setAttribute('d', arrow(35, 55, heavyV));
-      lab.querySelector('[data-scale]')!.textContent = format(88 / pxPerUnit) + ' 长度单位';
-      lab.querySelector('[data-count]')!.textContent = String(count);
-      lab.querySelector('[data-event]')!.textContent = event + (done ? ' · 后续相离' : '');
-      lab.querySelector('[data-estimate]')!.textContent = done
-        ? 'π 估值 ' + format(count / Math.sqrt(Number(ratio.value)))
-        : '终值待定';
-      lab.querySelector('[data-light-position]')!.textContent = format(lightX);
-      lab.querySelector('[data-heavy-position]')!.textContent = format(heavyX);
-      lab.querySelector('[data-light-velocity]')!.textContent = format(lightV);
-      lab.querySelector('[data-heavy-velocity]')!.textContent = format(heavyV);
-      step.disabled = finish.disabled = done;
-    }
-
-    step.addEventListener('click', () => { advance(); render(); });
-    finish.addEventListener('click', () => {
-      while (advance()) { /* Jump directly between successive exact collision times. */ }
-      render();
-    });
-    lab.querySelector('[data-reset]')!.addEventListener('click', reset);
-    ratio.addEventListener('change', reset);
-    render();
-  }
+  import {mountCollisionLab} from './collision-animation';
+  for (const lab of document.querySelectorAll<HTMLElement>('[data-collision-lab]')) mountCollisionLab(lab);
 </script>
 
 <style>
-  .collision-lab { margin: 1.5rem 0; border: 1px solid #c1cbb8; border-radius: 4px; overflow: hidden; background: #faf9f3; color: #284c37; }
-  figcaption, .settings, .controls, .velocity, .state { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1rem; }
-  figcaption { justify-content: space-between; padding: .75rem 1rem; border-bottom: 1px solid #c9cfbc; }
-  figcaption strong { font: 700 1.13rem var(--serif); }
-  figcaption span, .settings, .velocity, .state span, p, noscript { font: .8rem/1.65 var(--sans); }
-  .settings { justify-content: space-between; padding: .6rem 1rem; }
-  select, button { border: 1px solid #819583; border-radius: 3px; color: #284c37; background: transparent; padding: .35rem .62rem; font: 600 .82rem/1.5 var(--sans); }
-  select { margin-left: .3rem; }
-  button[data-step] { background: #284c37; border-color: #284c37; color: #faf9f3; }
-  button:disabled { opacity: .48; cursor: default; }
-  button:not(:disabled):hover { box-shadow: inset 0 0 0 1px currentColor; }
-  select:focus-visible, button:focus-visible { outline: 2px solid #a05537; outline-offset: 2px; }
-  svg { display: block; width: 100%; max-height: 250px; background: #f4f2e8; border-block: 1px solid #d4d8ca; }
-  .mass { text-anchor: middle; font: italic 24px Georgia,serif; fill: #fff6e5; }
-  .track-label { font: 12px var(--sans); fill: #4a644f; }
-  .state { padding: .75rem 1rem .2rem; }
-  .state strong { font: 700 1.06rem var(--serif); }
-  .state span:last-child { color: #93472e; }
-  .velocity { padding: 0 1rem .7rem; }
-  .velocity b, output { font-family: var(--mono); }
-  .controls { padding: 0 1rem; column-gap: .45rem; }
-  p, noscript { display: block; margin: .7rem 1rem 1rem; color: #465c4c; }
+  .collision-lab { margin: 1.3rem 0; border: 1px solid #c1cbb8; border-radius: 4px; overflow: hidden; background: #faf9f3; color: #284c37; }
+  figcaption, .settings, .controls, .readings, .state { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1rem; }
+  figcaption { justify-content: space-between; padding: .65rem 1rem; border-bottom: 1px solid #c9cfbc; }
+  figcaption strong { font: 700 1.13rem var(--serif); } figcaption span, .settings, .readings, .state span, p, noscript, .geometry span { font: .79rem/1.6 var(--sans); }
+  .settings { padding: .52rem 1rem; }
+  select, button { border: 1px solid #819583; border-radius: 3px; color: #284c37; background: transparent; padding: .34rem .63rem; font: 600 .82rem/1.5 var(--sans); }
+  select { margin-left: .2rem; }button[data-play]{background: #284c37; color:#faf9f3;}button:disabled{opacity:.46;cursor:default}
+  button:not(:disabled):hover { box-shadow: inset 0 0 0 1px currentColor; }select:focus-visible,button:focus-visible{outline:2px solid #a05537;outline-offset:2px}
+  svg {display:block;width:100%;background:#f4f2e8;}svg text{font:12px var(--sans);fill:#4a644f}.mass {text-anchor: middle; font: italic 24px Georgia,serif; fill: #fff6e5;}
+  .track{max-height:185px;border-block:1px solid #d2d7c7}.geometry{display:grid;grid-template-columns:1fr 1fr;background:#f4f2e8;border-bottom:1px solid #d2d7c7;}
+  .geometry div{min-width:0;padding:.45rem .5rem;text-align:center}.geometry div+div{border-left:1px solid #d2d7c7}.geometry h3{margin:0;font:700 .88rem var(--serif)}
+  .geometry svg{height:clamp(112px,13vw,158px)}.geometry span{font-size:.72rem}
+  .state{padding:.65rem 1rem .15rem}.state strong{font:700 1.03rem var(--serif)}.state span:last-child{color:#93472e}
+  .readings{padding:0 1rem .55rem;gap:.2rem .9rem}.readings b,output{font-family:var(--mono)}
+  .controls{padding:0 1rem;gap:.4rem}p,noscript{display:block;margin:.6rem 1rem .85rem;color:#465c4c}
 </style>

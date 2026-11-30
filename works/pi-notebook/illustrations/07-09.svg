@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 250" role="img">
+<title>生成函数中 q 的四次项有五种来源</title><desc>每行小积木是一件部件，长度是它的大小。五列的总长度各为四。</desc>
+<rect width="640" height="250" rx="7" fill="#faf9f2"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="26" y="39" text-anchor="start" fill="#273b31" font-size="23" font-weight="650">整数 4 的五种拆法</text>
+<text x="81" y="77" text-anchor="middle" fill="#273b31" font-size="18" font-weight="400">4</text>
+<rect x="34" y="168" width="80" height="18" fill="#597463" rx="2"/>
+<text x="203" y="77" text-anchor="middle" fill="#273b31" font-size="18" font-weight="400">3 + 1</text>
+<rect x="156" y="168" width="60" height="18" fill="#28583f" rx="2"/>
+<rect x="156" y="146" width="20" height="18" fill="#a24e32" rx="2"/>
+<text x="325" y="77" text-anchor="middle" fill="#273b31" font-size="18" font-weight="400">2 + 2</text>
+<rect x="278" y="168" width="40" height="18" fill="#c28b45" rx="2"/>
+<rect x="278" y="146" width="40" height="18" fill="#c28b45" rx="2"/>
+<text x="447" y="77" text-anchor="middle" fill="#273b31" font-size="18" font-weight="400">2 + 1 + 1</text>
+<rect x="400" y="168" width="40" height="18" fill="#c28b45" rx="2"/>
+<rect x="400" y="146" width="20" height="18" fill="#a24e32" rx="2"/>
+<rect x="400" y="124" width="20" height="18" fill="#a24e32" rx="2"/>
+<text x="569" y="77" text-anchor="middle" fill="#273b31" font-size="18" font-weight="400">1 + 1 + 1 + 1</text>
+<rect x="522" y="168" width="20" height="18" fill="#a24e32" rx="2"/>
+<rect x="522" y="146" width="20" height="18" fill="#a24e32" rx="2"/>
+<rect x="522" y="124" width="20" height="18" fill="#a24e32" rx="2"/>
+<rect x="522" y="102" width="20" height="18" fill="#a24e32" rx="2"/>
+<line x1="29" y1="193" x2="607" y2="193" stroke="#c1cbb6" stroke-width="2"/>
+<text x="320" y="232" text-anchor="middle" fill="#273b31" font-size="20" font-weight="400">部件大小 k 在乘积里对应 1 + qᵏ + q²ᵏ + ⋯</text>
+</g>
+</svg>

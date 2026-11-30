@@ -1,16 +1,13 @@
 import { statSync } from 'node:fs';
 import { join } from 'node:path';
-import type { MarkdownInstance } from 'astro';
+import { parseFrontmatter } from '@astrojs/markdown-remark';
 
-const entries = import.meta.glob<MarkdownInstance<Record<string, unknown>>>(
-  '../../works/*/articles/*/index.md',
-  { eager: true },
-);
+const entries = import.meta.glob<string>('../../works/*/articles/*/index.md', { eager:true, import:'default', query:'?raw' });
 
-function readArticle(collection: string, slug: string, page: MarkdownInstance<Record<string, unknown>>) {
+function readArticle(collection: string, slug: string, raw: string) {
   const directory = `works/${collection}/articles/${slug}`;
   const assetBase = `/assets/${directory}/`;
-  const { frontmatter, Content } = page;
+  const {frontmatter, content} = parseFrontmatter(raw);
 
   function invalid(message: string): never {
     throw new Error(`${directory}/index.md — ${message}`);
@@ -53,7 +50,7 @@ function readArticle(collection: string, slug: string, page: MarkdownInstance<Re
     coverUrl: cover ? assetBase + coverParts.map(encodeURIComponent).join('/') : '',
     href: `/works/${collection}/${slug}/`,
     assetBase,
-    Content,
+    content,
   };
 }
 

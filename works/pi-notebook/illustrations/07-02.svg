@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 250" role="img">
+<title>一轮四次迭代跨过两轮二次迭代</title><desc>上下位置对齐的圆点给出完全相同的圆周率近似值。</desc>
+<rect width="640" height="250" rx="7" fill="#faf9f2"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="26" y="41" text-anchor="start" fill="#273b31" font-size="22" font-weight="650">二次迭代</text>
+<text x="26" y="154" text-anchor="start" fill="#273b31" font-size="22" font-weight="650">四次迭代</text>
+<line x1="75" y1="64" x2="565" y2="64" stroke="#7f8a78" stroke-width="2"/>
+<line x1="75" y1="175" x2="565" y2="175" stroke="#7f8a78" stroke-width="2"/>
+<circle cx="87" cy="64" r="7" fill="#28583f"/>
+<text x="87" y="93" text-anchor="middle" fill="#273b31" font-size="17" font-weight="400">第 0 轮</text>
+<circle cx="199" cy="64" r="7" fill="#28583f"/>
+<text x="199" y="93" text-anchor="middle" fill="#273b31" font-size="17" font-weight="400">第 1 轮</text>
+<circle cx="311" cy="64" r="7" fill="#28583f"/>
+<text x="311" y="93" text-anchor="middle" fill="#273b31" font-size="17" font-weight="400">第 2 轮</text>
+<circle cx="423" cy="64" r="7" fill="#28583f"/>
+<text x="423" y="93" text-anchor="middle" fill="#273b31" font-size="17" font-weight="400">第 3 轮</text>
+<circle cx="535" cy="64" r="7" fill="#28583f"/>
+<text x="535" y="93" text-anchor="middle" fill="#273b31" font-size="17" font-weight="400">第 4 轮</text>
+<line x1="87" y1="101" x2="87" y2="165" stroke="#b1b9a5" stroke-width="1.5" stroke-dasharray="4 4"/>
+<circle cx="87" cy="175" r="8" fill="#a24e32"/>
+<text x="87" y="208" text-anchor="middle" fill="#273b31" font-size="19" font-weight="400">第 0 轮</text>
+<text x="87" y="236" text-anchor="middle" fill="#a24e32" font-size="16" font-weight="400">2.914214…</text>
+<line x1="311" y1="101" x2="311" y2="165" stroke="#b1b9a5" stroke-width="1.5" stroke-dasharray="4 4"/>
+<circle cx="311" cy="175" r="8" fill="#a24e32"/>
+<text x="311" y="208" text-anchor="middle" fill="#273b31" font-size="19" font-weight="400">第 1 轮</text>
+<text x="311" y="236" text-anchor="middle" fill="#a24e32" font-size="16" font-weight="400">3.141592646…</text>
+<line x1="535" y1="101" x2="535" y2="165" stroke="#b1b9a5" stroke-width="1.5" stroke-dasharray="4 4"/>
+<circle cx="535" cy="175" r="8" fill="#a24e32"/>
+<text x="535" y="208" text-anchor="middle" fill="#273b31" font-size="19" font-weight="400">第 2 轮</text>
+<text x="535" y="236" text-anchor="middle" fill="#a24e32" font-size="16" font-weight="400">误差约 5.5×10⁻⁴¹</text>
+</g>
+</svg>

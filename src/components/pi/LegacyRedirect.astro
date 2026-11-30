@@ -1,0 +1,16 @@
+---
+import {notebookPath} from '../../lib/pi-notebook';
+interface Props { fallback: string; aliases?: Record<string,string> }
+const {fallback, aliases={}} = Astro.props;
+const destination = notebookPath + '#' + encodeURIComponent(fallback);
+---
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>圆周率是怎样算出来的？ · 山泠庐</title><link rel="canonical" href={new URL(notebookPath,Astro.site)}/>
+<script define:vars={{notebookPath, fallback, aliases}}>
+  let key = '';
+  try { key = decodeURIComponent(location.hash.slice(1)); } catch {}
+  const id = Object.hasOwn(aliases,key) ? aliases[key] : key === 'main' || !key ? fallback : key;
+  location.replace(notebookPath+'#'+encodeURIComponent(id));
+</script>
+<noscript><meta http-equiv="refresh" content={'0;url='+destination}/></noscript></head>
+<body><p><a href={destination}>在长文中阅读本节 →</a></p></body></html>

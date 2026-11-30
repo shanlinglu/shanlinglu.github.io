@@ -34,7 +34,8 @@ const floorLines = [26, 70, 114, 158, 202, 246];
 </figure>
 
 <script>
-  for (const lab of document.querySelectorAll<HTMLElement>('[data-needle-lab]')) {
+  import {onFigureVisible} from '../../lib/on-figure-visible';
+  onFigureVisible('[data-needle-lab]', lab => {
     let seed = 314159;
     let layoutSeed = 87219;
     let total = 0;
@@ -106,7 +107,7 @@ const floorLines = [26, 70, 114, 158, 202, 246];
       render();
     });
     throwBatch(12);
-  }
+  });
 </script>
 
 <style>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 250" role="img">
+<title>平方倒数级数的交错夹逼</title><desc>每一行单独把相邻截断值的区间拉至同宽，橙色指针显示 π 在区间中的相对位置。</desc>
+<rect width="640" height="250" rx="7" fill="#faf9f2"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="28" y="35" text-anchor="start" fill="#273b31" font-size="23" font-weight="650">相邻截断值夹住 π</text>
+<text x="613" y="36" text-anchor="end" fill="#7f8a78" font-size="16" font-weight="400">每行独立放大</text>
+<line x1="90" y1="73" x2="535" y2="73" stroke="#28583f" stroke-width="4"/>
+<circle cx="90" cy="73" r="6" fill="#28583f"/>
+<circle cx="535" cy="73" r="6" fill="#28583f"/>
+<polygon points="534.63,62 528.63,52 540.63,52" fill="#a24e32"/>
+<text x="62" y="80" text-anchor="end" fill="#273b31" font-size="18" font-weight="400">1 项</text>
+<text x="552" y="80" text-anchor="start" fill="#273b31" font-size="18" font-weight="400">2 项</text>
+<line x1="90" y1="138" x2="535" y2="138" stroke="#28583f" stroke-width="4"/>
+<circle cx="90" cy="138" r="6" fill="#28583f"/>
+<circle cx="535" cy="138" r="6" fill="#28583f"/>
+<polygon points="90.38,127 84.38,117 96.38,117" fill="#a24e32"/>
+<text x="62" y="145" text-anchor="end" fill="#273b31" font-size="18" font-weight="400">3 项</text>
+<text x="552" y="145" text-anchor="start" fill="#273b31" font-size="18" font-weight="400">2 项</text>
+<line x1="90" y1="203" x2="535" y2="203" stroke="#28583f" stroke-width="4"/>
+<circle cx="90" cy="203" r="6" fill="#28583f"/>
+<circle cx="535" cy="203" r="6" fill="#28583f"/>
+<polygon points="534.63,192 528.63,182 540.63,182" fill="#a24e32"/>
+<text x="62" y="210" text-anchor="end" fill="#273b31" font-size="18" font-weight="400">3 项</text>
+<text x="552" y="210" text-anchor="start" fill="#273b31" font-size="18" font-weight="400">4 项</text>
+<text x="320" y="239" text-anchor="middle" fill="#273b31" font-size="17" font-weight="400">三角形表示精确的 π，一左一右的两项给出边界</text>
+</g>
+</svg>

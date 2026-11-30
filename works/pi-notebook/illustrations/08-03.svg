@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 250" role="img">
+<title>混合进位从右向左传播</title><desc>三个 2 乘十。依次以五和三除，向左进八、九。</desc>
+<rect width="640" height="250" rx="7" fill="#faf9f2"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="28" y="36" text-anchor="start" fill="#273b31" font-size="23" font-weight="650">三个混合数字都乘以十</text>
+<rect x="71" y="53" width="110" height="38" fill="#f2ead8" rx="4"/>
+<text x="126" y="81" text-anchor="middle" fill="#273b31" font-size="24" font-weight="400">2</text>
+<text x="126" y="128" text-anchor="middle" fill="#273b31" font-size="22" font-weight="400">20 + 9</text>
+<rect x="71" y="156" width="110" height="40" fill="#d3e2ce" rx="4"/>
+<text x="126" y="184" text-anchor="middle" fill="#273b31" font-size="24" font-weight="400">29</text>
+<rect x="266" y="53" width="110" height="38" fill="#f2ead8" rx="4"/>
+<text x="321" y="81" text-anchor="middle" fill="#273b31" font-size="24" font-weight="400">2</text>
+<text x="321" y="128" text-anchor="middle" fill="#273b31" font-size="22" font-weight="400">20 + 8</text>
+<rect x="266" y="156" width="110" height="40" fill="#d3e2ce" rx="4"/>
+<text x="321" y="184" text-anchor="middle" fill="#273b31" font-size="24" font-weight="400">1</text>
+<rect x="461" y="53" width="110" height="38" fill="#f2ead8" rx="4"/>
+<text x="516" y="81" text-anchor="middle" fill="#273b31" font-size="24" font-weight="400">2</text>
+<text x="516" y="128" text-anchor="middle" fill="#273b31" font-size="22" font-weight="400">20</text>
+<rect x="461" y="156" width="110" height="40" fill="#d3e2ce" rx="4"/>
+<text x="516" y="184" text-anchor="middle" fill="#273b31" font-size="24" font-weight="400">0</text>
+<line x1="470" y1="141" x2="380" y2="141" stroke="#a24e32" stroke-width="2.5"/><polygon points="380,141 389.13,136.92 389.13,145.08" fill="#a24e32"/>
+<line x1="273" y1="141" x2="183" y2="141" stroke="#a24e32" stroke-width="2.5"/><polygon points="183,141 192.13,136.92 192.13,145.08" fill="#a24e32"/>
+<text x="320" y="232" text-anchor="middle" fill="#273b31" font-size="19" font-weight="400">从右向左整理，20 ÷ 5 余 0，28 ÷ 3 余 1</text>
+</g>
+</svg>

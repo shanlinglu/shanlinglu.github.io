@@ -1,0 +1,37 @@
+---
+import Shell from './Shell.astro';
+import '../styles/reading.css';
+interface Props {
+  title: string; author: string; description: string; parent?: string; back?: string;
+  date?: string; spoiler?: string; lead?: boolean;
+}
+const {title, author, description, parent='作品集', back='/#works', date, spoiler, lead=true} = Astro.props;
+---
+<Shell title={title} description={description}>
+  <article class="reading">
+    <nav class="reading-crumb" aria-label="上一级"><a href={back}>← {parent}</a></nav>
+    <header class="reading-head"><h1>{title}</h1>
+      <p class="reading-byline">{author}{date && <><span>·</span><time datetime={date}>{date}</time></>}{spoiler && <><span>·</span>{spoiler}</>}</p>
+      {lead && <p class="reading-lead">{description}</p>}
+    </header>
+    <div class="reading-body"><slot/></div>
+    {Astro.slots.has('footer') && <footer class="reading-foot"><slot name="footer"/></footer>}
+  </article>
+</Shell>
+<script>
+  function revealFragment() {
+    if (!location.hash) return;
+    let id: string;
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+    const target = document.getElementById(id);
+    if (!target) return;
+    let node: HTMLElement | null = target;
+    while (node) {
+      if (node instanceof HTMLDetailsElement) node.open = true;
+      node = node.parentElement;
+    }
+    requestAnimationFrame(() => target.scrollIntoView({block:'start', behavior:'instant'}));
+  }
+  window.addEventListener('hashchange', revealFragment);
+  revealFragment();
+</script>

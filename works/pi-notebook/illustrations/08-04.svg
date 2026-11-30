@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 250" role="img">
+<title>用区间两端确认一个数字</title><desc>初始尾部可能到达 4。读入线性变换后，区间缩成从 3 至 10/3，可以确认整数部分。</desc>
+<rect width="640" height="250" rx="7" fill="#faf9f2"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="25" y="37" text-anchor="start" fill="#273b31" font-size="23" font-weight="650">用同一个整数格收住整个区间</text>
+<text x="22" y="77" text-anchor="start" fill="#273b31" font-size="16" font-weight="400">初始</text>
+<line x1="94" y1="91" x2="540" y2="91" stroke="#7f8a78" stroke-width="2"/>
+<line x1="94" y1="91" x2="540" y2="91" stroke="#28583f" stroke-width="7"/>
+<circle cx="94" cy="91" r="6" fill="#a24e32"/>
+<circle cx="540" cy="91" r="6" fill="#a24e32"/>
+<text x="94" y="119" text-anchor="middle" fill="#273b31" font-size="20" font-weight="400">3</text>
+<text x="540" y="119" text-anchor="middle" fill="#273b31" font-size="20" font-weight="400">4</text>
+<line x1="94" y1="83" x2="94" y2="98" stroke="#7f8a78" stroke-width="2"/>
+<line x1="540" y1="83" x2="540" y2="98" stroke="#7f8a78" stroke-width="2"/>
+<text x="22" y="165" text-anchor="start" fill="#273b31" font-size="16" font-weight="400">读入一层</text>
+<line x1="94" y1="179" x2="540" y2="179" stroke="#7f8a78" stroke-width="2"/>
+<line x1="94" y1="179" x2="242.67" y2="179" stroke="#28583f" stroke-width="7"/>
+<circle cx="94" cy="179" r="6" fill="#a24e32"/>
+<circle cx="242.67" cy="179" r="6" fill="#a24e32"/>
+<text x="94" y="207" text-anchor="middle" fill="#273b31" font-size="20" font-weight="400">3</text>
+<text x="540" y="207" text-anchor="middle" fill="#273b31" font-size="20" font-weight="400">4</text>
+<line x1="94" y1="171" x2="94" y2="186" stroke="#7f8a78" stroke-width="2"/>
+<line x1="540" y1="171" x2="540" y2="186" stroke="#7f8a78" stroke-width="2"/>
+<text x="318" y="73" text-anchor="middle" fill="#273b31" font-size="19" font-weight="400">端点取整为 3 和 4</text>
+<text x="352" y="161" text-anchor="middle" fill="#273b31" font-size="18" font-weight="400">右端 10/3，取整也是 3</text>
+<text x="320" y="235" text-anchor="middle" fill="#273b31" font-size="19" font-weight="400">区间内所有数的整数部分相同，可输出 3</text>
+</g>
+</svg>

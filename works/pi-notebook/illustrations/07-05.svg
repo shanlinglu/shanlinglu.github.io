@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 250" role="img">
+<title>1103 级数的前三次截断</title><desc>圆点按真实误差的十进对数放置，横向每格相差八个数量级。</desc>
+<rect width="640" height="250" rx="7" fill="#faf9f2"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="36" y="42" text-anchor="start" fill="#273b31" font-size="23" font-weight="650">加到哪一项，误差就落在哪一个数量级？</text>
+<line x1="79" y1="132" x2="562" y2="132" stroke="#7f8a78" stroke-width="2"/>
+<line x1="95" y1="125" x2="95" y2="140" stroke="#7f8a78" stroke-width="2"/>
+<text x="95" y="175" text-anchor="middle" fill="#273b31" font-size="20" font-weight="400">10⁰</text>
+<line x1="240" y1="125" x2="240" y2="140" stroke="#7f8a78" stroke-width="2"/>
+<text x="240" y="175" text-anchor="middle" fill="#273b31" font-size="20" font-weight="400">10⁻⁸</text>
+<line x1="385" y1="125" x2="385" y2="140" stroke="#7f8a78" stroke-width="2"/>
+<text x="385" y="175" text-anchor="middle" fill="#273b31" font-size="20" font-weight="400">10⁻¹⁶</text>
+<line x1="530" y1="125" x2="530" y2="140" stroke="#7f8a78" stroke-width="2"/>
+<text x="530" y="175" text-anchor="middle" fill="#273b31" font-size="20" font-weight="400">10⁻²⁴</text>
+<circle cx="223.99" cy="132" r="7" fill="#28583f"/>
+<text x="223.99" y="111" text-anchor="middle" fill="#273b31" font-size="20" font-weight="400">1 项</text>
+<circle cx="370.39" cy="132" r="7" fill="#a24e32"/>
+<text x="370.39" y="111" text-anchor="middle" fill="#273b31" font-size="20" font-weight="400">2 项</text>
+<circle cx="516.32" cy="132" r="7" fill="#28583f"/>
+<text x="516.32" y="111" text-anchor="middle" fill="#273b31" font-size="20" font-weight="400">3 项</text>
+<text x="320" y="221" text-anchor="middle" fill="#28583f" font-size="21" font-weight="400">原式每多加一项，误差约缩小 99⁴ 倍</text>
+</g>
+</svg>

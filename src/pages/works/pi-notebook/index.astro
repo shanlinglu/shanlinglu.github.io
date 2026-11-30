@@ -1,82 +1,62 @@
 ---
-import { ArrowLeft, ArrowRight, Search } from '@lucide/astro';
-import Shell from '../../../layouts/Shell.astro';
+import Article from '../../../layouts/Article.astro';
 import PolygonPlate from '../../../components/pi/PolygonPlate.astro';
-import { chapters, notebookPath } from '../../../lib/pi-notebook';
-import { getWorks } from '../../../lib/works';
-import '../../../styles/pi-notebook.css';
+import LatticeLab from '../../../components/pi/LatticeLab.astro';
+import NeedleLab from '../../../components/pi/NeedleLab.astro';
+import CollisionLab from '../../../components/pi/CollisionLab.astro';
+import SeriesLab from '../../../components/pi/SeriesLab.astro';
+import DigitLab from '../../../components/pi/DigitLab.astro';
+import EscapeLab from '../../../components/pi/EscapeLab.astro';
+import ScatterLab from '../../../components/pi/ScatterLab.astro';
+import Readings from '../../../components/pi/Readings.astro';
+import {chapters} from '../../../lib/pi-notebook';
+import {renderArticle} from '../../../lib/article-markdown';
+import {getWorks} from '../../../lib/works';
 
 const work = getWorks().find(w => w.slug === 'pi-notebook')!;
-const {Content} = work;
-const count = chapters.reduce((sum, c) => sum + c.methods.length, 0);
-const experiments = '/assets/works/pi-notebook/experiment.html';
-function keywords(body: string) {
-  return [...new Set(body.replace(/https?:\/\/[^\s)]+/g,'').match(/[a-zA-Z]{3,}|[\u3400-\u9fff]{2,}/g))].join(' ').toLowerCase();
-}
+const contents = await Promise.all(chapters.map(async chapter => ({
+  ...chapter,
+  introduction:await renderArticle(chapter.intro),
+  methods: await Promise.all(chapter.methods.map(async method => {
+    const source = method.body.replace(/\]\(\.\.\/[\w-]+\/#/g, '](#');
+    const html = await renderArticle(source, {headingPrefix:method.id});
+    const lab = method.lab;
+    const collision = lab === 'collisions';
+    const endOfFigure = html.indexOf('</figure>');
+    const startProof = html.indexOf('<details');
+    const insert = collision && endOfFigure >= 0 ? endOfFigure + '</figure>'.length
+      : startProof >= 0 ? startProof : html.length;
+    return {...method, first:html.slice(0,insert), rest:html.slice(insert)};
+  })),
+})));
 ---
-<Shell title={work.title} description={work.summary}>
-  <div class="pi-wrap">
-    <a href="/#works" class="back pi-back"><ArrowLeft size={14}/> 返回作品集</a>
-    <header class="pi-intro">
-      <div><div class="pi-byline">数学手记 <span>／</span> {work.author}</div>
-        <h1>圆周率是怎样<br/>算出来的<span>？</span></h1>
-        <div class="pi-lede"><Content/></div>
-        <div class="pi-links"><a class="pi-button" href={chapters[0]?.href}>从割圆读起 <ArrowRight size={16}/></a><a class="pi-text-link" href={notebookPath + 'lab/'}>打开实验台 ↗</a></div>
-      </div>
-      <PolygonPlate/>
-    </header>
-    <section class="pi-catalog">
-      <header class="pi-section-head"><div><h2>方法目录</h2><p>{chapters.length} 章 · {count} 种方法</p></div>
-        <label class="pi-search"><Search size={18}/><input id="method-search" type="search" placeholder="查找方法，如「投针」「BBP」" aria-label="按章节、方法名或正文关键词查找"/></label>
-      </header>
-      <p id="search-status" class="pi-status" role="status" hidden></p>
-      <div class="pi-cards">
-        {chapters.map(c => <article class="pi-card" data-card data-title={c.title}>
-          <div class="pi-card-meta"><span>第 {Number(c.number)} 章</span><span>{c.methods.length} 种方法</span></div>
-          <h3><a href={c.href}>{c.title} <ArrowRight size={16}/></a></h3><p>{c.description}</p>
-          <details><summary>查看本章方法</summary><ul>{c.methods.map(m => <li data-terms={keywords(m.body)}><a href={c.href + '#' + encodeURIComponent(m.id)}>{m.title}</a></li>)}</ul></details>
-        </article>)}
-      </div>
-    </section>
-    <section class="pi-reading"><h2>怎样比较精度？</h2>
-      <div><p>割圆时，内外周长给出两个端点，真值一定夹在中间。投点时，增加样本只会让典型的波动变小，一次结果仍可能离 π 更远。读每一节时，可以先找出作者用什么量来说明误差。</p>
-      <p>每幅「逼近记录」都能逐点查看。纵轴取 −log₁₀|近似值 − π|，上升 1 表示误差缩小为十分之一。横向按实验步骤等距排列，参数写在读数表里。一次高精度迭代、一项级数和一次投点的计算量各不相同。</p>
-      <a class="pi-text-link" href={experiments}>回到最初的随机投点实验 →</a></div>
-    </section>
-    <section class="pi-reading"><h2>算六位小数要多久？</h2>
-      <div><p>以绝对误差小于 0.5 × 10⁻⁶ 为例。格雷戈里–莱布尼茨交错和的第一遗漏项是 4/(2N+1)，按这个保证要取四百万项。梅钦把角拆成两支反正切，每支各取五项，合成误差的上界约为 2.98 × 10⁻⁸。丘德诺夫斯基级数只取一项，实际绝对误差就约为 5.90 × 10⁻¹⁴。</p>
-      <p>投点又是另一种问题。一次投点给出的信息只有「进圆」或「出圆」。要让标准差缩到 0.5 × 10⁻⁶，独立样本约需 1.08 × 10¹³ 个，这个标准差仍允许单次误差超过目标。读到类似「每轮多几位」的说法时，还要问一轮做了多少次运算、每个数要存多少位，以及结果怎样认证。</p>
-      <a class="pi-text-link" href={notebookPath+'lab/#sums'}>在同一张图比较四种级数 →</a></div>
-    </section>
-    <section class="pi-reading"><h2>沿着原文再读</h2>
-      <div><p>各节的公式、定理和实验模型均在正文就近给出出处。想追溯割圆、无穷级数和机器计算的历史，可以先读圣安德鲁斯大学的数学史档案。<a class="pi-text-link" href="https://mathshistory.st-andrews.ac.uk/HistTopics/Pi_through_the_ages/">MacTutor · Pi through the ages ↗</a></p>
-      <p>检查误差项时，NIST 数学函数手册把求积余项、特殊函数恒等式和适用条件列在同一处。Brent 的综述则比较了用算术几何平均和高阶迭代计算 π 的成本。<a class="pi-text-link" href="https://dlmf.nist.gov/3.5">DLMF · Quadrature ↗</a> · <a class="pi-text-link" href="https://arxiv.org/abs/1802.07558">Brent · The Borwein Brothers, Pi and the AGM ↗</a></p></div>
-    </section>
-  </div>
-</Shell>
-<script>
-  const search = document.querySelector<HTMLInputElement>('#method-search')!;
-  const status = document.querySelector<HTMLElement>('#search-status')!;
-  const cards = [...document.querySelectorAll<HTMLElement>('[data-card]')];
-  let saved = new Set<HTMLElement>();
-  let searching = false;
-  search.addEventListener('input', () => {
-    const q = search.value.trim().toLowerCase();
-    if (q && !searching) saved = new Set(cards.filter(card => card.querySelector('details')!.open));
-    searching = Boolean(q);
-    let count = 0;
-    for (const card of cards) {
-      const chapterMatch = card.dataset.title!.toLowerCase().includes(q);
-      const items = [...card.querySelectorAll<HTMLElement>('li')];
-      for (const item of items) {
-        item.hidden = !chapterMatch && !(item.textContent + ' ' + item.dataset.terms).toLowerCase().includes(q);
-      }
-      const matched = items.filter(item => !item.hidden).length;
-      card.hidden = matched === 0;
-      card.querySelector('details')!.open = q ? matched > 0 : saved.has(card);
-      count += matched;
-    }
-    status.hidden = !q;
-    status.textContent = count ? '找到 ' + count + ' 种方法' : '没有匹配的方法。可以换用数学家姓名或公式中的关键词。';
-  });
-</script>
+<Article title={work.title} author={work.author} description={work.summary} lead={false}>
+  <Fragment set:html={await renderArticle(work.content)}/>
+  <details class="reading-index" id="contents"><summary>目录 · 12 章，100 种方法</summary>
+    <ol>{contents.map(c=><li><a href={'#'+c.slug}>{c.title}</a></li>)}</ol>
+  </details>
+  {contents.map((c,i)=><details class="heading-fold chapter-fold" id={c.slug} open={i===0}>
+    <summary><h2>第{Number(c.number)}章　{c.title}</h2></summary>
+    <div class="fold-body"><Fragment set:html={c.introduction}/>
+      {c.methods.map((m,j)=><details class="heading-fold method-fold" open={i===0 && j===0} id={m.id}>
+        <summary><h3>{m.title}</h3></summary>
+        <div class="fold-body"><Fragment set:html={m.first}/>
+          {m.lab && <div class="live-figure">
+            {m.lab === 'collisions' && <CollisionLab/>}
+            {m.lab === 'polygon' && <PolygonPlate/>}
+            {m.lab === 'lattice' && <LatticeLab/>}
+            {m.lab === 'needles' && <NeedleLab/>}
+            {m.lab === 'sums' && <SeriesLab/>}
+            {m.lab === 'digits' && <DigitLab/>}
+            {m.lab === 'escape' && <EscapeLab/>}
+            {m.lab === 'scatter' && <ScatterLab/>}
+          </div>}
+          <Fragment set:html={m.rest}/>
+          <Readings figure={m.figure}/>
+          <a class="section-link" href={'#'+encodeURIComponent(m.id)} aria-label={'定位并分享「'+m.title+'」'}>本节链接</a>
+        </div>
+      </details>)}
+    </div>
+  </details>)}
+</Article>
+<style>.section-link{font-size:.76rem;color:#617160}</style>

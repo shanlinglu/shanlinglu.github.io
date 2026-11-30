@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="266" viewBox="0 0 560 266" role="img" aria-label="倍增的弦靠近同一条半圆弧" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif"><title>倍增的弦靠近同一条半圆弧</title><rect width="560" height="266" rx="10" fill="#f8f6ed"/>
+<text x="25.00" y="31.00" font-size="19" fill="#233b31" text-anchor="start" font-weight="600">把圆弧一次次对半切</text>
+<polyline points="288.00,187.00 287.68,177.79 286.72,168.63 285.12,159.56 282.89,150.62 280.04,141.85 276.59,133.31 272.55,125.03 267.94,117.05 262.79,109.41 257.12,102.15 250.95,95.31 244.33,88.90 237.27,82.98 229.81,77.57 222.00,72.68 213.86,68.36 205.45,64.61 196.79,61.46 187.93,58.92 178.92,57.01 169.80,55.72 160.61,55.08 151.39,55.08 142.20,55.72 133.08,57.01 124.07,58.92 115.21,61.46 106.55,64.61 98.14,68.36 90.00,72.68 82.19,77.57 74.73,82.98 67.67,88.90 61.05,95.31 54.88,102.15 49.21,109.41 44.06,117.05 39.45,125.03 35.41,133.31 31.96,141.85 29.11,150.62 26.88,159.56 25.28,168.63 24.32,177.79 24.00,187.00" stroke="#397353" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="288.00,187.00 156.00,55.00 24.00,187.00" stroke="#a65538" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="288.00,187.00 249.34,93.66 156.00,55.00 62.66,93.66 24.00,187.00" stroke="#bf943e" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="288.00,187.00 277.95,136.49 249.34,93.66 206.51,65.05 156.00,55.00 105.49,65.05 62.66,93.66 34.05,136.49 24.00,187.00" stroke="#397a83" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="324.00" y1="78.00" x2="347.00" y2="78.00" stroke="#a65538" stroke-width="3.5"/>
+<text x="354.00" y="83.00" font-size="16" fill="#233b31" text-anchor="start" font-weight="400">两段直线</text>
+<line x1="324.00" y1="118.00" x2="347.00" y2="118.00" stroke="#bf943e" stroke-width="3.5"/>
+<text x="354.00" y="123.00" font-size="16" fill="#233b31" text-anchor="start" font-weight="400">四段直线</text>
+<line x1="324.00" y1="158.00" x2="347.00" y2="158.00" stroke="#397a83" stroke-width="3.5"/>
+<text x="354.00" y="163.00" font-size="16" fill="#233b31" text-anchor="start" font-weight="400">八段直线</text>
+<text x="42.00" y="232.00" font-size="16" fill="#233b31" text-anchor="start" font-weight="400">每次对半，半角的余弦可由上一步开平方求出。</text>
+</svg>

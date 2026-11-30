@@ -92,8 +92,9 @@ const ticks = [{ exp: 0, label: '1' }, { exp: -3, label: '10⁻³' }, { exp: -6,
 </figure>
 
 <script>
+  import {onFigureVisible} from '../../lib/on-figure-visible';
   type Reading = { x: number; y: number; value: string; error: string };
-  for (const lab of document.querySelectorAll<HTMLElement>('[data-series-lab]')) {
+  onFigureVisible('[data-series-lab]', lab => {
     const slider = lab.querySelector<HTMLInputElement>('input')!;
     const cursor = lab.querySelector('[data-cursor]')!;
     const step = lab.querySelector('output')!;
@@ -119,7 +120,7 @@ const ticks = [{ exp: 0, label: '1' }, { exp: -3, label: '10⁻³' }, { exp: -6,
     }
     slider.addEventListener('input', render);
     render();
-  }
+  });
 </script>
 
 <style>

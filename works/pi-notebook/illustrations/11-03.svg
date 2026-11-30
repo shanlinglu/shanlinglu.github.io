@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 250" role="img">
+<title>望远镜比较级数的三层抵消</title><desc>比较项展开成相邻两个分数之差，两条虚线分别把负的 2/3、2/5 与下行正项配对。</desc>
+<rect width="640" height="250" rx="7" fill="#faf9f2"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="28" y="36" text-anchor="start" fill="#273b31" font-size="21" font-weight="650">把相邻比较项展开，中间的分数相互抵消</text>
+<text x="57" y="88" text-anchor="start" fill="#28583f" font-size="23" font-weight="400">2</text>
+<text x="109" y="88" text-anchor="start" fill="#273b31" font-size="22" font-weight="400">−</text>
+<text x="153" y="88" text-anchor="start" fill="#273b31" font-size="23" font-weight="400">2/3</text>
+<text x="178" y="136" text-anchor="start" fill="#273b31" font-size="23" font-weight="400">2/3</text>
+<text x="230" y="136" text-anchor="start" fill="#273b31" font-size="22" font-weight="400">−</text>
+<text x="274" y="136" text-anchor="start" fill="#273b31" font-size="23" font-weight="400">2/5</text>
+<text x="306" y="184" text-anchor="start" fill="#273b31" font-size="23" font-weight="400">2/5</text>
+<text x="358" y="184" text-anchor="start" fill="#273b31" font-size="22" font-weight="400">−</text>
+<text x="402" y="184" text-anchor="start" fill="#a24e32" font-size="23" font-weight="400">2/7</text>
+<line x1="152" y1="91" x2="208" y2="117" stroke="#c28b45" stroke-width="2" stroke-dasharray="4 2"/>
+<line x1="280" y1="139" x2="341" y2="165" stroke="#c28b45" stroke-width="2" stroke-dasharray="4 2"/>
+<text x="320" y="231" text-anchor="middle" fill="#273b31" font-size="19" font-weight="400">前三项合计 2 − 2/7，继续相加后只剩 2。</text>
+</g>
+</svg>

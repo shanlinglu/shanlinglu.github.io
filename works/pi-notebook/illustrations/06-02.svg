@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="266" viewBox="0 0 560 266" role="img" aria-label="正负平方倒数的带符号柱形" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif"><title>正负平方倒数的带符号柱形</title><rect width="560" height="266" rx="10" fill="#f8f6ed"/>
+<text x="25.00" y="31.00" font-size="19" fill="#233b31" text-anchor="start" font-weight="600">在抛物线中央读数时，正负号交替</text>
+<line x1="38.00" y1="168.00" x2="355.00" y2="168.00" stroke="#5c695e" stroke-width="1.4"/>
+<rect x="56.57" y="73.71" width="32.20" height="94.29" rx="0" fill="#397353" stroke="none"/>
+<rect x="106.11" y="168.00" width="32.20" height="23.57" rx="0" fill="#a65538" stroke="none"/>
+<rect x="155.64" y="157.52" width="32.20" height="10.48" rx="0" fill="#397353" stroke="none"/>
+<rect x="205.17" y="168.00" width="32.20" height="5.89" rx="0" fill="#a65538" stroke="none"/>
+<rect x="254.70" y="164.23" width="32.20" height="3.77" rx="0" fill="#397353" stroke="none"/>
+<rect x="304.23" y="168.00" width="32.20" height="2.62" rx="0" fill="#a65538" stroke="none"/>
+<text x="72.67" y="198.17" font-size="16" fill="#5c695e" text-anchor="middle" font-weight="400">1</text>
+<text x="171.73" y="198.17" font-size="16" fill="#5c695e" text-anchor="middle" font-weight="400">3</text>
+<text x="270.80" y="198.17" font-size="16" fill="#5c695e" text-anchor="middle" font-weight="400">5</text>
+<text x="373.00" y="91.00" font-size="15" fill="#5c695e" text-anchor="start" font-weight="400">向上计为加</text>
+<text x="373.00" y="121.00" font-size="15" fill="#5c695e" text-anchor="start" font-weight="400">向下计为减</text>
+<text x="373.00" y="151.00" font-size="15" fill="#5c695e" text-anchor="start" font-weight="400">依次叠加各柱高度</text>
+<text x="373.00" y="181.00" font-size="15" fill="#5c695e" text-anchor="start" font-weight="400">得到 1 − 1/4 + 1/9 …</text>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 250" role="img">
+<title>把剩下的步长视作几何级数</title><desc>从二开始迈一步、半步、四分之一步，路径的终点是四。下文把对步长比的估计用于逼近圆周率。</desc>
+<rect width="640" height="250" rx="7" fill="#faf9f2"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="27" y="36" text-anchor="start" fill="#273b31" font-size="22" font-weight="650">从三次读数，推测还差多少</text>
+<line x1="58" y1="104" x2="595" y2="104" stroke="#7f8a78" stroke-width="2"/>
+<circle cx="58" cy="104" r="6" fill="#28583f"/>
+<text x="58" y="139" text-anchor="middle" fill="#273b31" font-size="19" font-weight="400">2</text>
+<circle cx="313" cy="104" r="6" fill="#28583f"/>
+<text x="313" y="139" text-anchor="middle" fill="#273b31" font-size="19" font-weight="400">3</text>
+<circle cx="440.5" cy="104" r="6" fill="#28583f"/>
+<text x="440.5" y="139" text-anchor="middle" fill="#273b31" font-size="19" font-weight="400">3.5</text>
+<circle cx="504.25" cy="104" r="6" fill="#28583f"/>
+<text x="504.25" y="139" text-anchor="middle" fill="#273b31" font-size="19" font-weight="400">3.75</text>
+<circle cx="568" cy="104" r="6" fill="#a24e32"/>
+<text x="568" y="139" text-anchor="middle" fill="#273b31" font-size="19" font-weight="400">4</text>
+<line x1="65" y1="82" x2="305" y2="82" stroke="#7f8a78" stroke-width="1.5"/><polygon points="305,82 295.87,86.08 295.87,77.92" fill="#7f8a78"/>
+<text x="185.5" y="71" text-anchor="middle" fill="#273b31" font-size="19" font-weight="400">+1</text>
+<line x1="320" y1="82" x2="432.5" y2="82" stroke="#7f8a78" stroke-width="1.5"/><polygon points="432.5,82 423.37,86.08 423.37,77.92" fill="#7f8a78"/>
+<text x="376.75" y="71" text-anchor="middle" fill="#273b31" font-size="19" font-weight="400">+½</text>
+<line x1="447.5" y1="82" x2="496.25" y2="82" stroke="#7f8a78" stroke-width="1.5"/><polygon points="496.25,82 487.12,86.08 487.12,77.92" fill="#7f8a78"/>
+<text x="472.38" y="71" text-anchor="middle" fill="#273b31" font-size="19" font-weight="400">+¼</text>
+<text x="30" y="191" text-anchor="start" fill="#273b31" font-size="19" font-weight="400">步长依次减半，剩下的一串 ½ + ¼ + ⅛ + ⋯ 等于 1。</text>
+<text x="30" y="226" text-anchor="start" fill="#a24e32" font-size="19" font-weight="400">橙点是这个示范数列的终点。</text>
+</g>
+</svg>

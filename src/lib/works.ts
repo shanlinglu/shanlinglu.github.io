@@ -1,17 +1,16 @@
 import { statSync } from 'node:fs';
 import { join } from 'node:path';
-import type { MarkdownInstance } from 'astro';
+import { parseFrontmatter } from '@astrojs/markdown-remark';
 
-type Fields = Record<string, unknown>;
-const entries = import.meta.glob<MarkdownInstance<Fields>>('../../works/*/index.md', { eager: true });
+const entries = import.meta.glob<string>('../../works/*/index.md', { eager:true, import:'default', query:'?raw' });
 
-function workFromFile(path: string, page: MarkdownInstance<Fields>) {
+function workFromFile(path: string, raw: string) {
   const slug = path.split('/').at(-2)!;
   function invalid(message: string): never {
     throw new Error('works/' + slug + '/index.md — ' + message);
   }
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) invalid('目录名应为小写字母、数字和短横线。');
-  const fields = page.frontmatter;
+  const {frontmatter: fields, content} = parseFrontmatter(raw);
   function field(key: string, optional = false): string {
     const value = fields[key];
     if (optional && value === undefined) return '';
@@ -40,7 +39,7 @@ function workFromFile(path: string, page: MarkdownInstance<Fields>) {
   return {
     slug, title, author, type, summary, entry, article, collection, target, href: external ? entry : href,
     coverUrl: cover ? asset(cover) : undefined, source: source || undefined,
-    action: field('action', true) || (collection ? '进入栏目' : article ? '阅读作品' : '打开作品'), Content: page.Content,
+    action: field('action', true) || (collection ? '进入栏目' : article ? '阅读作品' : '打开作品'), content,
   };
 }
 

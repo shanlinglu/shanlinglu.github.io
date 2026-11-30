@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 250" role="img">
+<title>首个遗漏项决定的正权重</title><desc>前两个交错部分和分别为 4 和 8/3，按 3 比 5 加权后，结果落在两者之间的 19/6。</desc>
+<rect width="640" height="250" rx="7" fill="#faf9f2"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="28" y="36" text-anchor="start" fill="#273b31" font-size="22" font-weight="650">八份权重如何放出一个新读数</text>
+<rect x="86" y="63" width="50" height="38" fill="#d3e2ce" rx="3"/>
+<text x="111" y="90" text-anchor="middle" fill="#273b31" font-size="18" font-weight="400">8/3</text>
+<rect x="144" y="63" width="50" height="38" fill="#d3e2ce" rx="3"/>
+<text x="169" y="90" text-anchor="middle" fill="#273b31" font-size="18" font-weight="400">8/3</text>
+<rect x="202" y="63" width="50" height="38" fill="#d3e2ce" rx="3"/>
+<text x="227" y="90" text-anchor="middle" fill="#273b31" font-size="18" font-weight="400">8/3</text>
+<rect x="260" y="63" width="50" height="38" fill="#d3e2ce" rx="3"/>
+<text x="285" y="90" text-anchor="middle" fill="#273b31" font-size="18" font-weight="400">8/3</text>
+<rect x="318" y="63" width="50" height="38" fill="#d3e2ce" rx="3"/>
+<text x="343" y="90" text-anchor="middle" fill="#273b31" font-size="18" font-weight="400">8/3</text>
+<rect x="376" y="63" width="50" height="38" fill="#e8c9b2" rx="3"/>
+<text x="401" y="90" text-anchor="middle" fill="#273b31" font-size="18" font-weight="400">4</text>
+<rect x="434" y="63" width="50" height="38" fill="#e8c9b2" rx="3"/>
+<text x="459" y="90" text-anchor="middle" fill="#273b31" font-size="18" font-weight="400">4</text>
+<rect x="492" y="63" width="50" height="38" fill="#e8c9b2" rx="3"/>
+<text x="517" y="90" text-anchor="middle" fill="#273b31" font-size="18" font-weight="400">4</text>
+<line x1="77" y1="161" x2="558" y2="161" stroke="#7f8a78" stroke-width="2.5"/>
+<circle cx="77" cy="161" r="6" fill="#28583f"/>
+<circle cx="558" cy="161" r="6" fill="#a24e32"/>
+<polygon points="257.38,157 249.38,143 265.38,143" fill="#28583f"/>
+<text x="77" y="193" text-anchor="middle" fill="#273b31" font-size="20" font-weight="400">8/3</text>
+<text x="558" y="193" text-anchor="middle" fill="#273b31" font-size="20" font-weight="400">4</text>
+<text x="257.38" y="133" text-anchor="middle" fill="#28583f" font-size="21" font-weight="400">19/6</text>
+<text x="320" y="233" text-anchor="middle" fill="#273b31" font-size="18" font-weight="400">5 份给 8/3，3 份给 4，所得加权平均为 19/6。</text>
+</g>
+</svg>
