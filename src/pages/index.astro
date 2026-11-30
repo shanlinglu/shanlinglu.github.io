@@ -1,5 +1,5 @@
 ---
-import { ArrowRight, Gamepad2, Upload } from '@lucide/astro';
+import { ArrowRight, Gamepad2, History, Upload } from '@lucide/astro';
 import Shell from '../layouts/Shell.astro';
 import CollectionCard from '../components/CollectionCard.astro';
 import WorkCard from '../components/WorkCard.astro';
@@ -20,23 +20,29 @@ const photos = (await getJourneyPhotos()).slice(0, 4);
 ---
 <Shell>
   <header class="masthead">
-    <img src="/images/landscape.webp" alt="" fetchpriority="high" />
+    <img src="/images/landscape.webp" width="1500" height="420" alt="" fetchpriority="high" />
     <div class="wrap masthead-inner">
       <div class="masthead-name"><h1>山泠庐</h1><span class="seal" aria-hidden="true">山泠<br/>庐印</span></div>
-      <p>一个宿舍的创意试验场。<br/>我们一起做游戏，也写下探索中的发现。</p>
+      <p><strong>一个宿舍的创意试验场。</strong><br/>我们一起做游戏，也写下探索中的发现。</p>
     </div>
   </header>
   <div class="wrap home-content">
     <div class="front-grid">
       <section id="works" aria-labelledby="featured-heading">
         <header class="section-head"><h2 id="featured-heading">作品选登</h2><a href="/works/">查看全部作品 <ArrowRight size={15}/></a></header>
-        <div class="featured-grid">{featured.map((work, index) => <WorkCard work={work} lead={index === 0}/>)}</div>
+        <div class="featured-grid">
+          {featured[0] && <WorkCard work={featured[0]} lead/>}
+          <div class="featured-more">{featured.slice(1).map(work => <WorkCard work={work}/>)}</div>
+        </div>
       </section>
       <section class="new-releases" aria-labelledby="new-heading">
-        <header class="section-head"><h2 id="new-heading">最近上新</h2></header>
-        <ul>{recentNotes.map(note => <li>
-          <div class="catalog-meta"><time datetime={note.added}>{note.added}</time><span>{note.chapter ? '第 ' + note.chapter + ' 章' : '手记'}</span></div>
-          <a href={note.href}>{note.title}</a>
+        <header class="section-head"><h2 id="new-heading">最近上新</h2><History size={20} stroke-width={1.6} aria-hidden="true" /></header>
+        <ul>{recentNotes.map((note, index) => <li>
+          <a href={note.href}>
+            <span class="catalog-meta"><time datetime={note.added}>{note.added}</time><span>{note.chapter ? '第 ' + note.chapter + ' 章' : '手记'}</span></span>
+            <span class="release-title">{note.title}</span>
+            {index === 0 && note.summary && <span class="release-summary">{note.summary}</span>}
+          </a>
         </li>)}</ul>
       </section>
     </div>
