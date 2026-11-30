@@ -6,6 +6,7 @@
   --muted: #636b61;
   --line: #d9dbcf;
   --red: #b34b39;
+  --topbar-height: 75px;
   --serif: 'Songti SC', 'STSong', 'Noto Serif CJK SC', 'Source Han Serif SC', 'SimSun', serif;
   --sans: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif;
   --mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
@@ -13,6 +14,7 @@
   color: var(--ink);
   background: var(--paper);
 }
+:root:has(.topbar) { scroll-padding-top: var(--topbar-height); }
 * { box-sizing: border-box; }
 body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
 main { flex: 1; }
@@ -23,8 +25,8 @@ img { display: block; max-width: 100%; }
 .wrap { width: min(1240px, calc(100% - 112px)); margin-inline: auto; }
 .skip { position: absolute; left: 10px; top: -60px; z-index: 9; background: white; padding: 10px; }
 .skip:focus { top: 10px; }
-.topbar { position: relative; z-index: 3; background: #faf9f3; border-bottom: 1px solid var(--line); }
-.bar-inner { height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+.topbar { position: sticky; top: 0; z-index: 3; height: var(--topbar-height); flex-shrink: 0; background: #faf9f3; border-bottom: 1px solid var(--line); }
+.bar-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
 .identity, .footer-brand { display: inline-flex; align-items: center; gap: 11px; color: var(--green); }
 .identity strong { font: 800 26px/1 var(--serif); }
 .identity span { color: #6d7569; border-left: 1px solid #c8cdbe; padding-left: 12px; font: italic 15px/1.15 Georgia, serif; }
@@ -56,8 +58,8 @@ img { display: block; max-width: 100%; }
 @media (min-width: 1450px) { .wrap { width: min(1340px, calc(100% - 144px)); } }
 @media (max-width: 900px) { .wrap { width: calc(100% - 64px); } #site-nav { gap: 20px; } }
 @media (max-width: 640px) {
+  :root { --topbar-height: 62px; }
   .wrap { width: calc(100% - 36px); }
-  .bar-inner { height: 61px; }
   .identity img { width: 32px; height: 32px; }
   .identity strong { font-size: 22px; }
   .identity span { font-size: 13px; }
