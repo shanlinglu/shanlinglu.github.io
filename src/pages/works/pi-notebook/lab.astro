@@ -1,6 +1,17 @@
 ---
 import LegacyRedirect from '../../../components/pi/LegacyRedirect.astro';
-import {chapters} from '../../../lib/pi-notebook';
-const aliases = Object.fromEntries(chapters.flatMap(c=>c.methods.filter(m=>m.lab).map(m=>[m.lab === 'digits' ? 'digit-lab' : m.lab === 'escape' ? 'escape-lab' : m.lab,m.id])));
+import {notebookPath} from '../../../lib/pi-notebook';
+const directory = notebookPath + '#contents';
 ---
-<LegacyRedirect fallback="contents" aliases={aliases}/>
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>圆周率实验台 · 山泠庐</title>
+    <link rel="canonical" href={new URL(notebookPath, Astro.site)}/>
+    <LegacyRedirect fromLab/>
+    <noscript><meta http-equiv="refresh" content={'0;url=' + directory}/></noscript>
+  </head>
+  <body><a href={directory}>打开圆周率手记目录</a></body>
+</html>

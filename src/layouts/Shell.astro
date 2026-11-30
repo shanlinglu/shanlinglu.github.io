@@ -1,13 +1,16 @@
 ---
 import { ArrowUpRight, BookOpen, Menu, X } from '@lucide/astro';
 import '../styles/site.css';
+import { collections } from '../lib/catalog';
 
 interface Props { title?: string; description?: string; assetBase?: string; immersive?: boolean; reading?: boolean }
-const { title = '山泠庐', description = '一个宿舍的创意作品集。一起做小游戏、写实用工具，也记录值得分享的探索。', assetBase, immersive = false, reading = false } = Astro.props;
+const { title = '山泠庐', description = '一个宿舍的创意试验场。一起做游戏，写手记，也记录值得分享的探索。', assetBase, immersive = false, reading = false } = Astro.props;
 const path = Astro.url.pathname;
 const repository = 'https://github.com/shanlinglu/shanlinglu.github.io';
+const collectionPage = collections.some(collection => collection.href === path);
 const nav = [
-  { label: '作品集', href: '/#works', active: path === '/' || path.startsWith('/works/') },
+  { label: '作品', href: '/works/', active: path.startsWith('/works/') && !collectionPage },
+  { label: '栏目', href: '/collections/', active: path.startsWith('/collections/') || collectionPage },
   { label: '拾光旅路', href: '/journey/', active: path === '/journey' || path.startsWith('/journey/') },
   { label: '关于我们', href: '/about/', active: path.startsWith('/about/') },
 ];
@@ -23,7 +26,7 @@ const nav = [
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/mark.svg" />
-    <title>{title === '山泠庐' ? '山泠庐 · 创意作品集' : title + ' · 山泠庐'}</title>
+    <title>{title === '山泠庐' ? '山泠庐 · 宿舍创意试验场' : title + ' · 山泠庐'}</title>
   </head>
   <body class:list={{ 'immersive-page': immersive, 'article-page': reading }}>
     <a class="skip" href={path + '#main'}>跳到正文</a>

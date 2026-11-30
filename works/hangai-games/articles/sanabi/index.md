@@ -1,4 +1,7 @@
 ---
+type: 手记
+tags: [单机游戏]
+added: "2026-11-27"
 title: "「随意测评」闪避刺客SANABI"
 author: czhg
 summary: "从钩锁和像素画面谈起，拆解《闪避刺客》如何让玩家与主角一起走过叙事反转。"

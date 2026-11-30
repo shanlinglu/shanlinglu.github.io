@@ -1,0 +1,12 @@
+---
+import Shell from '../../layouts/Shell.astro';
+import CollectionCard from '../../components/CollectionCard.astro';
+import { collections } from '../../lib/catalog';
+import '../../styles/discover.css';
+---
+<Shell title="所有栏目">
+  <section class="wrap catalog-page" aria-labelledby="page-title">
+    <header class="catalog-heading"><h1 id="page-title">所有栏目</h1><span>{collections.length} 个栏目</span></header>
+    <div class="column-grid">{collections.map(collection => <CollectionCard collection={collection}/>)}</div>
+  </section>
+</Shell>

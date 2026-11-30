@@ -1,4 +1,7 @@
 ---
+type: 手记
+tags: [单机游戏]
+added: "2026-11-27"
 title: "ADC游戏屋成立了！｜czhg 自我介绍"
 author: czhg
 summary: "摘自 ADC游戏屋的成立公告。涵盖聊了自己喜欢的游戏，也欢迎同好交流。"

@@ -1,7 +1,7 @@
 ---
 title: 涵盖の单机游戏坊
 author: czhg
-type: 栏目
+tag: 单机游戏
 summary: 超在涵盖在 ADC游戏屋写下的单机游戏评论、推荐和随笔。
 entry: collection
 cover: cover.webp

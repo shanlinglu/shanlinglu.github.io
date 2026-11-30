@@ -1,6 +1,6 @@
 # 山泠庐 Shanlinglu
 
-一个宿舍的创意作品集。主站用 Astro 生成静态网页，由 GitHub Pages 托管。[访问山泠庐](https://shanlinglu.github.io/) · [投稿指南](CONTRIBUTING.md)
+一个宿舍的创意试验场，收录游戏、手记和宿舍相册。主站用 Astro 生成静态网页，由 GitHub Pages 托管。[访问山泠庐](https://shanlinglu.github.io/) · [投稿指南](CONTRIBUTING.md)
 
 ## 本地运行
 
@@ -15,9 +15,15 @@ npm run dev
 
 ## 投稿与发布
 
-将 `templates/work` 复制到 `works/<作品目录名>`，填写作品资料，并在新分支提交 PR。作品页面、分类和首页卡片会自动生成。静态作品和独立部署作品使用同一套模板。[查看投稿步骤](CONTRIBUTING.md)
+手记与游戏使用 `templates/work`，栏目使用 `templates/collection`。将模板复制到 `works/<目录名>`，填写资料并提交 PR。栏目通过标签收录手记，目录可以按章号或发表日期排序。[查看投稿步骤](CONTRIBUTING.md)
 
 仓库默认分支为 `main`。在 **Settings → Pages → Source** 选择 **GitHub Actions**。PR 执行构建，合并到 `main` 后自动部署。若上线后发现问题，可通过 GitHub 的 **Revert** 为已合并的 PR 创建回退提交，再次构建并部署。
+
+## 首页内容
+
+「最近上新」逐篇显示最近收录的三篇手记。栏目卡显示该栏目最新收录的一篇，目录和前后篇按栏目自己的顺序排列。投稿时遵循仓库根目录的 [AGENTS.md](AGENTS.md)。
+
+作品选登、栏目和游戏目前使用静态展示顺序。迁移到自有服务器时，可在 [首页排序接口](src/lib/popularity.ts) 接入按作品或栏目固定网址排列的热度结果。
 
 ## 首发验收
 

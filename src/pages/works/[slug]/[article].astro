@@ -1,20 +1,19 @@
 ---
 import Article from '../../../layouts/Article.astro';
 import { renderArticle } from '../../../lib/article-markdown';
-import { getCollectionArticles } from '../../../lib/collection-articles';
-import { getWorks } from '../../../lib/works';
+import { works } from '../../../lib/catalog';
+import { chapters } from '../../../lib/pi-notebook';
 
 export function getStaticPaths() {
-  return getWorks().filter(work => work.collection).flatMap(work =>
-    getCollectionArticles(work.slug).map(article => ({
-      params: {slug: work.slug, article: article.slug}, props: {work, article},
-    }))
-  );
+  const chapterPages = new Set(chapters.map(chapter => chapter.href));
+  return works.filter(work => work.id.includes('/') && !chapterPages.has(work.href)).map(work => ({
+    params: {slug: work.id.split('/')[0], article: work.slug}, props: {work},
+  }));
 }
-const {work, article} = Astro.props;
-const html = await renderArticle(article.content, {assetBase: article.assetBase});
+const {work} = Astro.props;
+const html = await renderArticle(work.content, {assetBase: work.assetBase});
 ---
-<Article title={article.title} author={article.author} description={article.summary} date={article.date} spoiler={article.spoiler} back={work.href} parent={work.title}>
+<Article work={work}>
   <Fragment set:html={html}/>
-  <Fragment slot="footer"><a href={work.href}>返回文章列表</a>{article.source && <a href={article.source}>微信原文 ↗</a>}</Fragment>
+  {work.source && <a slot="footer" href={work.source}>{work.source.startsWith('https://mp.weixin.qq.com/') ? '微信原文' : '查看来源'} ↗</a>}
 </Article>

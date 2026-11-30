@@ -1,17 +1,18 @@
 ---
 import CollectionIndex from '../../components/CollectionIndex.astro';
+import GameLaunch from '../../components/GameLaunch.astro';
 import Article from '../../layouts/Article.astro';
 import {renderArticle} from '../../lib/article-markdown';
-import {getWorks} from '../../lib/works';
+import {collections, works} from '../../lib/catalog';
 export function getStaticPaths() {
-  return getWorks().filter(work => work.slug !== 'pi-notebook').map(work => ({params:{slug:work.slug}, props:{work}}));
+  const standalone = works.filter(work => work.id === work.slug);
+  return [...standalone, ...collections.filter(collection => collection.slug !== 'pi-notebook')].map(entry => ({
+    params: {slug: entry.slug}, props: {entry},
+  }));
 }
-const {work} = Astro.props;
-const html = work.article ? await renderArticle(work.content, {assetBase:'/assets/works/'+work.slug+'/'}) : '';
+const {entry} = Astro.props;
+const html = entry.type === '手记' ? await renderArticle(entry.content, {assetBase: entry.assetBase}) : '';
 ---
-{work.collection ? <CollectionIndex work={work}/> : work.article ? <Article title={work.title} author={work.author} description={work.summary}>
-  <Fragment set:html={html}/>{work.source && <a slot="footer" href={work.source}>查看作品源码 ↗</a>}
-</Article> : <html lang="zh-CN"><head>
-  <meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <meta http-equiv="refresh" content={'0;url='+work.target}/><title>{work.title} · 山泠庐</title>
-</head><body><a href={work.target}>{work.action} · {work.title}</a></body></html>}
+{entry.type === '栏目' ? <CollectionIndex collection={entry}/> : entry.type === '手记' ? <Article work={entry}>
+  <Fragment set:html={html}/>{entry.source && <a slot="footer" href={entry.source}>查看来源 ↗</a>}
+</Article> : <GameLaunch work={entry}/>}

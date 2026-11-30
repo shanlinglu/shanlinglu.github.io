@@ -1,4 +1,7 @@
 ---
+type: 手记
+tags: [单机游戏]
+added: "2026-11-27"
 title: "「朝花夕拾」见证者The Witness"
 author: czhg
 summary: "从一笔画的教学到散落全岛的环境谜题，重访乔纳森·布洛如何把「顿悟」做进游戏。"

@@ -1,16 +1,36 @@
 ---
-import {notebookPath} from '../../lib/pi-notebook';
-interface Props { fallback: string; aliases?: Record<string,string> }
-const {fallback, aliases={}} = Astro.props;
-const destination = notebookPath + '#' + encodeURIComponent(fallback);
+import {chapters, notebookPath} from '../../lib/pi-notebook';
+
+interface Props { fromLab?: boolean }
+const {fromLab = false} = Astro.props;
+const chapterSlugs = chapters.map(chapter => chapter.slug);
+const owners: Record<string, string> = {};
+for (const chapter of chapters) {
+  for (const method of chapter.methods) {
+    owners[method.id] = chapter.slug;
+    if (method.labId) owners[method.labId] = chapter.slug;
+  }
+}
 ---
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>圆周率是怎样算出来的？ · 山泠庐</title><link rel="canonical" href={new URL(notebookPath,Astro.site)}/>
-<script define:vars={{notebookPath, fallback, aliases}}>
-  let key = '';
-  try { key = decodeURIComponent(location.hash.slice(1)); } catch {}
-  const id = Object.hasOwn(aliases,key) ? aliases[key] : key === 'main' || !key ? fallback : key;
-  location.replace(notebookPath+'#'+encodeURIComponent(id));
+<script is:inline define:vars={{notebookPath, chapterSlugs, owners, fromLab}}>
+  function followOldLink() {
+    let id = '';
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch { /* Invalid URL fragment. */ }
+    let destination;
+    if (chapterSlugs.includes(id)) {
+      destination = notebookPath + id + '/' + location.search;
+    } else {
+      const method = id.replace(/-proof-\d+$/, '');
+      if (Object.hasOwn(owners, method)) {
+        destination = notebookPath + owners[method] + '/' + location.search + '#' + encodeURIComponent(id);
+      } else if (fromLab) {
+        destination = notebookPath + location.search + '#contents';
+      }
+    }
+    if (destination) {
+      location.replace(destination);
+    }
+  }
+  followOldLink();
+  window.addEventListener('hashchange', followOldLink);
 </script>
-<noscript><meta http-equiv="refresh" content={'0;url='+destination}/></noscript></head>
-<body><p><a href={destination}>在长文中阅读本节 →</a></p></body></html>

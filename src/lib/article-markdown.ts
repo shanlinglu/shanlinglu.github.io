@@ -40,9 +40,7 @@ function articleStructure() {
       if (node.type !== 'element') return;
       const props = node.properties;
       if (prefix && /^h[1-6]$/.test(node.tagName)) {
-        // The enclosing method already supplies h3. Keep published proof anchors.
-        const depth = Number(node.tagName[1]);
-        node.tagName = 'h' + Math.min(6, depth + 1);
+        // The section title is rendered separately. Keep the published proof anchors.
         props.id = prefix + '-proof-' + (++headingNumber);
         props.className = ['proof-heading'];
         const first = node.children[0];

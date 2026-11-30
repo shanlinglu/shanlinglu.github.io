@@ -1,4 +1,5 @@
 import { parseFrontmatter } from '@astrojs/markdown-remark';
+import {readAddedTime} from './works';
 
 interface SeriesFigure {
   axis: string;
@@ -26,7 +27,6 @@ const labs = new Map<string, ExperimentName>([
   ['曼德勃罗集尖点的逃逸计数', 'escape'],
 ]);
 
-
 export const chapters = Object.entries(pages).sort(([a], [b]) => a.localeCompare(b)).map(([file, raw]) => {
   const {frontmatter, content} = parseFrontmatter(raw);
   const filename = file.split('/').at(-1)!.replace('.md', '');
@@ -38,10 +38,13 @@ export const chapters = Object.entries(pages).sort(([a], [b]) => a.localeCompare
     const id = title.replace(/\s+/g, '-');
     const figure = figures[title];
     if (!figure || figure.points.length < 2) throw new Error('缺少逼近记录：' + title);
-    return {title, body, id, figure, lab: labs.get(title)};
+    const lab = labs.get(title);
+    const labId = lab === 'digits' ? 'digit-lab' : lab === 'escape' ? 'escape-lab' : lab;
+    return {title, body, id, figure, lab, labId};
   });
   return {
     slug, number, title: String(frontmatter.title), description: String(frontmatter.description),
+    tags: frontmatter.tags as string[], added: frontmatter.added as string, addedTime: readAddedTime(frontmatter.addedTime, file),
     intro: content.slice(0, headings[0]?.index), methods, href: notebookPath + slug + '/',
   };
 });

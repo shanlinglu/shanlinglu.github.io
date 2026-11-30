@@ -1,8 +1,62 @@
 ---
-import LegacyRedirect from '../../../components/pi/LegacyRedirect.astro';
+import Article from '../../../layouts/Article.astro';
+import CollisionLab from '../../../components/pi/CollisionLab.astro';
+import DigitLab from '../../../components/pi/DigitLab.astro';
+import EscapeLab from '../../../components/pi/EscapeLab.astro';
+import LatticeLab from '../../../components/pi/LatticeLab.astro';
+import NeedleLab from '../../../components/pi/NeedleLab.astro';
+import PolygonPlate from '../../../components/pi/PolygonPlate.astro';
+import Readings from '../../../components/pi/Readings.astro';
+import ScatterLab from '../../../components/pi/ScatterLab.astro';
+import SeriesLab from '../../../components/pi/SeriesLab.astro';
+import {renderArticle} from '../../../lib/article-markdown';
+import {works} from '../../../lib/catalog';
 import {chapters} from '../../../lib/pi-notebook';
-export function getStaticPaths(){
-  return chapters.map(c=>({params:{chapter:c.slug},props:{chapter:c.slug}}));
+
+export function getStaticPaths() {
+  return chapters.map(chapter => ({params: {chapter: chapter.slug}, props: {chapter}}));
 }
+
+const experiments = {
+  collisions: CollisionLab, digits: DigitLab, escape: EscapeLab, lattice: LatticeLab,
+  needles: NeedleLab, polygon: PolygonPlate, scatter: ScatterLab, sums: SeriesLab,
+};
+const {chapter} = Astro.props;
+const work = works.find(entry => entry.href === chapter.href)!;
+const introduction = await renderArticle(chapter.intro);
+const methods = await Promise.all(chapter.methods.map(async method => {
+  const html = await renderArticle(method.body, {headingPrefix: method.id});
+  const lab = method.lab;
+  if (!lab) return {...method, first: html, rest: ''};
+  const endOfFigure = html.indexOf('</figure>');
+  const firstProof = html.indexOf('<section class="article-section">');
+  const insert = lab === 'collisions' && endOfFigure >= 0 ? endOfFigure + '</figure>'.length
+    : firstProof >= 0 ? firstProof : html.length;
+  return {...method, first: html.slice(0, insert), rest: html.slice(insert)};
+}));
 ---
-<LegacyRedirect fallback={Astro.props.chapter}/>
+<Article work={work}>
+  <Fragment set:html={introduction}/>
+  <div class="reading-tools">
+    <details class="reading-index" id="contents">
+      <summary>本章目录 · {methods.length} 种方法</summary>
+      <nav aria-label="本章目录"><ol>
+        {methods.map(method => <li><a href={'#' + encodeURIComponent(method.id)}>{method.title}</a></li>)}
+      </ol></nav>
+    </details>
+    <div class="reading-actions" hidden><button type="button" data-reading-all>展开全章</button></div>
+  </div>
+  {methods.map(method => {
+    const Experiment = method.lab && experiments[method.lab];
+    return <section class="reading-method">
+      <h2 id={method.id} tabindex="-1"><a class="heading-link" href={'#' + encodeURIComponent(method.id)}>{method.title}</a></h2>
+      <div class="section-content">
+        <Fragment set:html={method.first}/>
+        {Experiment && <div id={method.lab === 'digits' || method.lab === 'escape' ? undefined : method.labId}><Experiment/></div>}
+        <Fragment set:html={method.rest}/>
+        <Readings figure={method.figure}/>
+      </div>
+    </section>;
+  })}
+  {chapter.slug === chapters.at(-1)?.slug && <p><a href="https://mp.weixin.qq.com/s/CuN-k9xJtj6UKRSzlKymrQ">延伸阅读 ·《19个计算圆周率 π 的方法》</a></p>}
+</Article>

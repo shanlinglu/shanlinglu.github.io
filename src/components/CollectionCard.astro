@@ -1,0 +1,19 @@
+---
+import { ArrowRight, BookOpen } from '@lucide/astro';
+import type { Collection } from '../lib/catalog';
+import { latestNotes } from '../lib/discovery';
+interface Props { collection: Collection }
+const { collection } = Astro.props;
+const [latest] = latestNotes(collection.notes, 1);
+---
+<article class="column-card">
+  <a class="column-cover" href={collection.href} aria-label={collection.title}>
+    {collection.coverUrl ? <img src={collection.coverUrl} alt="" loading="lazy" /> : <BookOpen size={38} />}
+  </a>
+  <div class="column-copy">
+    <span class="catalog-meta">{collection.notes.length} 篇手记</span>
+    <h3><a href={collection.href}>{collection.title}</a></h3>
+    <p>{collection.summary}</p>
+    {latest && <a class="column-first" href={latest.href}><span>最新一篇</span>{latest.title}<ArrowRight size={14}/></a>}
+  </div>
+</article>

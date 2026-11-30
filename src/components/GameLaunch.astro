@@ -1,0 +1,14 @@
+---
+interface Props { work: { title: string; target: string; action: string } }
+const { work } = Astro.props;
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{work.title} · 山泠庐</title>
+    <meta http-equiv="refresh" content={'0;url=' + work.target} />
+  </head>
+  <body><a href={work.target}>{work.action} · {work.title}</a></body>
+</html>

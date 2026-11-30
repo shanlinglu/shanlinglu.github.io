@@ -1,4 +1,7 @@
 ---
+type: 手记
+tags: [单机游戏]
+added: "2026-11-27"
 title: "「冷游推荐」无限机兵AI LIMIT"
 author: czhg
 summary: "白金之后，聊聊这款国产类魂的同步率、箱庭关卡，以及两周目迥异的剧情体验。"

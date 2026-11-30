@@ -10,7 +10,7 @@ export function initializeArticleReading() {
   if (!article || article.hasAttribute('data-reading-ready')) return;
   article.setAttribute('data-reading-ready', '');
 
-  const selector = '.reading-chapter, .reading-method, .article-section';
+  const selector = '.reading-method, .article-section';
   const sections = new Map<HTMLElement, Section>();
   for (const element of article.querySelectorAll<HTMLElement>(selector)) {
     const heading = element.firstElementChild as HTMLElement | null;
@@ -45,34 +45,21 @@ export function initializeArticleReading() {
     section.toggle.setAttribute('aria-label', (open ? '收起' : '展开') + section.title);
   }
 
-  function openChapter(section: Section) {
-    setOpen(section, true);
-    for (const child of section.content.querySelectorAll<HTMLElement>(selector)) {
-      const part = sections.get(child);
-      if (part) setOpen(part, true);
-    }
-  }
-
   function applyMode() {
-    const firstChapter = article!.querySelector('.reading-chapter');
     const firstMethod = article!.querySelector('.reading-method');
     for (const section of sections.values()) {
-      let open = true;
-      if (all && !continuous && section.element.classList.contains('reading-chapter')) open = section.element === firstChapter;
-      if (all && !continuous && section.element.classList.contains('reading-method')) open = section.element === firstMethod;
+      const open = !all || continuous || !section.element.classList.contains('reading-method') || section.element === firstMethod;
       setOpen(section, open);
     }
     if (all) {
-      all.textContent = continuous ? '按章阅读' : '展开全文';
+      all.textContent = continuous ? '按方法阅读' : '展开全章';
       all.closest<HTMLElement>('.reading-actions')!.hidden = false;
     }
   }
 
   for (const section of sections.values()) {
     section.toggle.addEventListener('click', () => {
-      const opening = section.content.hidden;
-      if (opening && section.element.classList.contains('reading-chapter')) openChapter(section);
-      else setOpen(section, opening);
+      setOpen(section, section.content.hidden);
     });
   }
   all?.addEventListener('click', () => {
@@ -94,8 +81,6 @@ export function initializeArticleReading() {
       if (parent instanceof HTMLDetailsElement) parent.open = true;
       parent = parent.parentElement;
     }
-    const chapter = target.parentElement && sections.get(target.parentElement);
-    if (chapter?.element.classList.contains('reading-chapter')) openChapter(chapter);
     return target;
   }
 

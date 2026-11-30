@@ -1,36 +1,66 @@
 ---
 import Shell from './Shell.astro';
+import { collectionsFor, type Work } from '../lib/catalog';
 import '../styles/reading.css';
 import '../styles/article-math.css';
 
 interface Props {
-  title: string;
-  description: string;
+  work?: Work;
+  title?: string;
+  description?: string;
   author?: string;
-  parent?: string;
-  back?: string;
   date?: string;
   spoiler?: string;
   lead?: boolean;
 }
-const {title, description, author, date, spoiler, parent='作品集', back='/#works', lead=true} = Astro.props;
+const {work, title = work?.title, description = work?.summary, author = work?.author,
+  date = work?.date, spoiler = work?.spoiler, lead = true} = Astro.props;
+const memberships = work ? collectionsFor(work).map(collection => {
+  const index = collection.notes.findIndex(note => note.id === work.id);
+  return {collection, previous: collection.notes[index - 1], next: collection.notes[index + 1]};
+}) : [];
 ---
 <Shell title={title} description={description} reading>
   <article class="reading">
     <header class="reading-head">
       <h1>{title}</h1>
-      <p class="reading-byline">
+      {(author || date || work || spoiler) && <p class="reading-byline">
         {author && <span>{author}</span>}
         {date && <time datetime={date}>{date}</time>}
-        <a href={back}>{parent}</a>
+        {work && <a href="/works/notes/">手记</a>}
+        {memberships.map(({collection}) => <a href={collection.href}>{collection.title}</a>)}
+        {work?.chapter && <span>第 {work.chapter} 章</span>}
         {spoiler && <span>{spoiler}</span>}
-      </p>
+      </p>}
       {lead && <p class="reading-lead">{description}</p>}
     </header>
     <div class="reading-body"><slot/></div>
+    {memberships.map(({collection, previous, next}) => (
+      <nav class="collection-reading" aria-label={collection.title + '阅读导航'}>
+        <a class="collection-directory" href={collection.href}>返回《{collection.title}》目录</a>
+        <div class="neighbors">
+          {previous && <a href={previous.href}><small>上一篇</small>{previous.title}</a>}
+          {next && <a class="next" href={next.href}><small>下一篇</small>{next.title}</a>}
+        </div>
+      </nav>
+    ))}
     {Astro.slots.has('footer') && <footer class="reading-foot"><slot name="footer"/></footer>}
   </article>
 </Shell>
+<style>
+  .collection-reading { margin-top: 2.4rem; padding-top: 1.15rem; border-top: 1px solid var(--reading-rule); }
+  .collection-directory { display: inline-block; color: var(--reading-link); font-size: .89rem; }
+  .neighbors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+  .neighbors a { padding-block: .8rem; font-size: .98rem; line-height: 1.6; overflow-wrap: anywhere; }
+  .neighbors small { display: block; color: var(--reading-muted); font-size: .76rem; }
+  .neighbors .next { grid-column: 2; text-align: right; }
+  .collection-reading a:hover { text-decoration: underline; text-underline-offset: .2em; }
+  @media (max-width: 520px) {
+    .neighbors { grid-template-columns: 1fr; gap: 0; }
+    .neighbors .next { grid-column: 1; text-align: left; }
+  }
+  @media print { .collection-reading { display: none; } }
+</style>
 <script>
   import {initializeArticleReading} from '../lib/article-reading';
   initializeArticleReading();

@@ -1,4 +1,7 @@
 ---
+type: 手记
+tags: [单机游戏]
+added: "2026-11-27"
 title: "「朝花夕拾」时空幻境Braid"
 author: czhg
 summary: "从时间回溯、倒放的音乐和结局出发，回看《时空幻境》留给玩家的问题。"

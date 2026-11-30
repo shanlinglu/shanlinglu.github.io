@@ -2,30 +2,33 @@
 import { ArrowLeft, ArrowUpRight } from '@lucide/astro';
 import { renderArticle } from '../lib/article-markdown';
 import Shell from '../layouts/Shell.astro';
-import { getCollectionArticles } from '../lib/collection-articles';
-import type { getWorks } from '../lib/works';
+import type { Collection } from '../lib/catalog';
 
-interface Props { work: ReturnType<typeof getWorks>[number] }
-const { work } = Astro.props;
-const introduction = await renderArticle(work.content);
-const articles = getCollectionArticles(work.slug);
+interface Props { collection: Collection }
+const { collection } = Astro.props;
+const introduction = await renderArticle(collection.content, {assetBase: collection.assetBase});
 ---
 
-<Shell title={work.title} description={work.summary}>
+<Shell title={collection.title} description={collection.summary}>
   <section class="paper-page archive" aria-labelledby="collection-title">
-    <a href="/#works" class="back"><ArrowLeft size={14} />返回作品集</a>
+    <a href="/collections/" class="back"><ArrowLeft size={14} />所有栏目</a>
     <header class="archive-head">
-      <h1 id="collection-title">{work.title}</h1>
-      <p>{work.summary}</p>
+      <h1 id="collection-title">{collection.title}</h1>
+      <p class="archive-meta">{collection.author} · {collection.notes.length} 篇手记</p>
+      <p>{collection.summary}</p>
       <div class="archive-details prose" set:html={introduction}/>
     </header>
-    <ol class="article-list" aria-label="文章列表">
-      {articles.map(article => (
+    <ol id="contents" class="article-list" aria-label="栏目手记">
+      {collection.notes.map(article => (
         <li>
           <a class="article-link" href={article.href}>
             {article.coverUrl && <img src={article.coverUrl} alt="" loading="lazy" decoding="async" />}
             <div class="article-copy">
-              <p class="article-meta"><time datetime={article.date}>{article.date}</time>{article.spoiler && <span>{article.spoiler}</span>}</p>
+              <p class="article-meta">
+                {article.chapter && <span>第 {article.chapter} 章</span>}
+                {article.date && <time datetime={article.date}>{article.date}</time>}
+                {article.spoiler && <span>{article.spoiler}</span>}
+              </p>
               <h2>{article.title}</h2>
               <p class="article-summary">{article.summary}</p>
             </div>
@@ -34,8 +37,9 @@ const articles = getCollectionArticles(work.slug);
         </li>
       ))}
     </ol>
-    {articles.length === 0 && <p class="empty">这个栏目暂时没有文章。</p>}
+    {collection.notes.length === 0 && <p class="empty">这个栏目暂时没有手记。</p>}
   </section>
+  <slot/>
 </Shell>
 
 <style>
@@ -43,6 +47,7 @@ const articles = getCollectionArticles(work.slug);
   .archive-head { margin-bottom: 34px; }
   .archive-head h1 { margin-bottom: 10px; }
   .archive-head p { margin: 0; color: var(--muted); line-height: 1.7; }
+  .archive-head .archive-meta { margin: 7px 0 16px; font-size: 13px; }
   .archive-details :global(p) { margin: 8px 0 0; font-size: 14px; }
   .article-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
   .article-list li { border-bottom: 1px solid var(--line); }

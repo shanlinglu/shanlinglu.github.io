@@ -1,0 +1,32 @@
+---
+import Shell from '../../layouts/Shell.astro';
+import WorkCard from '../../components/WorkCard.astro';
+import { works } from '../../lib/catalog';
+import { newestFirst } from '../../lib/discovery';
+import '../../styles/discover.css';
+
+const filters = [
+  { label: '全部', href: '/works/' },
+  { label: '手记', href: '/works/notes/' },
+  { label: '游戏', href: '/works/games/' },
+];
+export function getStaticPaths() {
+  return [
+    { params: { filter: undefined }, props: { category: '全部' } },
+    { params: { filter: 'notes' }, props: { category: '手记' } },
+    { params: { filter: 'games' }, props: { category: '游戏' } },
+  ];
+}
+const { category } = Astro.props;
+const list = works.filter(work => category === '全部' || work.type === category)
+  .sort(newestFirst);
+---
+<Shell title={category === '全部' ? '所有作品' : '所有' + category}>
+  <section class="wrap catalog-page" aria-labelledby="page-title">
+    <header class="catalog-heading"><h1 id="page-title">所有作品</h1><span>{list.length} 件作品</span></header>
+    <nav class="catalog-filters" aria-label="按作品类型筛选">{filters.map(item =>
+      <a href={item.href} aria-current={item.label === category ? 'page' : undefined}>{item.label}</a>
+    )}</nav>
+    <div class="works-list">{list.map(work => <WorkCard work={work}/>)}</div>
+  </section>
+</Shell>
