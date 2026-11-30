@@ -1,0 +1,117 @@
+---
+function traceOrbit(exponent: number) {
+  // Scale both endpoints to integers. The map is increasing on [-1/2, ∞),
+  // so evaluating each endpoint with outward rounding encloses every iterate.
+  const unit = 10n ** 36n;
+  const h = unit / (10n ** BigInt(exponent));
+  const delta = h * h / unit;
+  const escape = 3n * unit / 2n;
+  let lower = -unit / 2n;
+  let upper = lower;
+  let steps = 0;
+  let inside = 0;
+  let entry = 0;
+  const stride = Math.max(1, 10 ** (exponent - 2));
+  const samples: [number, number][] = [];
+  while (lower <= escape) {
+    if (upper > escape) throw new Error('逃逸阈值需要更高的工作精度');
+    const within = lower >= -h && upper <= h;
+    if (!within && upper >= -h && lower <= h) throw new Error('瓶颈边界需要更高的工作精度');
+    if (within) {
+      if (inside === 0) entry = steps;
+      inside++;
+    }
+    if (steps % stride === 0) samples.push([steps, Number(lower) / Number(h)]);
+    lower += lower * lower / unit + delta;
+    upper += (upper * upper + unit - 1n) / unit + delta;
+    steps++;
+  }
+  samples.push([steps, Number(lower) / Number(h)]);
+  // Draw only the zoomed window −4 ≤ (z−1/2)/h ≤ 4, interpolating the
+  // crossing between adjacent samples so the curve meets its actual frame.
+  const projectX = (n: number) => 44 + 306 * n / steps;
+  const projectY = (v: number) => 91 - 13.5 * v;
+  const visible: [number, number][] = [];
+  for (let i = 1; i < samples.length; i++) {
+    const [n1, v1] = samples[i-1];
+    const [n2, v2] = samples[i];
+    if (v1 < -4 && v2 >= -4) visible.push([n1 + (n2-n1)*(-4-v1)/(v2-v1), -4]);
+    if (v2 >= -4 && v2 <= 4) visible.push([n2, v2]);
+    if (v1 <= 4 && v2 > 4) visible.push([n1 + (n2-n1)*(4-v1)/(v2-v1), 4]);
+  }
+  return {
+    steps, inside, entry, exit: entry + inside,
+    exponent, hText: '0.' + '0'.repeat(exponent - 1) + '1',
+    estimate: (steps / 10 ** exponent).toFixed(exponent),
+    line: visible.map(([n,v]) => projectX(n).toFixed(2) + ',' + projectY(v).toFixed(2)).join(' '),
+  };
+}
+const traces = [1,2,3,4,5].map(traceOrbit);
+const initial = traces[1];
+const middleTick = (steps: number) => Math.round(steps/2).toLocaleString('en-US');
+---
+<figure class="escape-lab" id="escape-lab" data-traces={JSON.stringify(traces)}>
+  <figcaption><strong>穿过曼德勃罗集的尖点</strong><span>z₀ = 0，zₙ₊₁ = zₙ² + ¼ + h²</span></figcaption>
+  <label class="escape-control">
+    <span>尺度 h <b data-h>{initial.hText}</b></span>
+    <input type="range" min="1" max="5" step="1" value="2" aria-label="尖点外的尺度，向右每格缩小十倍" aria-valuetext={'h = '+initial.hText} />
+  </label>
+  <svg viewBox="0 0 388 175" role="img" aria-label="尖点周围的局部轨道。横轴是步数，纵轴是离固定点二分之一的距离除以 h。">
+    <text x="12" y="19">距固定点的有向距离 (zₙ − ½)/h</text>
+    <rect x="44" y="77.5" width="306" height="27" fill="#e4cda9"/>
+    <g stroke="#c2c9b7" stroke-dasharray="3 4"><path d="M44 37H350M44 145H350"/></g>
+    <g stroke="#939e8b"><path d="M44 37V145H350" fill="none"/><path d="M44 91H350" stroke-dasharray="2 3"/></g>
+    <g text-anchor="end"><text x="36" y="41">+4</text><text x="36" y="94">0</text><text x="36" y="149">−4</text></g>
+    <polyline data-track points={initial.line} fill="none" stroke="#284c37" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <g text-anchor="middle"><text x="44" y="163">0</text><text x="197" y="163" data-middle>{middleTick(initial.steps)}</text><text x="350" y="163" data-final>{initial.steps}</text></g>
+    <text x="371" y="163">n</text>
+  </svg>
+  <div class="legend"><span></span>阴影带为 |zₙ − ½| ≤ h</div>
+  <div class="counts" aria-live="polite" aria-atomic="true">
+    <div><small>逃逸步数 N</small><strong data-n>{initial.steps}</strong></div>
+    <div><small>带内步数</small><strong data-inside>{initial.inside}</strong></div>
+    <div><small>估计值 hN</small><strong data-estimate>{initial.estimate}</strong></div>
+  </div>
+  <p>从第 <b data-entry>{initial.entry}</b> 步进入阴影带，到第 <b data-exit>{initial.exit}</b> 步离开。带内每步仅前进 h² 到 2h²。沿横轴读到末端，代表轨道首次超过 2。</p>
+  <noscript>启用 JavaScript 后可调整尺度。当前图为 h = 0.01 的轨道。</noscript>
+</figure>
+<script>
+  for (const lab of document.querySelectorAll<HTMLElement>('.escape-lab')) {
+    const states = JSON.parse(lab.dataset.traces!) as Array<{
+      steps: number; inside: number; entry: number; exit: number; hText: string; estimate: string; line: string;
+    }>;
+    const slider = lab.querySelector('input')!;
+    slider.addEventListener('input', () => {
+      const trace = states[Number(slider.value) - 1];
+      lab.querySelector('[data-track]')!.setAttribute('points', trace.line);
+      const labels = {
+        h: trace.hText, n: trace.steps, inside: trace.inside, estimate: trace.estimate,
+        entry: trace.entry, exit: trace.exit, middle: Math.round(trace.steps/2), final: trace.steps,
+      };
+      for (const [key, value] of Object.entries(labels)) {
+        lab.querySelector('[data-' + key + ']')!.textContent =
+          typeof value === 'number' ? value.toLocaleString('en-US') : value;
+      }
+      slider.setAttribute('aria-valuetext', 'h = ' + trace.hText);
+    });
+  }
+</script>
+<style>
+  .escape-lab { min-width:0; margin:0; background:#faf9f3; color:#284c37; border:1px solid #c4cdbb; border-radius:4px; overflow:hidden; }
+  figcaption { display:flex; justify-content:space-between; flex-wrap:wrap; align-items:baseline; gap:.2em .6em; padding:.8rem 1rem; border-bottom:1px solid #cbd2c3; }
+  figcaption strong { font:700 1.12rem/1.55 var(--serif); }
+  figcaption span,.escape-control,.legend,.counts small,p,noscript { font:.82rem/1.65 var(--sans); }
+  figcaption span { color:#536453; }
+  .escape-control { display:flex; gap:1rem; align-items:center; padding:.75rem 1rem .3rem; }
+  .escape-control span { white-space:nowrap; }
+  .escape-control b,.counts strong,p b { font-family:var(--mono); font-variant-numeric:tabular-nums; }
+  input { accent-color:#355c42; width:100%; min-width:0; }
+  svg { display:block; max-width:490px; width:100%; margin:auto; }
+  svg text { font:12px var(--sans); fill:#51604d; }
+  .legend { display:flex; align-items:center; justify-content:center; gap:.4rem; color:#58644e; margin-bottom:.55rem; }
+  .legend span { width:.9rem; height:.6rem; background:#e4cda9; border:1px solid #c7a376; }
+  .counts { display:flex; flex-wrap:wrap; column-gap:clamp(.75rem,4vw,2.2rem); row-gap:.4rem; border-top:1px solid #d4d9cd; padding:.55rem 1rem 0; }
+  .counts small,.counts strong { display:block; }
+  .counts strong { font-size:1.05rem; }.counts div:last-child strong { color:#a05537; }
+  p,noscript { display:block; margin:.65rem 1rem .9rem; color:#465748; }
+</style>

@@ -1,0 +1,83 @@
+---
+const initialPixels = "M-0.5 -5.5h1v1h-1z M-3.5 -4.5h7v1h-7z M-4.5 -3.5h9v1h-9z M-4.5 -2.5h9v1h-9z M-4.5 -1.5h9v1h-9z M-5.5 -0.5h11v1h-11z M-4.5 0.5h9v1h-9z M-4.5 1.5h9v1h-9z M-4.5 2.5h9v1h-9z M-3.5 3.5h7v1h-7z M-0.5 4.5h1v1h-1z";
+---
+<figure class="lattice-lab" data-lattice-lab>
+  <figcaption><strong>圆里的整数格点</strong><span>每个方格的面积为 1</span></figcaption>
+  <div class="diagram">
+    <svg class="plot" viewBox="-5.85 -5.85 11.7 11.7" role="img" aria-label="整数格点外的单位方格与理想圆叠放；橙色是圆外多铺的面积，黄色是圆内漏铺的面积。">
+      <defs>
+        <pattern id="lattice-spots" x="-.5" y="-.5" width="1" height="1" patternUnits="userSpaceOnUse"><circle cx=".5" cy=".5" r=".095" fill="#375c44"/></pattern>
+        <pattern id="lattice-net" width="1" height="1" x="-.5" y="-.5" patternUnits="userSpaceOnUse"><path d="M0 1V0H1" fill="none" stroke="#70856e" stroke-width=".028"/></pattern>
+        <clipPath id="lattice-disc"><circle data-circle r="5"/></clipPath>
+      </defs>
+      <circle data-circle r="5" fill="#f3d38c"/>
+      <g>
+        <path data-tiles d={initialPixels} fill="#bd795e"/>
+        <path data-tiles d={initialPixels} fill="#c7d9b9" clip-path="url(#lattice-disc)"/>
+        <path data-tiles d={initialPixels} fill="url(#lattice-net)"/>
+        <path data-tiles d={initialPixels} fill="url(#lattice-spots)"/>
+      </g>
+      <circle data-circle r="5" fill="none" stroke="#284c37" stroke-width="1.35" vector-effect="non-scaling-stroke"/>
+    </svg>
+    <ul class="legend"><li><i class="both"></i>方格覆盖的圆内面积</li><li><i class="extra"></i>圆外多铺的面积</li><li><i class="missing"></i>圆内漏铺的面积</li><li><span class="dot"></span>计入的整数格点</li></ul>
+  </div>
+  <label class="range"><span>圆半径 R <b data-radius>5</b></span><input type="range" min="1" max="32" value="5" aria-valuetext="5 个格距" /></label>
+  <div class="readings" aria-live="polite" aria-atomic="true"><div><span>点数 N(R)</span><output data-count>81</output></div><div><span>估值 N(R)/R²</span><output data-value>3.240000</output></div><div><span>绝对误差</span><output data-error>0.098407</output></div></div>
+  <p data-area>方格总面积比圆面积多 2.460184。</p>
+  <noscript>R = 5 时有 81 个格点，π 的估值为 3.24。改变取样半径需启用 JavaScript。</noscript>
+</figure>
+
+<script>
+  for (const lab of document.querySelectorAll<HTMLElement>('[data-lattice-lab]')) {
+    const slider = lab.querySelector<HTMLInputElement>('input')!;
+    const plot = lab.querySelector<SVGSVGElement>('.plot')!;
+
+    function render() {
+      const radius = Number(slider.value);
+      let count = 0;
+      const rows: string[] = [];
+      for (let y = -radius; y <= radius; y++) {
+        const halfWidth = Math.floor(Math.sqrt(radius * radius - y * y));
+        const rowWidth = 2 * halfWidth + 1;
+        rows.push(`M${-halfWidth - 0.5} ${y - 0.5}h${rowWidth}v1h${-rowWidth}z`);
+        count += rowWidth;
+      }
+      const extent = radius + 0.85;
+      plot.setAttribute('viewBox', [-extent, -extent, 2 * extent, 2 * extent].join(' '));
+      for (const circle of lab.querySelectorAll('[data-circle]')) circle.setAttribute('r', String(radius));
+      const path = rows.join(' ');
+      for (const shape of lab.querySelectorAll('[data-tiles]')) shape.setAttribute('d', path);
+      const estimate = count / radius ** 2;
+      const areaError = count - Math.PI * radius ** 2;
+      lab.querySelector('[data-radius]')!.textContent = String(radius);
+      lab.querySelector('[data-count]')!.textContent = String(count);
+      lab.querySelector('[data-value]')!.textContent = estimate.toFixed(6);
+      lab.querySelector('[data-error]')!.textContent = Math.abs(estimate - Math.PI).toFixed(6);
+      lab.querySelector('[data-area]')!.textContent = '方格总面积比圆面积' + (areaError > 0 ? '多 ' : '少 ') + Math.abs(areaError).toFixed(6) + '。净差额来自圆外多铺和圆内漏铺两部分面积之差。';
+      slider.setAttribute('aria-valuetext', radius + ' 个格距');
+    }
+
+    slider.addEventListener('input', render);
+    render();
+  }
+</script>
+
+<style>
+  .lattice-lab { margin: 1.5rem 0; border: 1px solid #c1cbb8; border-radius: 4px; overflow: hidden; background: #faf9f3; color: #284c37; }
+  figcaption { display: flex; align-items: baseline; justify-content: space-between; gap: .3rem 1rem; flex-wrap: wrap; padding: .75rem 1rem; border-bottom: 1px solid #c9cfbc; }
+  figcaption strong { font: 700 1.13rem var(--serif); }
+  figcaption span, .legend, .range, .readings span, p, noscript { font: .8rem/1.65 var(--sans); }
+  .diagram { display: flex; align-items: center; justify-content: center; gap: clamp(.6rem,4vw,2.2rem); padding: .8rem; background: #f4f2e8; border-bottom: 1px solid #d4d8ca; }
+  svg { display: block; width: min(56%,290px); height: auto; }
+  .legend { list-style: none; padding: 0; margin: 0; display: grid; gap: .45rem; }
+  .legend li { display: flex; align-items: center; gap: .5rem; }
+  .legend i { width: .84rem; height: .84rem; display: inline-block; border: 1px solid #82947d; }
+  .both { background: #c7d9b9; }.extra { background: #bd795e; }.missing { background: #f3d38c; }
+  .dot { width: .5rem; height: .5rem; border-radius: 50%; background: #375c44; margin-inline: .17rem; }
+  .range { display: flex; align-items: center; gap: .85rem; padding: .7rem 1rem; }
+  .range span { white-space: nowrap; }.range b { margin-left: .25rem; font-family: var(--mono); }
+  input { width: min(100%, 350px); min-width: 0; accent-color: #38674e; }
+  .readings { display: flex; flex-wrap: wrap; gap: .3rem 1.7rem; padding: 0 1rem; }.readings output { display: block; font: 600 1rem/1.5 var(--mono); }
+  p, noscript { display: block; margin: .5rem 1rem .9rem; color: #465c4c; }
+  @media(max-width:430px) { .diagram { flex-direction: column; } svg { width: min(100%,220px); } .legend { grid-template-columns: auto auto; column-gap: .8rem; } }
+</style>

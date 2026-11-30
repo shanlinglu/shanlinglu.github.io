@@ -1,0 +1,66 @@
+---
+const sides = 6;
+const center = [181, 122], radius = 86;
+function vertices(outer: boolean) {
+  const r = outer ? radius / Math.cos(Math.PI / sides) : radius;
+  return Array.from({length: sides}, (_, i) => {
+    const angle = (2 * i + (outer ? 1 : 0)) * Math.PI / sides;
+    return [center[0] + r * Math.cos(angle), center[1] - r * Math.sin(angle)].join(',');
+  }).join(' ');
+}
+---
+<figure class="polygon-plate" aria-label="交互割圆图">
+  <div class="plate-head"><span>内外接正多边形</span><span id="side-count">6 边</span></div>
+  <svg class="plate-drawing" viewBox="0 0 362 241" role="img" aria-label="绿色内接多边形、白色单位圆与金色外切多边形">
+    <defs><pattern id="graph-paper" width="17.2" height="17.2" x="9" y="1.6" patternUnits="userSpaceOnUse"><path d="M17.2 0H0V17.2" fill="none" stroke="#aec7ae" stroke-opacity=".12" stroke-width=".7"/></pattern></defs>
+    <rect width="362" height="241" fill="url(#graph-paper)"/>
+    <path d="M28 122H334M181 10V230" stroke="#b1c9b9" stroke-opacity=".48" stroke-dasharray="3 5"/>
+    <polygon id="outer-poly" points={vertices(true)} fill="none" stroke="#f5c17e" stroke-width="1.7" stroke-dasharray="5 3"/>
+    <circle cx="181" cy="122" r="86" fill="none" stroke="#f2f0d8" stroke-width="1.6"/>
+    <polygon id="inner-poly" points={vertices(false)} fill="#99c3a3" fill-opacity=".18" stroke="#b5e1aa" stroke-width="2"/>
+    <path d="M181 122h86" stroke="#e9e7cf" stroke-width="1"/>
+    <circle cx="181" cy="122" r="2.6" fill="#faf4db"/><circle cx="267" cy="122" r="3.4" fill="#faf4db"/>
+    <g fill="#f4ecd5" font-family="Georgia, serif" font-style="italic" font-size="12"><text x="166" y="138">O</text><text x="211" y="113">r = 1</text></g>
+  </svg>
+  <figcaption>
+    <div class="plate-bounds"><span><i></i>内接 <output id="poly-low">3.000000</output></span><span><i></i>外切 <output id="poly-high">3.464102</output></span></div>
+    <label for="poly-slider">倍增边数</label><input id="poly-slider" type="range" min="0" max="8" step="1" value="0" aria-valuetext="6 边"/>
+  </figcaption>
+</figure>
+<script>
+  const slider = document.querySelector<HTMLInputElement>('#poly-slider')!;
+  slider.addEventListener('input', () => {
+    const steps = Number(slider.value);
+    let low = 3, high = 2 * Math.sqrt(3);
+    for (let i = 0; i < steps; i++) {
+      high = 2 * low * high / (low + high);
+      low = Math.sqrt(low * high);
+    }
+    const n = 6 * 2 ** steps;
+    for (const outer of [false, true]) {
+      const radius = outer ? 86 / Math.cos(Math.PI / n) : 86;
+      const points = Array.from({length: n}, (_, i) => {
+        const a = (2 * i + Number(outer)) * Math.PI / n;
+        return [181 + radius * Math.cos(a), 122 - radius * Math.sin(a)].join(',');
+      });
+      document.getElementById(outer ? 'outer-poly' : 'inner-poly')!.setAttribute('points', points.join(' '));
+    }
+    document.querySelector('#poly-low')!.textContent = (Math.floor(low * 1e6) / 1e6).toFixed(6);
+    document.querySelector('#poly-high')!.textContent = (Math.ceil(high * 1e6) / 1e6).toFixed(6);
+    document.querySelector('#side-count')!.textContent = n + ' 边';
+    slider.setAttribute('aria-valuetext', n + ' 边');
+  });
+</script>
+<style>
+  .polygon-plate{margin:0;background:#203e33;color:#f7f3e1;border:1px solid #254435;border-radius:4px;box-shadow:4px 5px 0 #e0e2d3;overflow:hidden}
+  .plate-head,.plate-bounds{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+  .plate-head{padding:13px 21px 9px;font-size:.85rem;color:#e1e8d7;border-bottom:1px solid #456352}
+  .plate-head span:last-child{font:italic 1rem Georgia,var(--serif)}
+  .plate-drawing{display:block;width:100%;height:clamp(190px,19vw,255px)}
+  figcaption{border-top:1px solid #466352;padding:12px 21px 13px;display:grid;grid-template-columns:auto 1fr;gap:8px 13px;align-items:center}
+  .plate-bounds{grid-column:1/-1;justify-content:flex-start;flex-wrap:wrap;gap:4px 18px;font-size:.76rem}
+  output{font: .86rem var(--mono);margin-left:3px}
+  i{display:inline-block;width:14px;vertical-align:middle;margin-right:5px;border-top:2px solid #b5e1aa}
+  .plate-bounds span:last-child i{border-top:2px dashed #f5c17e}
+  label{font-size:.75rem;color:#d6e2d3}input{accent-color:#d7e3ad;width:100%;min-width:0}
+</style>

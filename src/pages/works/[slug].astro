@@ -5,7 +5,7 @@ import Shell from '../../layouts/Shell.astro';
 import { getWorks } from '../../lib/works';
 
 export function getStaticPaths() {
-  return getWorks().map(work => ({ params: { slug: work.slug }, props: { work } }));
+  return getWorks().filter(work => work.slug !== 'pi-notebook').map(work => ({ params: { slug: work.slug }, props: { work } }));
 }
 const { work } = Astro.props;
 const { Content } = work;

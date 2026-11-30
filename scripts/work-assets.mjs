@@ -9,8 +9,9 @@ const prefix = '/assets/works/';
 function isPublished(parts) {
   const isWorkSource = parts.length === 2 && parts[1] === 'index.md';
   const isCollectionSource = parts.length === 4 && parts[1] === 'articles' && parts[3] === 'index.md';
+  const isNotebookSource = parts[0] === 'pi-notebook' && ['chapters', 'figures'].includes(parts[1]);
   return parts.length >= 1 && parts.every(part => part && !part.startsWith('.') && !part.includes('\\')) &&
-    !isWorkSource && !isCollectionSource;
+    !isWorkSource && !isCollectionSource && !isNotebookSource;
 }
 
 export default function workAssets() {
