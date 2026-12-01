@@ -124,6 +124,9 @@
 .column-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 .column-card { display: grid; grid-template-columns: 30% minmax(0, 1fr); border: 1px solid var(--line); border-radius: 5px; background: #fffefa; }
 .column-cover { min-height: 144px; border-radius: 4px 0 0 4px; }
+.column-card.column-card--banner { grid-template-columns: 1fr; align-self: start; }
+.column-card--banner .column-cover { min-height: 0; aspect-ratio: auto; border-radius: 4px 4px 0 0; }
+.column-card--banner .column-cover img { display: block; height: auto; }
 .column-copy { padding: 14px clamp(14px, 1.4vw, 22px); }
 .column-copy h3 { margin-top: 4px; }
 .column-copy p { font-size: .875rem; }
