@@ -60,6 +60,7 @@ const introduction = await renderArticle(collection.content, {assetBase: collect
   .article-list li { border-bottom: 1px solid var(--line); }
   .article-link { display: flex; align-items: center; gap: 22px; padding: 19px 0; }
   .article-link img { width: 27%; max-width: 230px; aspect-ratio: 2.25; object-fit: cover; border-radius: 4px; background: #e5e9dd; }
+  .article-link img[src^="/assets/works/sms-jokes/articles/"] { object-fit: contain; background: white; }
   .article-copy { flex: 1; min-width: 0; }
   .article-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 12px; margin: 0 0 5px; color: var(--muted); font-size: 12px; }
   .article-meta time { font-variant-numeric: tabular-nums; }

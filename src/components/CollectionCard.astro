@@ -6,7 +6,7 @@ interface Props { collection: Collection }
 const { collection } = Astro.props;
 const [latest] = latestNotes(collection.notes, 1);
 ---
-<article class:list={['column-card', { 'column-card--banner': collection.slug === 'sms-jokes' }]}>
+<article class="column-card">
   <a class="column-cover" href={collection.href} aria-label={collection.title}>
     {collection.coverUrl ? <img src={collection.coverUrl} alt="" loading="lazy" /> : <BookOpen size={38} />}
   </a>
