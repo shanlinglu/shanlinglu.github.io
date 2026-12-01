@@ -4,3 +4,5 @@ dist/
 /public/journey-photos/optimized/
 .DS_Store
 *.log
+
+.env.local

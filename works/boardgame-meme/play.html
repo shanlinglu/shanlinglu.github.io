@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ed">
+  <title>德式桌游meme生成器 · 山泠庐</title>
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./studio.css">
+  <script src="./studio.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#prompt">跳到提示词</a>
+  <header class="site-header">
+    <nav class="shell nav-inner" aria-label="站点导航">
+      <a class="brand" href="/" target="_top"><img src="/mark.svg" width="34" height="34" alt="">山泠庐</a>
+      <a class="back-link" href="/#works" target="_top"><span aria-hidden="true">←</span> 返回作品集</a>
+    </nav>
+  </header>
+
+  <main class="shell">
+    <header class="intro">
+      <div>
+        <h1>德式桌游<span>meme</span>生成器</h1>
+        <p>讲讲牌桌上的那一刻，让生成器替你挑图、配上那句吐槽。</p>
+      </div>
+      <div class="tokens" aria-hidden="true"><i></i><i></i><i></i></div>
+    </header>
+
+    <div class="studio">
+      <form id="studio-form" class="panel editor" novalidate>
+        <fieldset id="controls">
+          <legend class="sr-only">梗图设置</legend>
+          <div class="field-heading">
+            <label for="prompt" class="section-title">这一局发生了什么？</label>
+            <span id="count" class="count" aria-hidden="true">0 / 500</span>
+          </div>
+          <textarea id="prompt" name="prompt" rows="4" required aria-describedby="prompt-help input-error" placeholder="比如，玩《璀璨宝石》时，我刚攒够宝石，上家就把我盯了三轮的牌扣走了。"></textarea>
+          <p id="prompt-help" class="sr-only">写下游戏名和桌边发生的事，最多 500 字。</p>
+          <p id="input-error" class="input-error" hidden></p>
+          <div class="examples">
+            <span>试试示例</span>
+            <button type="button" data-example="reserve">牌被截胡</button>
+            <button type="button" data-example="wait">等下一手</button>
+          </div>
+
+          <button type="submit" id="generate" class="primary">
+            <span id="button-label">生成梗图</span><span class="button-icon" aria-hidden="true">→</span>
+          </button>
+        </fieldset>
+        <p id="status" class="status" role="status" aria-atomic="true">本地生成通常需要几十秒。</p>
+        <a id="startup-guide" class="view-result" href="https://github.com/shanlinglu/shanlinglu.github.io/blob/main/README.md#本地运行" target="_blank" rel="noopener" hidden>启动说明 ↗</a>
+        <a id="view-result" class="view-result" href="#preview" hidden>查看生成的梗图 ↓</a>
+        <noscript><p>请启用 JavaScript 以生成梗图。</p></noscript>
+      </form>
+
+      <section id="preview" class="panel preview" aria-labelledby="preview-heading" tabindex="-1">
+        <div class="preview-header">
+          <h2 id="preview-heading" class="section-title">梗图预览</h2>
+          <span id="preview-label" class="preview-label" hidden></span>
+        </div>
+        <div class="mat">
+          <p id="placeholder" class="placeholder">生成的梗图会出现在这里</p>
+          <img id="output" alt="" hidden>
+        </div>
+        <div class="result-details" id="result-details" hidden>
+          <p id="caption"></p>
+          <p id="references" class="references" hidden></p>
+          <a id="save" class="save" download="桌游梗图.png">保存 PNG <span aria-hidden="true">↓</span></a>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

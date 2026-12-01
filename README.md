@@ -13,6 +13,10 @@ npm run dev
 
 终端会显示本地预览地址。运行 `npm run build` 生成 `dist/`，再用 `npm run preview` 检查生产版本。
 
+在本地首页选择「游戏 → 德式桌游meme生成器」，输入牌局经过，出图后点击「保存 PNG」。本机服务调用 `德式梗图生成器/generate.mjs --auto-template`，用 Codex 按配文从 Imgflip 的实时热门模板中选图。默认下载模板在本机排中文，启动服务时已设置 `IMGFLIP_API_KEY` 则由 Imgflip 制图。需要 Windows、PowerShell 7、可访问模型的 Codex CLI，以及能连通 Imgflip API 和图片服务器的网络。
+
+需要代理访问 Imgflip 时，在仓库根目录的 `.env.local` 设置 `IMGFLIP_HTTPS_PROXY` 为本机 HTTP 代理地址。这个设置只用于 Imgflip 请求。
+
 ## 投稿与发布
 
 手记与游戏使用 `templates/work`，栏目使用 `templates/collection`。将模板复制到 `works/<目录名>`，填写资料并提交 PR。栏目通过标签收录手记，目录可以按章号或发表日期排序。[查看投稿步骤](CONTRIBUTING.md)
