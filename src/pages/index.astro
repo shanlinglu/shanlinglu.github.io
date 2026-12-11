@@ -1,12 +1,11 @@
 ---
-import { ArrowRight, Gamepad2, History, Upload } from '@lucide/astro';
+import { ArrowRight, Gamepad2, History } from '@lucide/astro';
 import Shell from '../layouts/Shell.astro';
 import CollectionCard from '../components/CollectionCard.astro';
 import WorkCard from '../components/WorkCard.astro';
 import { collections, works } from '../lib/catalog';
 import { latestNotes, newestFirst } from '../lib/discovery';
 import { displayItems } from '../lib/popularity';
-import { getJourneyPhotos, journeyUploadUrl } from '../lib/journey-photos';
 import '../styles/discover.css';
 
 const latest = [...works].sort(newestFirst);
@@ -16,7 +15,6 @@ const featured = displayItems(recommendations, 3);
 const columns = displayItems(collections, 3);
 const games = displayItems(latest.filter(work => work.type === '游戏'), 3);
 const recentNotes = latestNotes(works, 3);
-const photos = (await getJourneyPhotos()).slice(0, 4);
 ---
 <Shell>
   <header class="masthead">
@@ -60,15 +58,5 @@ const photos = (await getJourneyPhotos()).slice(0, 4);
         <div class="game-copy"><h3>{game.title}</h3><p>{game.summary}</p><a class="play-link" href={game.href}>开始玩 <ArrowRight size={16}/></a></div>
       </article>)}</div>
     </section>}
-    <section class="home-section" id="journey" aria-labelledby="journey-heading">
-      <header class="section-head journey-heading">
-        <h2 id="journey-heading">拾光旅路</h2>
-        <div class="journey-links">
-          <a href={journeyUploadUrl} target="_blank" rel="noopener" aria-label="添加照片（打开 GitHub 新窗口）">添加照片 <Upload size={15} aria-hidden="true"/></a>
-          <a href="/journey/">进入相册 <ArrowRight size={15} aria-hidden="true"/></a>
-        </div>
-      </header>
-      {photos.length > 0 && <a class="photo-strip" href="/journey/" aria-label="翻开宿舍相册">{photos.map(photo => <img src={photo.src} alt="" loading="lazy"/>)}</a>}
-    </section>
   </div>
 </Shell>

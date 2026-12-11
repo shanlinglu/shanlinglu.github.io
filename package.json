@@ -4,9 +4,7 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "predev": "node scripts/optimize-journey-photos.mjs",
     "dev": "astro dev",
-    "prebuild": "node scripts/optimize-journey-photos.mjs",
     "build": "astro build",
     "preview": "astro preview"
   },
